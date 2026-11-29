@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { content } from '../helpers/content.mjs'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
 import { QuestService } from '../../src/app/services/quests/QuestService.ts'
-import { emptyPerks, progressForAction } from '../../src/domain/character/perks.ts'
+import { emptyPerks, progressForAction } from '../../src/domain/character/perks/perks.ts'
 import { PatrolPerkTracker } from '../../src/domain/combat/patrolCombat/encounters.ts'
 
 const data = content()
@@ -18,6 +18,7 @@ test('training ignores early actions, saves parallel progress and awards its per
   })
   quests.startInitialQuests()
   quests.recordAction('gunDefeat')
+  assert.equal(quests.advanceDialogue('first-steps', 'citizen-clerk', 'first-steps-ask'), true)
   quests.recordAction('workAsked')
   quests.recordAction('objectHidden')
   quests.recordAction('meleeDefeat')
@@ -27,6 +28,7 @@ test('training ignores early actions, saves parallel progress and awards its per
   quests.recordAction('gunDefeat')
   quests.recordAction('gunDefeat')
   assert.equal(quests.isCompleted('well-trained'), true)
+  assert.equal(quests.isCompleted('first-steps'), false)
   assert.equal(rewards, 1)
   assert.ok(perks.acquired.includes('well-trained'))
   assert.deepEqual(data.ui.perks.find(p => p.id === 'well-trained').skillModifiers,

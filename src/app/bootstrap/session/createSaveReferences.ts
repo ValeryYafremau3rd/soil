@@ -1,15 +1,15 @@
-import { BUILDINGS } from '../../../content/buildings'
+import { BUILDINGS } from '../../../content/runtime/world/buildings'
 import { CONTENT } from '../../../content/catalogue'
-import { CLASSES } from '../../../content/classes'
-import { CONTAINER_SEEDS, VEHICLE_SEEDS } from '../../../content/containers'
-import { DAYTIME_CONFIG } from '../../../content/daytime'
-import { DIALOGUES } from '../../../content/dialogues'
-import { DIFFICULTIES } from '../../../content/difficulty'
-import { ITEMS } from '../../../content/items'
-import { LOCATIONS } from '../../../content/locations'
-import { ROOMS } from '../../../content/rooms'
+import { CLASSES } from '../../../content/runtime/rules/classes'
+import { CONTAINER_SEEDS, VEHICLE_SEEDS } from '../../../content/runtime/inventory/containers'
+import { DAYTIME_CONFIG } from '../../../content/runtime/rules/daytime'
+import { DIALOGUES } from '../../../content/runtime/interface/dialogues'
+import { DIFFICULTIES } from '../../../content/runtime/rules/difficulty'
+import { ITEMS } from '../../../content/runtime/inventory/items'
+import { LOCATIONS } from '../../../content/runtime/world/locations'
+import { ROOMS } from '../../../content/runtime/world/rooms'
 import type { QuestDefinition } from '../../../domain/quests/quests'
-import { buildVendorSeeds } from '../../content/vendorSeeds'
+import { buildVendorSeeds } from '../../content/inventory/vendorSeeds'
 import type { SaveReferences } from '../../persistence/validateSave'
 
 /**
@@ -18,7 +18,7 @@ import type { SaveReferences } from '../../persistence/validateSave'
  */
 export function createSaveReferences(): SaveReferences {
   return {
-    story: CONTENT.data.story as import('../../../domain/quests/story').StoryConfig,
+    story: CONTENT.data.story as import('../../../domain/quests/narrative/story').StoryConfig,
     classIds: CLASSES.map(entry => entry.id),
     difficultyIds: DIFFICULTIES.presets.map(entry => entry.id),
     locations: LOCATIONS,

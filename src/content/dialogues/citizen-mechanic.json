@@ -1,8 +1,8 @@
 {
   "start": "greeting",
   "openingLines": [
-    "Things keep breaking, but spare parts do not grow on trees. What do you need?",
-    "Got something worth trading, or a job that needs careful hands?",
+    "Another broken machine. What do you need?",
+    "Got something worth trading, or something that needs fixing?",
     "Keep your voice down. Some business is better discussed quietly."
   ],
   "nodes": {
@@ -17,7 +17,7 @@
       ]
     },
     "greeting": {
-      "text": "Dusan Markovic. I keep the factory machines running, when there's anything left to run them with. Need a repair, a trade, or something that doesn't go in the official books? Keep your voice down.",
+      "text": "Dusan. Factory mechanic. Twenty years fixing machines, and now every bloody screw needs a signature. People still need heating. Paperwork won't keep them warm. Something broken, or looking for work?",
       "choices": [
         {
           "id": "factory-missing-worker-dusan",
@@ -51,7 +51,7 @@
         },
         {
           "id": "nurse-tablet-offer",
-          "text": "[Medicine] Nadia asked me to bring you a white tablet.",
+          "text": "[Medicine] Nadia asked me to bring you a Virostat tablet.",
           "questId": "nurse-tablet-deliveries",
           "next": "tablet-response"
         },
@@ -175,11 +175,18 @@
           "id": "people-menu",
           "text": "Can you tell me about a specific person?",
           "next": "people-menu"
+        },
+        {
+          "id": "smuggler-weapons",
+          "text": "[Barter] Show me your weapons and ammunition.",
+          "barter": true,
+          "barterId": "merchant:dusan-weapons",
+          "requiresQuest": "smuggler-4"
         }
       ]
     },
     "advice": {
-      "text": "Keep your tools on you. A good set can make a hard job easier, provided you know how to use it. You've got to have the Erudition for it, though. And never throw away a working part. Not in this town.",
+      "text": "Keep your tools close. Pliers won't help a man who doesn't understand a lock. Learn the work first. And never throw away a working part. Not here.",
       "choices": [
         {
           "id": "back",
@@ -194,7 +201,7 @@
       ]
     },
     "about": {
-      "text": "Mechanic at the factory. Morning and afternoon, that's where you'll find me, patching up machines with scraps. Evenings I'm usually at the bar in Center. Nights, I'm supposed to be in apartment 12 in Living District. Supposed to be. And if anyone asks, that's exactly where I am. I make a little moonshine on the side. Better than swallowing whatever the state hands out.",
+      "text": "Mechanic at the factory. Morning and afternoon, that's where you'll find me, patching up machines with scraps. Evenings I'm usually at the bar in Market Square. Nights, I'm supposed to be in apartment 12 in Neighborhood. Supposed to be. And if anyone asks, that's exactly where I am. I make a little moonshine on the side. Better than swallowing whatever the state hands out.",
       "choices": [
         {
           "id": "back",
@@ -209,7 +216,7 @@
       ]
     },
     "smuggler-1-instructions": {
-      "text": "After dark, there's a new crate beside the Living District barracks. Inside is a sealed parcel of parts. Bring it to me. I'm on the factory ground floor mornings and afternoons. Keep out of the patrols' sight. And if you hear something moving where nobody ought to be, don't stop to look.",
+      "text": "The flats near the warehouse need heating repairs. A quartermaster owes me a favor. Tonight he'll leave a sealed parcel of parts in a crate beside the Neighborhood warehouse. The militia knows my face. Bring it to the factory ground floor, morning or afternoon. If something's moving out there, leave it. No machine is worth dying for.",
       "choices": [
         {
           "id": "back",
@@ -224,7 +231,7 @@
       ]
     },
     "smuggler-1-thanks": {
-      "text": "Not bad. You've got the nerve for this work. Yeah, I move goods that aren't exactly on the books. Here's a flashlight and 8 Thalers. I'll trade you tools, factory supplies, and lockpicking gear now. Got another job too. The warehouse loses a little stock every day. Nobody bothers counting the small stuff until it's too late.",
+      "text": "Good. Irina might finally get that heating working. Take this for your trouble. The flashlight's one I repaired myself; better than the factory issue. Come to me for tools, supplies or lockpicks. There's something else bothering me about the warehouse stock.",
       "choices": [
         {
           "id": "back",
@@ -234,7 +241,7 @@
       ]
     },
     "smuggler-2-instructions": {
-      "text": "There's a sealed ledger in a new crate near the shop in Center. Go at night and bring it back unopened. That book's worth more than the goods it lists. Don't linger out there, and don't mistake every sound for a patrol. Some things don't wear boots.",
+      "text": "Officially we're getting supplies. Our shelves say otherwise. A contact is leaving a sealed transport ledger in a crate near the shop in Market Square tonight. Bring it back unopened; there may be names inside. I thought someone was pocketing the difference. Now I'm not so sure.",
       "choices": [
         {
           "id": "back",
@@ -249,7 +256,7 @@
       ]
     },
     "smuggler-2-thanks": {
-      "text": "Good. Seal's intact. Three lockpicks and 12 Thalers, as promised. If locks give you trouble, I've got tools for trade. Pliers and a precision screwdriver help if you know what you're doing. Next job's in the warehouse. And don't ask me whose names are in that ledger.",
+      "text": "Seal's intact. Good. Take what we agreed on. Those picks are made from spring steel, not easy to come by. If locks give you trouble, I've got pliers and a precision screwdriver, provided you know how to use them. Next job's in the warehouse.",
       "choices": [
         {
           "id": "back",
@@ -259,7 +266,7 @@
       ]
     },
     "smuggler-3-instructions": {
-      "text": "Factory warehouse, ground floor. An unlocked crate appears there at night. The factory entrance is locked, so bring lockpicks. If you're short on skill, buy tools from my barter stock: pliers and a precision screwdriver can help with locks. Anyone can carry them, but knowing how to use them is another matter. Take the precision core and bring it to me. Don't hang about until dawn.",
+      "text": "That ledger lists equipment our factory has no use for. There's a precision core in an unlocked crate in the ground-floor warehouse tonight. I need to examine it. The entrance will be locked; bring picks. I sell pliers and precision screwdrivers if you know how to use them. They're watching me. Don't stay until dawn.",
       "choices": [
         {
           "id": "back",
@@ -274,7 +281,7 @@
       ]
     },
     "smuggler-3-thanks": {
-      "text": "That's the core. Didn't think you'd pull it off. Here's a rare Triquetra pendant, 20 Thalers, and the keys to my apartment 12 in Living District. Building key's on the same ring. Don't lose them. One last job, if you've still got the stomach for it.",
+      "text": "Look at these connections. Nothing like our machinery. I'll need time. Take what we agreed on, and this Triquetra pendant. My mother thought it kept misfortune away. These are my spare keys, building and apartment twelve, Neighborhood. If you need somewhere to hide, you're welcome. One last job, if you're willing.",
       "choices": [
         {
           "id": "back",
@@ -284,7 +291,7 @@
       ]
     },
     "smuggler-4-instructions": {
-      "text": "There's a man keeping an illegal weapon in apartment 11, ground floor, Living District. He won't run to the militia if it goes missing. Go at night, pick his door, then open the safe. Take the service pistol and all five bullets. If you already cleared that safe, that counts too. They're yours. Once you've got both, we're square. Need help with locks? Check my barter stock. After that, I can give you one crate delivery or apartment loot tip a day. Finish one job before asking for the next. And don't wave that pistol around unless you mean it.",
+      "text": "There's a pistol in a locked cache I know about in apartment 11, ground floor, Neighborhood. Wait until nobody is home, then pick the door and open the safe. Take the service pistol; it's yours. The rounds are yours too, if you want them. Only the pistol counts for this job. If you already took it from that safe, it counts even if you equipped it, stored it or no longer carry it. I have tools if you need them. After that, ask me for one crate delivery or apartment tip a day. Finish one before the next. Keep that pistol out of sight.",
       "choices": [
         {
           "id": "back",
@@ -299,7 +306,7 @@
       ]
     },
     "cashier-3-cashier-3-deliver-0": {
-      "text": "Batteries? Good. Can't get decent ones through the factory anymore. Here's your thanks. And let's not make a record of where they end up.",
+      "text": "Batteries? Good. Can't get decent ones through the factory anymore. Much appreciated. And let's not make a record of where they end up.",
       "choices": [
         {
           "id": "back",
@@ -314,7 +321,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Here's the parcel. Recipient's in your journal. Get it there without opening it, and don't tell the patrols whose business you're carrying.",
+      "text": "Parcel's ready. Name's in your journal. Keep it sealed.",
       "choices": [
         {
           "id": "back",
@@ -324,7 +331,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "You made it. Good. Here's your payment. These days, getting anything across town is a job in itself.",
+      "text": "Good. Take what we agreed on. Getting across town shouldn't be this much work.",
       "choices": [
         {
           "id": "back",
@@ -344,7 +351,7 @@
       ]
     },
     "smuggler-delivery-thanks": {
-      "text": "Crate's filled, nobody's asking questions. That's how I like it. Here's your 16 Thalers.",
+      "text": "Crate's filled, nobody's asking questions. Good. Take what we agreed on. At least one thing went right today.",
       "choices": [
         {
           "id": "back",
@@ -354,7 +361,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "I've marked the item and the person who needs it in your journal. Find it and get it to them. Can't rely on official supplies anymore. Haven't been able to for a long time.",
+      "text": "Item and recipient are in your journal. Official supplies aren't coming, so see what you can find.",
       "choices": [
         {
           "id": "back",
@@ -364,7 +371,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "That's the one. Good work. Here's your payment. I'd rather pay someone who gets things done than fill out another useless requisition.",
+      "text": "That's the one. Take your pay. Better than another requisition form.",
       "choices": [
         {
           "id": "back",
@@ -517,7 +524,7 @@
       ]
     },
     "ask-about-answer-3": {
-      "text": "Food's scarce, fuel's worse, and the factory barely gets what it needs. But military trucks roll through with sealed crates, night after night. I've seen ammunition boxes and heavy lamps among the loads. What sort of virus needs bullets and floodlights? You tell me.",
+      "text": "Food's scarce, fuel's worse, and the factory barely gets what it needs. But military trucks roll through with sealed crates, night after night. I've seen ammunition boxes and heavy lamps among the loads. What sort of illness needs bullets and floodlights? You tell me.",
       "choices": [
         {
           "id": "ask-more",
@@ -547,7 +554,7 @@
       ]
     },
     "ask-about-answer-5": {
-      "text": "You want to know why the soldiers carry weapons at night? Because they know what's out there. I've seen one of those things take a hit and keep moving. The government calls it sickness, hands out tablets, and sends anyone who talks to the madhouse. Maybe the pills are meant to keep us quiet. Maybe they're testing something on us. I can't prove that part. But I know the creatures are real. Don't repeat that with my name attached.",
+      "text": "You want to know why the soldiers carry weapons at night? Because they know what's out there. I've seen one of those things take a hit and keep moving. The government calls it the illness, hands out tablets, and sends anyone who talks to the madhouse. Maybe the pills are meant to keep us quiet. Maybe they're testing something on us. I can't prove that part. But I know the creatures are real. Don't repeat that with my name attached.",
       "choices": [
         {
           "id": "ask-more",
@@ -652,7 +659,7 @@
       ]
     },
     "people-about-viktor-petrov": {
-      "text": "Viktor's an old friend. Lets me sit at the bar when I can't stand my own thoughts. He still swallows those white tablets. I give him hell for it; he pours me another drink.",
+      "text": "Viktor's an old friend. Lets me sit at the bar when I can't stand my own thoughts. He still swallows those Virostat tablets. I give him hell for it; he pours me another drink.",
       "choices": [
         {
           "id": "ask-another-person",
@@ -742,7 +749,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "My letter? Good. Thought it had disappeared into someone's desk.",
       "choices": [
         {
           "id": "back",
@@ -764,6 +771,19 @@
         }
       ],
       "stockTable": "merchant-worker-basic"
+    },
+    {
+      "id": "merchant:dusan-weapons",
+      "name": "Dusan - Weapons",
+      "locationId": "factory",
+      "requiresQuest": "smuggler-4",
+      "items": [
+        {
+          "itemId": "pistol-ammunition",
+          "quantity": 5
+        }
+      ],
+      "stockTable": "merchant-dusan-weapons"
     }
   ]
 }

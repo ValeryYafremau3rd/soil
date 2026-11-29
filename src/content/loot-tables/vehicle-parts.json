@@ -1,0 +1,35 @@
+{
+  "minItems": 1,
+  "maxItems": 3,
+  "itemIds": [
+    "nuts-and-bolts", "loose-nuts", "rusty-gears", "cloth", "oil",
+    "duct-tape", "batteries", "wire-coil", "screwdriver", "pliers",
+    "wrench", "flashlight", "repair-pliers", "adjustable-wrench",
+    "bent-nails", "gears", "metal-bars", "light-bulb", "vacuum-tube",
+    "hammer", "rope", "multimeter"
+  ],
+  "weights": {
+    "nuts-and-bolts": 16,
+    "loose-nuts": 14,
+    "rusty-gears": 12,
+    "cloth": 10,
+    "oil": 10,
+    "duct-tape": 8,
+    "batteries": 8,
+    "wire-coil": 6,
+    "screwdriver": 5,
+    "pliers": 4,
+    "wrench": 3,
+    "flashlight": 2,
+    "repair-pliers": 1,
+    "adjustable-wrench": 1,
+    "bent-nails": 8,
+    "gears": 7,
+    "metal-bars": 6,
+    "light-bulb": 5,
+    "vacuum-tube": 5,
+    "hammer": 4,
+    "rope": 3,
+    "multimeter": 2
+  }
+}

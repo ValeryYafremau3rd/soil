@@ -1,13 +1,13 @@
 {
   "start": "greeting",
   "openingLines": [
-    "One matter at a time, please. What do you need to discuss?",
-    "We are handling the situation through the proper channels. What is your concern?",
-    "If you have a request, tell me clearly. There is already enough confusion in town."
+    "One matter at a time, please.",
+    "The situation is being handled through the proper channels. Your concern?",
+    "State your request clearly. There is a queue."
   ],
   "nodes": {
     "greeting": {
-      "text": "Pavel Sokolov. Representative of the Capital Administration. I supervise records, supply distribution, and compliance with emergency regulations. If you have a request, state it clearly. Unnecessary details delay processing.",
+      "text": "Pavel Sokolov, Capital Administration. I oversee allocations, records and emergency regulations. If this concerns a missing relative, there is a procedure. Otherwise, state your business.",
       "choices": [
         {
           "id": "last-night-evidence",
@@ -71,7 +71,7 @@
         },
         {
           "id": "first-steps-ask",
-          "text": "Where am I supposed to stay?",
+          "text": "I'm stuck in town because of the blockade, there's a curfew, and I have nowhere to sleep. Can you arrange a place for me to stay?",
           "next": "first-steps-help",
           "questId": "first-steps"
         },
@@ -190,7 +190,7 @@
       ]
     },
     "apartment-evidence-instructions": {
-      "text": "Your interviews have raised concerns about certain residents' reliability. I need evidence, not rumors. Search Milena Vukovic's apartment 11, Nadia Morozova's apartment 22, Zofia Nowak's apartment 41 and Elena Jovanovic's apartment 42 in the Living District. Use a lockpick if a door is locked, and look for suspicious correspondence. If you find evidence, bring it straight to me. Discretion will be rewarded.",
+      "text": "Your interviews have raised concerns about certain residents' reliability. I need evidence, not rumors. Search Milena Vukovic's apartment 11, Nadia Morozova's apartment 22, Zofia Nowak's apartment 41 and Elena Jovanovic's apartment 42 in the Neighborhood. Use a lockpick if a door is locked, and look for suspicious correspondence. If you find evidence, bring it straight to me. Discretion will be rewarded.",
       "choices": [
         {
           "id": "back",
@@ -205,7 +205,7 @@
       ]
     },
     "apartment-evidence-reward": {
-      "text": "Copies of the supply registers, sent beyond the checkpoint without authorization? Yes, this is precisely the sort of correspondence I meant. Leave the letter with me. Here is your payment. You have been useful; keep this matter out of ordinary conversation.",
+      "text": "Copies of the supply registers, sent beyond the checkpoint without authorization? Yes, this is precisely the sort of correspondence I meant. Leave the letter with me. Take what we agreed on. You have been useful; keep this matter out of ordinary conversation.",
       "choices": [
         {
           "id": "back",
@@ -235,7 +235,7 @@
       ]
     },
     "about": {
-      "text": "I was assigned here by the capital to oversee administrative matters. Supply registers, correspondence, reports on public order. Nothing particularly interesting. In the morning I can be found at the shop in the Center; in the afternoon, near the Factory; in the evening, in the Living District. After curfew I am at apartment 32 in the Living District. Official business should be conducted during working hours.",
+      "text": "I was assigned here by the capital to oversee administrative matters. Supply registers, correspondence, reports on public order. Nothing particularly interesting. In the morning I can be found at the shop in Market Square; in the afternoon, near the Factory; in the evening, in the Neighborhood. After curfew I am at apartment 32 in the Neighborhood. Official business should be conducted during working hours.",
       "choices": [
         {
           "id": "back",
@@ -250,7 +250,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "The parcel has been released to your custody. The recipient is listed in your journal. Deliver it without unnecessary stops.",
+      "text": "The parcel is released to you. The recipient is in your journal. Proceed directly.",
       "choices": [
         {
           "id": "back",
@@ -260,7 +260,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Delivery acknowledged. Here is the approved payment. The transaction is closed.",
+      "text": "Delivery acknowledged. Your payment has been authorized.",
       "choices": [
         {
           "id": "back",
@@ -270,7 +270,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The required item and designated recipient are recorded in your journal. Obtain the item and complete the delivery. I expect no deviations from the instructions.",
+      "text": "The item and recipient are recorded in your journal. Complete the assignment as specified.",
       "choices": [
         {
           "id": "back",
@@ -280,7 +280,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "The item matches the request. Payment authorized. That concludes this matter.",
+      "text": "The item is correct. Your payment is authorized. That concludes the matter.",
       "choices": [
         {
           "id": "back",
@@ -305,7 +305,7 @@
       ]
     },
     "find-work-reward": {
-      "text": "Your employment contacts have been established. Good. Here is a trading handbook. Learn the approved procedures; shortages are no excuse for disorderly exchange. Keep your work properly recorded; I may eventually be able to help you secure authorization to leave the district.",
+      "text": "Your employment contacts are established. Good. Keep this trading handbook; printed copies are not readily available. Follow the approved procedures and keep your work recorded. In time, I may be able to arrange authorization for your departure.",
       "choices": [
         {
           "next": "greeting",
@@ -330,7 +330,7 @@
       ]
     },
     "first-steps-reward": {
-      "text": "Your initial orientation is complete. One stack of bread and one stack of cigarettes, as allocated. There will be no replacement issue without authorization. Once you have secured work, return to me. I have a further assignment.",
+      "text": "Your orientation is complete. I've authorized an initial issue from the bread and cigarette allocations. There will be no replacement without approval. Once you've secured work, return to me. I have another assignment.",
       "choices": [
         {
           "id": "back",
@@ -340,7 +340,7 @@
       ]
     },
     "town-opinions-help": {
-      "text": "I require an informal assessment of public sentiment. Speak to the other residents about the quarantine, supply conditions, and their confidence in the administration. Encourage them to be candid. Names and exact wording are useful. This is a routine survey, not an investigation. Report your findings directly to me.",
+      "text": "I need an assessment of public sentiment. Speak to the other residents about quarantine, supplies and confidence in the administration. Encourage candor. Names and exact wording are useful. It is a routine survey, not an investigation. Report directly to me.",
       "choices": [
         {
           "id": "back",
@@ -350,7 +350,7 @@
       ]
     },
     "town-opinions-reward": {
-      "text": "I see. Some residents remain cooperative. Others are beginning to confuse temporary hardship with administrative failure. Their remarks will be included in my report, in the appropriate form. Here is a red star amulet for your assistance. You need not discuss this assignment with anyone else.",
+      "text": "I see. Some residents confuse temporary hardship with administrative failure. Their remarks will be recorded appropriately. Take this military badge, a token of recognition. There is no need to discuss your assignment with the residents.",
       "choices": [
         {
           "id": "back",
@@ -693,7 +693,7 @@
       ]
     },
     "story-official-seal-clerk": {
-      "text": "Emergency redistribution is authorized under the viral containment order. Transport details are restricted to protect treatment sites and public safety.",
+      "text": "Emergency redistribution is authorized under the emergency health order. Transport details are restricted to protect treatment sites and public safety.",
       "choices": [
         {
           "id": "back",
@@ -703,7 +703,7 @@
       ]
     },
     "story-government-exit-request": {
-      "text": "Departure needs separate authorization. A courier work pass is not enough. Ask me to arrange an exit, then choose whether to accept my confidential assignment. If we agree, complete the handoff at the military checkpoint on the eastern side of Center to receive a departure permit. If hunting a creature for an old key is your plan, remember that I may be able to arrange a legal departure instead.",
+      "text": "Departure needs separate authorization. A courier work pass is not enough. Ask me to arrange an exit, then choose whether to accept my confidential assignment. If we agree, complete the handoff at the military checkpoint on the eastern side of Market Square to receive a departure permit. If hunting a creature for an old key is your plan, remember that I may be able to arrange a legal departure instead.",
       "choices": [
         {
           "id": "government-exit-request",
@@ -785,7 +785,7 @@
       ]
     },
     "decision-government_exit_bargain-accept": {
-      "text": "Go to the military checkpoint on the eastern side of Center and complete the confidential handoff. The officer will issue a departure permit; leave one inventory slot free for it. Then present that permit at the departure checkpoint. A courier work pass cannot replace the permit.",
+      "text": "Go to the military checkpoint on the eastern side of Market Square and complete the confidential handoff. The officer will issue a departure permit; leave one inventory slot free for it. Then present that permit at the departure checkpoint. A courier work pass cannot replace the permit.",
       "choices": [
         {
           "id": "back",
@@ -815,7 +815,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Correspondence received. Thank you.",
       "choices": [
         {
           "id": "back",

@@ -1,7 +1,7 @@
 import { SKILL_LABELS } from '../../../domain/skills/character.ts'
 import { array, boolean, choice, number, object, optional, record, text } from '../schema.ts'
 import { integer, barter } from './common.ts'
-import { storyFactsSchema } from './story.ts'
+import { storyFactsSchema } from './gameplay/story.ts'
 export const dialoguesSchema = record(object({
   start: text,
   openingLines: optional(array(text, true)),

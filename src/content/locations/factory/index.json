@@ -4,6 +4,7 @@
     "right": "center"
   },
   "name": "Factory",
+  "previewImage": "assets/locations/factory.png",
   "description": "The industrial district and its factory workshop.",
   "background": {
     "key": "factory-background",

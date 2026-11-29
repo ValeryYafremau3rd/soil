@@ -1,4 +1,4 @@
-import type { ItemStack } from '../inventory/loot'
+import type { ItemStack } from '../inventory/storage/loot'
 import type { QuestDefinition, QuestProgress, QuestStage } from './quests/types'
 
 // Preserve the shared entry point while stage rules remain owned by this module.
@@ -8,8 +8,9 @@ export type {
 } from './quests/types'
 export { resolveQuestMoney, resolveFindItemRewards } from './quests/rewards.ts'
 export {
-  isQuestCompleted, npcTrust, isQuestAvailable, availableBoardQuests,
+  isQuestCompleted, npcTrust, isQuestAvailable,
 } from './quests/availability.ts'
+export { availableBoardQuests } from './quests/boardOffers.ts'
 export { resolveQuest } from './quests/templates.ts'
 
 /**

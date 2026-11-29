@@ -34,7 +34,8 @@
         "evening": 2,
         "night": 2
       },
-      "chance": 1
+      "chance": 0.7,
+      "chanceGroup": "human-patrol"
     },
     {
       "type": "patrol",
@@ -44,17 +45,8 @@
         "evening": 1,
         "night": 1
       },
-      "chance": 1
-    },
-    {
-      "type": "octopus",
-      "counts": {
-        "morning": 0,
-        "afternoon": 0,
-        "evening": 0,
-        "night": 3
-      },
-      "chance": 0.5
+      "chance": 0.7,
+      "chanceGroup": "human-patrol"
     },
     {
       "type": "fly",

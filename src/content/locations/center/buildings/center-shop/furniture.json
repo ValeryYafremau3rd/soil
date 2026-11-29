@@ -3,6 +3,7 @@
     "id": "center-shop-chair",
     "type": "chair",
     "x": 200,
+    "scale": 1.3,
     "floor": 0
   }
 ]

@@ -193,7 +193,7 @@ export function patrolDifficulty(
     return {
       ...base,
       health: Math.max(1, Math.round(base.health * scale)),
-      meleeDamage: Math.round(base.meleeDamage * scale),
+      meleeDamage: Math.round(base.meleeDamage * m.patrolDamage),
       chaseSpeed: base.chaseSpeed * scale,
       detectionRadius: base.detectionRadius * scale,
       meleeRange: base.meleeRange * scale,
@@ -202,7 +202,7 @@ export function patrolDifficulty(
       ...(base.ranged ? {
         ranged: {
           ...base.ranged,
-          damage: Math.round(base.ranged.damage * scale),
+          damage: Math.round(base.ranged.damage * m.patrolDamage),
           range: base.ranged.range * scale
         }
       } : {}),

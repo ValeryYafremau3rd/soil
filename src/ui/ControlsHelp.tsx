@@ -1,4 +1,4 @@
-import { UI_CONFIG } from '../content/ui'
+import { UI_CONFIG } from '../content/runtime/interface/ui'
 
 /**
  * Perform controls help.

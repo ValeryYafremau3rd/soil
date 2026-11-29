@@ -1,9 +1,9 @@
 {
   "start": "greeting",
   "openingLines": [
-    "An empty pantry makes for a quiet bar. What can I do for you?",
-    "People come here for a drink and a little news. Which are you after?",
-    "Pull up a chair. There is always something to talk about, even when supplies are short."
+    "Same empty shelves, different day. What'll it be?",
+    "People come here to talk or forget. Which are you after?",
+    "Pull up a chair. No point standing if you've nowhere to be."
   ],
   "barter": {
     "id": "merchant:bartender",
@@ -41,7 +41,7 @@
       ]
     },
     "greeting": {
-      "text": "Viktor Petrov. I run this bar, when there's anything left to run. Want a drink, a cigarette, or a story that'll make you wish you'd stayed home?",
+      "text": "Viktor Petrov. Used to cross days off a calendar behind the bar. Took it down last month. What's the point? Anyway, drinking or looking for something?",
       "choices": [
         {
           "id": "official-seal-viktor",
@@ -195,7 +195,7 @@
       ]
     },
     "advice": {
-      "text": "When your head starts playing tricks on you, a shot of spirits can steady your nerves and restore Sanity. A smoke helps me too. Don't let your Sanity hit zero. And don't mistake a clear head for a safe street.",
+      "text": "A drink or a cigarette can steady your nerves for a while. Don't wait until you're completely falling apart. And don't mistake a clear head for a safe street.",
       "choices": [
         {
           "id": "back",
@@ -210,7 +210,7 @@
       ]
     },
     "about": {
-      "text": "Been pouring drinks long enough to know when a man wants to talk and when he wants to forget. Soldiers come in for both. Morning, afternoon, evening: I'm at the bar in Center. At night, I'm in apartment 51 in Living District. Door locked, curtains shut. Usually.",
+      "text": "Been pouring drinks long enough to know when a man wants to talk and when he wants to forget. Soldiers come in for both. Morning, afternoon, evening: I'm at the bar in Market Square. At night, I'm in apartment 51 in Neighborhood. Door locked, curtains shut. Usually.",
       "choices": [
         {
           "id": "back",
@@ -240,7 +240,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Here's the parcel. The recipient's in your journal. Keep it dry, and don't stop to chat with patrols.",
+      "text": "Another parcel. Name's in your journal. Get it there in one piece.",
       "choices": [
         {
           "id": "back",
@@ -250,7 +250,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "You made it back. That's worth something these days. Here's your payment.",
+      "text": "You made it. Take what we agreed on. That's one less thing to worry about.",
       "choices": [
         {
           "id": "back",
@@ -260,7 +260,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The item and recipient are in your journal. Find it, hand it over, and try not to attract attention.",
+      "text": "The journal has the item and the name. See if you can find it; the shops are no help.",
       "choices": [
         {
           "id": "back",
@@ -270,7 +270,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "That's the one. Here's your payment. No questions, no paperwork.",
+      "text": "That's it. Take your pay. No need for a speech.",
       "choices": [
         {
           "id": "back",
@@ -280,7 +280,7 @@
       ]
     },
     "supplies-job": {
-      "text": "I've got a job, if you're hungry enough for one. Bring me one food item and one alcoholic drink. Any kind. I'll give you 10 Thalers and a frying pan. Can't serve a bar full of frightened people with empty shelves.",
+      "text": "Half my customers have vanished. The rest still need somewhere to sit. Bring me something edible and a bottle of alcohol, any kind. I'll make it worth your while. I'd rather not close the doors just yet.",
       "choices": [
         {
           "id": "accept-supplies",
@@ -306,7 +306,7 @@
       ]
     },
     "supplies-thanks": {
-      "text": "Food and a bottle. Beautiful. Here's your 10 Thalers and the frying pan. More useful than half the promises coming out of the capital. I once knew a guard who carried a key to the old service gate.",
+      "text": "Food and a bottle. Almost feels like a proper bar again. Take what we agreed on. That frying pan is solid iron; don't let anyone talk you into trading it for scrap. Say, I once knew a guard who carried a key to the old service gate.",
       "choices": [
         {
           "id": "escape-guard-key",
@@ -360,7 +360,7 @@
       ]
     },
     "shortages-offer": {
-      "text": "Look at those shelves. Soon I'll be serving boiled water and charging for the glass. Ask Zofia when the food and drink deliveries are coming. I'll pay you and throw in an enamel mug. At least the mug won't lie to us.",
+      "text": "Look at those shelves. Soon I'll be serving boiled water. Ask Zofia when the food and drink deliveries are coming. People keep asking me when things will be normal. I've run out of answers.",
       "choices": [
         {
           "id": "shortages-accept",
@@ -386,7 +386,7 @@
       ]
     },
     "shortages-paid": {
-      "text": "So Pavel informed the capital. Wonderful. Perhaps they'll send us a framed acknowledgment to eat. Here's your payment and the enamel mug, as promised.",
+      "text": "Pavel informed the capital. Wonderful. Perhaps they'll send us a framed acknowledgment to eat. Take your pay. And that enamel mug—one of the few left without a hole in it.",
       "choices": [
         {
           "id": "back",
@@ -396,7 +396,7 @@
       ]
     },
     "letter-offer": {
-      "text": "Pavel says he's told the capital everything. I'd like to see what 'everything' means in his handwriting. Check the postbox in Center at night. Find his letter and bring it to me. Then we'll put it back before he notices. Yes, I know what walks those streets after dark. I'm asking anyway.",
+      "text": "Pavel says he's told the capital everything. I'd like to see what 'everything' means to him. Take his letter from the postbox in Market Square at night, bring it to me, then put it back at night. I know what I'm asking. I'm tired of hearing that we're doing fine.",
       "choices": [
         {
           "id": "letter-accept",
@@ -412,7 +412,7 @@
       ]
     },
     "letter-accepted": {
-      "text": "The postbox in Center. After dark. Bring me Pavel's letter before returning it. If you hear something calling from the far end of the street, don't go looking for its owner.",
+      "text": "Take the letter from the postbox in Market Square at night. Bring it to me, then return it to the postbox at night. If you hear something calling from the far end of the street, don't go looking for its owner.",
       "choices": [
         {
           "id": "back",
@@ -432,7 +432,7 @@
       ]
     },
     "letter-paid": {
-      "text": "Good. Pavel's letter is back where it belongs, and we know what his promises are worth. Here's your payment and the barbed bat. Keep it close after sundown.",
+      "text": "Back in the box? Good. Now we know what his promises are worth. Take your pay. That bat's reinforced with wire; I kept it behind the counter. You'll have more use for it outside.",
       "choices": [
         {
           "id": "back",
@@ -746,7 +746,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Ah, my letter. I was beginning to think it had gone the way of everything else.",
       "choices": [
         {
           "id": "back",

@@ -1,21 +1,34 @@
-import type { LockpickingController } from '../../app/contracts/lockpicking'
+import type { LockpickingController } from '../../app/contracts/interaction/lockpicking'
 import type Phaser from 'phaser'
-import type { BuildingDefinition } from '../../content/types'
-import { ROOMS } from '../../content/rooms'
-import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/world'
-import { HERO_SETTINGS } from '../../content/hero'
+import type { BuildingDefinition } from '../../content/runtime/types'
+import { ROOMS } from '../../content/runtime/world/rooms'
+import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/runtime/rules/world'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
 import { nearestRoomDoor } from '../../domain/buildings/rooms'
 import { isNearEntrance } from '../../domain/buildings/navigation'
 import type { Hero } from '../entities/Hero'
+import type { BuildingTransition } from './Building'
 import type { InputActions } from '../input/KeyboardMouseInput'
-import { createWorldHint, isSelectedHint } from '../rendering/createWorldHint'
+import { createWorldHint, isSelectedHint } from '../rendering/hints/createWorldHint'
 import { Room } from './Room'
+import type { QuestMarkerAnchor } from '../quests/markerTypes'
+import { worldHintAnchor } from '../rendering/hints/worldHintAnchor'
 
 /** Owns the selected room and the corridor position restored when leaving it. */
 export class RoomManager {
+  /**
+   * Snapshot corridor door positions for quest navigation markers.
+   * @returns {QuestMarkerAnchor[]} Room entrances, hidden while a room is active.
+   */
+  get questDoors(): QuestMarkerAnchor[] {
+    return this.rooms.map(room => ({ ...room.door, visible: !this.active,
+      prompt: room.door.id === this.hintRoomId ? worldHintAnchor(this.hint) : undefined }))
+  }
+
   private readonly rooms: readonly Room[]
   private readonly shade: Phaser.GameObjects.Rectangle
   private readonly hint: Phaser.GameObjects.Text
+  private hintRoomId?: string
   private readonly radius: number
   private active?: Room
   private returnTo?: {
@@ -186,7 +199,8 @@ export class RoomManager {
    * @param {InputActions} actions - The actions supplied to this operation.
    * @param {number} floor - The floor supplied to this operation.
    * @param {LockpickingController | undefined} locks - The locks supplied to this operation.
-   * @param {string} buildingId - The building id supplied to this operation.
+   * @param {string} buildingId - Building prefix for room lock identifiers.
+   * @param {BuildingTransition | undefined} transition - Cover room changes before applying them.
    * @returns {boolean} Whether the requested condition is satisfied.
    */
   update(
@@ -194,7 +208,8 @@ export class RoomManager {
     actions: InputActions,
     floor: number,
     locks?: LockpickingController,
-    buildingId = ''
+    buildingId = '',
+    transition?: BuildingTransition
   ): boolean {
     const wasInside = this.isInside
     const door = this.active?.door ?? nearestRoomDoor(this.rooms.map(room => room.door), floor, hero.sprite, this.radius)
@@ -205,6 +220,7 @@ export class RoomManager {
     )
     this.hint.setVisible(Boolean(near))
     if (near) {
+      this.hintRoomId = door.id
       const room = this.active ?? this.rooms.find(candidate => candidate.door.id === door.id)!
       this.hint.setText(`Enter · ${this.active ? 'Leave' : locks?.isLocked(`${buildingId}:${door.id}`, door.id) ? 'Lockpick' : 'Open'} ${room.definition.name}`)
         .setPosition(
@@ -214,20 +230,42 @@ export class RoomManager {
       const lockId = `${buildingId}:${door.id}`
       if ((actions.interactPressed && isSelectedHint(this.hint))) {
         this.hideHint()
-        if (this.active) {
-          this.leave(hero)
-        } else {
-          if (locks && !locks.attempt(lockId, room.definition.name, door.id)) return true
+        const entering = !this.active
+        if (entering && locks && !locks.attempt(lockId, room.definition.name, door.id)) return true
 
-          const returnTo = { x: hero.sprite.x, y: hero.sprite.y, scale: hero.sprite.scaleX }
-          this.enter(room.door.id, hero)
-          this.returnTo = returnTo
-        }
+        const change = this.createRoomChange(room.door.id, hero, entering)
+        if (transition) transition(room.definition.name, entering, change)
+        else change()
 
         return true
       }
     }
 
     return wasInside
+  }
+
+  /**
+   * Capture the accepted corridor position before the cover fade can advance physics.
+   * @param {string} roomId - Accepted room destination or current room identifier.
+   * @param {Hero} hero - Actor moved between the room and corridor.
+   * @param {boolean} entering - Enter when true; otherwise restore the corridor position.
+   * @returns {() => void} Deferred room action preserving the original corridor position and scale.
+   */
+  private createRoomChange(roomId: string, hero: Hero, entering: boolean): () => void {
+    const returnTo = { x: hero.sprite.x, y: hero.sprite.y, scale: hero.sprite.scaleX }
+
+    /**
+     * Switch the room beneath the opaque loading cover.
+     * @returns {void} Enters the selected room or restores the captured corridor position.
+     */
+    return () => {
+      if (!entering) {
+        this.leave(hero)
+        return
+      }
+
+      this.enter(roomId, hero)
+      this.returnTo = returnTo
+    }
   }
 }

@@ -1,6 +1,6 @@
 import type Phaser from 'phaser'
-import type { FurnitureDefinition, ObjectPlacement } from '../../content/types'
-import { WORLD_LAYERS } from '../../content/world'
+import type { FurnitureDefinition, ObjectPlacement } from '../../content/runtime/types'
+import { WORLD_LAYERS } from '../../content/runtime/rules/world'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import { InteractiveObject } from '../interactive/InteractiveObject'

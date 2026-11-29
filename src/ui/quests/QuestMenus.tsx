@@ -1,13 +1,13 @@
 import { useState, useSyncExternalStore } from 'react'
-import type { QuestController } from '../../app/contracts/quests'
-import { ITEM_BY_ID } from '../../content/items'
+import type { QuestController } from '../../app/contracts/progression/quests'
+import { ITEM_BY_ID } from '../../content/runtime/inventory/items'
 import type { QuestDefinition } from '../../domain/quests/quests'
 import { activeQuestStages } from '../../domain/quests/quests'
-import { menuKeyboard } from '../components/menuKeyboard'
-import { Button } from '../components/Button'
-import { Modal } from '../components/Modal'
-import { QuestText } from '../notes/QuestText'
-import type { NoteTarget } from '../notes/QuestText'
+import { menuKeyboard } from '../components/controls/menuKeyboard'
+import { Button } from '../components/controls/Button'
+import { Modal } from '../components/modal/Modal'
+import { QuestText } from '../notes/quests/QuestText'
+import type { NoteTarget } from '../notes/quests/QuestText'
 import './quests.css'
 
 type QuestMenuProps = { quests: QuestController; onOpenNote: (target: NoteTarget) => void }
@@ -33,7 +33,8 @@ function QuestNames({ quests, selected, onSelect }: { quests: readonly QuestDefi
   return <nav className="quest-names" aria-label="Quest names">
     {quests.map(quest => <button type="button" key={quest.id} aria-current={quest.id === selected ? 'true' : undefined}
       data-autofocus={quest.id === selected ? true : undefined} tabIndex={quest.id === selected ? 0 : -1}
-      onFocus={() => onSelect(quest.id)} onClick={() => onSelect(quest.id)}>{quest.name}</button>)}
+      onFocus={() => onSelect(quest.id)} onClick={() => onSelect(quest.id)}>
+      {quest.repeatable && '[Repeatative] '}{quest.name}</button>)}
   </nav>
 }
 
@@ -68,7 +69,8 @@ export function QuestJournal({ quests, onOpenNote }: QuestMenuProps) {
         <div className="quest-layout">
           <QuestNames quests={entries} selected={selected.id} onSelect={setSelectedId} />
           <section className="quest-details" aria-label="Quest stages">
-            <h3><QuestText text={selected.name} onOpenNote={onOpenNote} /></h3>
+            <h3>{selected.repeatable && '[Repeatative] '}
+              <QuestText text={selected.name} onOpenNote={onOpenNote} /></h3>
             <p><QuestText text={selected.description} onOpenNote={onOpenNote} /></p>
             <QuestReward quest={selected} onOpenNote={onOpenNote} />
             {current.failed && <p role="status">Delivery expired.</p>}
@@ -112,7 +114,8 @@ export function QuestBoard({ quests, onOpenNote }: QuestMenuProps) {
     {!selected ? <p>No new quests available today. Accepted quests are in your quest journal.</p> : <div className="quest-layout">
       <QuestNames quests={available} selected={selected.id} onSelect={setSelectedId} />
       <section className="quest-details" aria-label="Quest notice">
-        <h3><QuestText text={selected.name} onOpenNote={onOpenNote} /></h3>
+        <h3>{selected.repeatable && '[Repeatative] '}
+          <QuestText text={selected.name} onOpenNote={onOpenNote} /></h3>
         <p><QuestText text={selected.description} onOpenNote={onOpenNote} /></p>
         {selected.repeatable && <p>Daily job. Can be accepted once today; new offers arrive each morning.</p>}
         {selected.findItem && <p>Find-item request: bring one <QuestText text={ITEM_BY_ID[selected.findItem].name} onOpenNote={onOpenNote} /> to the named recipient.

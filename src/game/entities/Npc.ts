@@ -1,10 +1,10 @@
 import type Phaser from 'phaser'
-import type { NpcDefinition } from '../../content/npcs'
-import { createCutoutTexture } from '../rendering/createCutoutTexture'
+import type { NpcDefinition } from '../../content/runtime/actors/npcs'
+import { createCutoutTexture } from '../rendering/textures/createCutoutTexture'
 import { InteractiveObject } from '../interactive/InteractiveObject'
-import type { Rect } from '../../content/types'
-import { cleanNpcFrame } from '../rendering/cleanNpcFrame'
-import { prepareNpcTexture } from '../rendering/prepareNpcTexture'
+import type { Rect } from '../../content/runtime/types'
+import { cleanNpcFrame } from '../rendering/textures/cleanNpcFrame'
+import { prepareNpcTexture } from '../rendering/textures/prepareNpcTexture'
 
 /**
  * Prepare animation.
@@ -134,7 +134,7 @@ export abstract class Npc extends InteractiveObject<Phaser.GameObjects.Sprite> {
     groundY: number
   ) {
     super(scene, createNpcSprite(scene, definition, x, groundY), definition.interactionRadius,
-      `Enter · Talk to ${definition.name}`, 'object')
+      '', 'object')
     this.definition = definition
     this.idle()
   }

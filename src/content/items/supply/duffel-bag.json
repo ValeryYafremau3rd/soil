@@ -1,7 +1,7 @@
 {
   "id": "duffel-bag",
   "name": "Duffel bag",
-  "description": "A roomy duffel bag. Adds three inventory slots while equipped.",
+  "description": "A roomy duffel bag. Adds three inventory slots and +3 Scrapper while equipped.",
   "inventorySlots": 3,
   "category": "Supply",
   "rarity": "uncommon",
@@ -20,9 +20,11 @@
   },
   "scale": 1,
   "equipmentSlot": "bag",
-  "skillRequirements": { "athletics": 4 },
+  "skillRequirements": {
+    "athletics": 4
+  },
   "bonus": {
-    "skill": "athletics",
+    "skill": "scraper",
     "amount": 3
   },
   "bonuses": [

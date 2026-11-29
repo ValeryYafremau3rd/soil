@@ -23,7 +23,8 @@
     "type": "locker",
     "x": 1450,
     "space": "outside",
-    "items": [],
+    "items": [{ "itemId": "factory-night-shift-log", "quantity": 1 }],
+    "restock": false,
     "lootTable": "scavenge",
     "scale": 1
   },

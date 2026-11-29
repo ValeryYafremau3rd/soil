@@ -1,0 +1,25 @@
+{
+  "id": "resourceful",
+  "name": "Resourceful",
+  "description": "Scrap an item and pick a lock. To scrap, select a scrap item in your inventory and press Enter. To pick a lock, choose three digits whose sum matches the target number. Reward: +1 Scraper and +1 Lockpicking.",
+  "autoStart": true,
+  "stages": [
+    {
+      "id": "ask-for-work",
+      "description": "Ask the clerk where to find work.",
+      "trigger": { "kind": "action", "action": "workAsked" }
+    },
+    {
+      "id": "scrap",
+      "description": "Select a scrap item in your inventory and press Enter to scrap it.",
+      "parallelGroup": "training",
+      "trigger": { "kind": "action", "action": "itemScrapped" }
+    },
+    {
+      "id": "lockpick",
+      "description": "Pick a lock: choose three digits whose sum matches the target number.",
+      "parallelGroup": "training",
+      "trigger": { "kind": "action", "action": "lockPicked" }
+    }
+  ]
+}

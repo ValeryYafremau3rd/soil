@@ -1,0 +1,128 @@
+{
+  "id": "bartender-letter",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "bartender"
+    }
+  ],
+  "name": "Everything Under Control",
+  "description": "Viktor suspects the shortages are being concealed in official reports. Retrieve Pavel’s outgoing letter from the Market Square postbox at night only, read it and show Viktor. Return the letter to the same postbox at night only, then report to Viktor. There is no deadline requiring both postbox visits on the same night.",
+  "offeredBy": "bartender",
+  "offerText": "Check Pavel Sokolov's letter in Market Square's postbox at night.",
+  "prerequisites": [
+    "bartender-shortages",
+    "cashier-3"
+  ],
+  "deliveryItemId": "clerk-report",
+  "stages": [
+    {
+      "id": "collect-report",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "center-post"
+          }
+      ],
+      "description": "At night only, retrieve Pavel Sokolov’s letter from the Market Square postbox. Read it before showing Viktor.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "center-post"
+      },
+      "phases": [
+        "night"
+      ],
+      "requiredItems": [
+        {
+          "itemId": "clerk-report",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "letter-show",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "bartender"
+          }
+      ],
+      "description": "Show the letter to Viktor at the bar and discuss its routing seal.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "bartender",
+        "choiceId": "letter-show"
+      },
+      "requiredItems": [
+        {
+          "itemId": "clerk-report",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "return-report",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "center-post"
+          }
+      ],
+      "description": "At night only, put the letter back into the same Market Square postbox.",
+      "trigger": {
+        "kind": "deposit",
+        "containerId": "center-post"
+      },
+      "phases": [
+        "night"
+      ],
+      "requiredItems": [
+        {
+          "itemId": "clerk-report",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "letter-finish",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "bartender"
+        }
+      ],
+      "description": "Return to Viktor to confirm that the letter was replaced.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "bartender",
+        "choiceId": "letter-finish"
+      }
+    }
+  ],
+  "reward": {
+    "money": 20,
+    "items": [
+      {
+        "itemId": "barbed-bat",
+        "quantity": 1
+      }
+    ]
+  },
+  "_codex": {
+    "narrativeIntent": "Viktor asks the player to temporarily intercept Pavel’s report and return it, learning that supply transfers are deliberately concealed.",
+    "implementationNotes": [
+      "Keep center-post, night restriction and return-to-postbox mechanic.",
+      "The report contains a transport seal/code; do not make it a full confession.",
+      "Set government_report_seen on completion."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "government_report_seen",
+        "value": true
+      }
+    ]
+  }
+}

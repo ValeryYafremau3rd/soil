@@ -1,0 +1,106 @@
+{
+  "id": "courier-delivery",
+  "name": "Courier: {source} to {destination}",
+  "repeatable": true,
+  "description": "Someone is waiting for a sealed Courier parcel. Collect it from {source} within four phases, then deliver it to {destination} within four phases of pickup. Keep one inventory slot free for the parcel. Agreed payment: 8 Thalers.",
+  "reward": {
+    "money": 8
+  },
+  "stages": [
+    {
+      "id": "pickup",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "$source"
+        }
+      ],
+      "description": "Collect the Courier parcel from {source} before four phases have elapsed since acceptance. Leave one inventory slot free.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "$source",
+        "choiceId": "courier-pickup"
+      },
+      "grantItems": [
+        {
+          "itemId": "courier-parcel",
+          "quantity": 1
+        }
+      ],
+      "deadlinePhases": 4
+    },
+    {
+      "id": "deliver",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "$destination"
+          }
+      ],
+      "description": "Bring the Courier parcel to {destination} before four phases have elapsed since pickup. Payment: 8 Thalers.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "$destination",
+        "choiceId": "courier-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "courier-parcel",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "courier-parcel",
+          "quantity": 1
+        }
+      ],
+      "deadlinePhases": 4
+    }
+  ],
+  "deliveryKind": "courier",
+  "deliveryItemId": "courier-parcel",
+  "destinations": [
+    {
+      "id": "bartender",
+      "name": "Viktor Petrov"
+    },
+    {
+      "id": "cashier",
+      "name": "Zofia Nowak"
+    },
+    {
+      "id": "citizen-caretaker",
+      "name": "Elena Jovanovic"
+    },
+    {
+      "id": "citizen-clerk",
+      "name": "Pavel Sokolov"
+    },
+    {
+      "id": "citizen-mechanic",
+      "name": "Dusan Markovic"
+    },
+    {
+      "id": "citizen-nurse",
+      "name": "Nadia Morozova"
+    },
+    {
+      "id": "stranger",
+      "name": "Milena Vukovic"
+    },
+    {
+      "id": "worker",
+      "name": "Irina Kovalenko"
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Repeatable courier work reflects the city economy and may seed small overheard hints.",
+    "implementationNotes": [
+      "Do not add mandatory narrative prerequisites."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

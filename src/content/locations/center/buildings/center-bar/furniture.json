@@ -3,6 +3,7 @@
     "id": "center-bar-chair",
     "type": "chair",
     "x": 420,
+    "scale": 1.3,
     "floor": 0
   }
 ]

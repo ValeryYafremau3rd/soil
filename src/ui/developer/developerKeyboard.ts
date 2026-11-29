@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react'
-import { menuKeyboard } from '../components/menuKeyboard'
+import { menuKeyboard } from '../components/controls/menuKeyboard'
 
 /**
  * Perform developer keyboard.

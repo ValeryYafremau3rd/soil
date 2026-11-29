@@ -1,32 +1,33 @@
-import type { DialogueController } from './dialogue'
-import type { InventoryController } from './inventory'
-import type { TravelController } from './travel'
-import type { HudController } from './hud'
-import type { DayTimeController } from './daytime'
-import type { RestController } from './rest'
+import type { DialogueController } from './interaction/dialogue'
+import type { InventoryController } from './inventory/inventory'
+import type { TravelController } from './world/travel'
+import type { HudController } from './presentation/hud'
+import type { DayTimeController } from './world/daytime'
+import type { RestController } from './world/rest'
 import type { Character } from '../../domain/skills/character'
-import type { StatusController } from './status'
+import type { StatusController } from './character/status'
 import type { DifficultyRules } from '../../domain/character/difficulty'
 import type { SkillEffects } from '../../domain/skills/effects'
 
-import type { LockpickingController } from './lockpicking'
-import type { QuestController } from './quests'
-import type { MessageController } from './messages'
+import type { LockpickingController } from './interaction/lockpicking'
+import type { QuestController } from './progression/quests'
+import type { MessageController } from './presentation/messages'
 import type { OptionsController } from './save'
-import type { LoadingController } from './loading'
-import type { NotesController } from './notes'
+import type { LoadingController } from './presentation/loading'
+import type { NotesController } from './progression/notes'
 
 /**
  * Composed typed service capabilities shared with game and UI consumers.
  */
 export interface GameServices {
-  story: import('./story').StoryController
+  questMarkers: import('./progression/questMarkers').QuestMarkerController
+  story: import('./world/story').StoryController
   vehicles: {
     open(vehicleId: string): void
   }
-  audio: import('./audio').AudioController
-  statistics: import('./statistics').StatisticsController
-  perks: import('./perks').PerksController
+  audio: import('./presentation/audio').AudioController
+  statistics: import('./character/statistics').StatisticsController
+  perks: import('./character/perks').PerksController
   notes: NotesController
   loading: LoadingController
   options: OptionsController

@@ -1,4 +1,5 @@
 {
+  "assetPreload": { "concurrency": 2, "timeoutMs": 60000 },
   "lighting": {
     "depth": 11,
     "phaseIntensity": { "morning": 0.25, "afternoon": 0.1, "evening": 0.25, "night": 0.5 },
@@ -49,26 +50,21 @@
   },
   "interaction": {
     "storyGlow": {
-      "label": "!",
-      "offsetY": 80,
+      "color": 16765594,
+      "radius": 90,
+      "intensity": 0.35,
+      "attenuation": 0.9,
+      "offsetY": 60,
       "periodMs": 1600,
       "minAlpha": 0.55,
       "maxAlpha": 1,
-      "selectedScale": 1.2,
-      "shadowColor": "#ffd078",
-      "shadowBlur": 16,
-      "style": {
-        "fontFamily": "Georgia, serif",
-        "fontSize": "36px",
-        "color": "#ffda91",
-        "stroke": "#5b3c1a",
-        "strokeThickness": 2
-      }
+      "selectedScale": 1.2
     },
     "verticalTolerance": 30,
     "hintWidth": 280,
     "hintGap": 8,
     "hintOffset": 130,
+    "roomQuestOffset": 70,
     "interiorHeadroom": 12,
     "minimumInteriorHeight": 140,
     "style": {

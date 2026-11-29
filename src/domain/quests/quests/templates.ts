@@ -1,5 +1,6 @@
-import type { ItemStack } from '../../inventory/loot'
+import type { ItemStack } from '../../inventory/storage/loot'
 import type { QuestDefinition, QuestParameters } from './types'
+import type { QuestTarget } from '../tracking/types'
 
 /**
  * Resolve one generic delivery template using the parameters saved with its offer/run.
@@ -50,14 +51,27 @@ export function resolveQuest(
    */
   const container = (id: string) => id === '$source' ? source.containerId! : id === '$destination' ? destination.containerId! : id
 
+  /**
+   * Resolve marker identities using the same saved route and requested item as gameplay triggers.
+   * @param {readonly QuestTarget[]} values - Explicit start-point or stage target bindings.
+   * @returns {QuestTarget[]} Marker targets for this particular generated quest run.
+   */
+  const targets = (values: readonly QuestTarget[]): QuestTarget[] => values.map(target => ({
+    ...target, id: target.kind === 'npc' ? npc(target.id)
+      : target.kind === 'container' ? container(target.id)
+        : target.id,
+  }))
+
   return {
     ...quest,
+    ...(quest.startTargets ? { startTargets: targets(quest.startTargets) } : {}),
     ...(quest.findItem === '$item' && item ? { findItem: item.id } : {}),
     name: text(quest.name),
     description: text(quest.description),
     ...(quest.offerText ? { offerText: text(quest.offerText) } : {}),
     stages: quest.stages.map(stage => ({
       ...stage,
+      ...(stage.targets ? { targets: targets(stage.targets) } : {}),
       description: text(stage.description),
       ...(stage.requiredItems ? { requiredItems: stacks(stage.requiredItems) } : {}),
       ...(stage.removeItems ? { removeItems: stacks(stage.removeItems) } : {}),

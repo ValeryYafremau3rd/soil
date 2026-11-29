@@ -2,9 +2,8 @@
   "categories": [
     "Tool",
     "Medical",
-    "Material",
+    "Other",
     "Supply",
-    "Electronics",
     "Clothing",
     "Book",
     "Document"
@@ -79,10 +78,6 @@
       "chance": 0.45
     },
     {
-      "itemId": "canned-fish",
-      "chance": 0.45
-    },
-    {
       "itemId": "canned-meat",
       "chance": 0.43
     },
@@ -109,10 +104,6 @@
     {
       "itemId": "coins",
       "chance": 0.34
-    },
-    {
-      "itemId": "compact-pistol",
-      "chance": 0.06
     },
     {
       "itemId": "compass",
@@ -299,10 +290,6 @@
       "chance": 0.92
     },
     {
-      "itemId": "old-pistol",
-      "chance": 0.48
-    },
-    {
       "itemId": "open-sardines",
       "chance": 0.45
     },
@@ -363,10 +350,6 @@
       "chance": 0.2
     },
     {
-      "itemId": "revolver",
-      "chance": 0.05
-    },
-    {
       "itemId": "romance-book",
       "chance": 0.18
     },
@@ -389,14 +372,6 @@
     {
       "itemId": "sealed-envelope",
       "chance": 0.16
-    },
-    {
-      "itemId": "service-pistol",
-      "chance": 0.05
-    },
-    {
-      "itemId": "shotgun-shells",
-      "chance": 0.29
     },
     {
       "itemId": "smuggler-lock-guide",
@@ -501,10 +476,6 @@
     {
       "itemId": "work-jacket",
       "chance": 0.18
-    },
-    {
-      "itemId": "work-pass",
-      "chance": 0.71
     },
     {
       "itemId": "wrench",

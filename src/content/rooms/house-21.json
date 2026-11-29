@@ -30,7 +30,7 @@
   "containers": [
     {
       "id": "room-21-suitcase",
-      "heightOffset": 104,
+      "heightOffset": 0,
       "type": "suitcase",
       "x": 341,
       "items": [],
@@ -40,7 +40,7 @@
     {
       "id": "room-21-storage",
       "type": "suitcase",
-      "x": 373,
+      "x": 135,
       "scale": 0.7,
       "locked": false,
       "items": []
@@ -48,7 +48,7 @@
     {
       "id": "mother-safe",
       "type": "safe",
-      "x": 100,
+      "x": 85,
       "scale": 0.7,
       "locked": true,
       "keyOnly": true,

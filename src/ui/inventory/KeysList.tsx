@@ -1,6 +1,6 @@
 import type { InventoryItemDefinition } from '../../domain/inventory/items'
-import { ItemIcon } from './ItemIcon'
-import './inventory.css'
+import { ItemIcon } from './icons/ItemIcon'
+import './window/inventory.css'
 
 /**
  * Perform keys list.

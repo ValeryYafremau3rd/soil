@@ -1,4 +1,4 @@
-import type { ContainerSeed, VendorStock } from '../inventory/loot'
+import type { ContainerSeed, VendorStock } from '../inventory/storage/loot'
 import type { Character } from '../skills/character'
 
 export const ADVICE_RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary'] as const

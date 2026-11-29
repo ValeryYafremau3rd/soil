@@ -1,6 +1,6 @@
-import type { ContainerSeed, ItemStack } from '../../../domain/inventory/loot'
-import { quantityOf } from '../../../domain/inventory/stacks.ts'
-import type { InventorySnapshot, LootPickup } from '../../contracts/inventory'
+import type { ContainerSeed, ItemStack } from '../../../domain/inventory/storage/loot'
+import { quantityOf } from '../../../domain/inventory/storage/stacks.ts'
+import type { InventorySnapshot, LootPickup } from '../../contracts/inventory/inventory'
 import type { SavedInventory } from '../../contracts/save'
 import { EventChannel } from '../core/EventChannel.ts'
 

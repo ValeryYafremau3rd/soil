@@ -7,6 +7,7 @@
     "chaseStopRatio": 0.8,
     "health": 150,
     "meleeDamage": 23,
+    "monsterDamageMultiplier": 0.5,
     "meleeRange": 60,
     "attackCooldownMs": 1000,
     "reactionDelayMs": 600,

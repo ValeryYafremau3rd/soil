@@ -1,0 +1,32 @@
+{
+  "categories": [
+    "Weapon",
+    "Ammunition"
+  ],
+  "minItems": 1,
+  "maxItems": 2,
+  "minQuantity": 1,
+  "maxQuantity": 1,
+  "offers": [
+    {
+      "itemId": "shotgun-shells",
+      "chance": 0.29
+    },
+    {
+      "itemId": "compact-pistol",
+      "chance": 0.2
+    },
+    {
+      "itemId": "old-pistol",
+      "chance": 0.2
+    },
+    {
+      "itemId": "service-pistol",
+      "chance": 0.2
+    },
+    {
+      "itemId": "revolver",
+      "chance": 0.2
+    }
+  ]
+}

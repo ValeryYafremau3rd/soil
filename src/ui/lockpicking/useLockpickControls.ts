@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import type { LockpickingController, LockPuzzle } from '../../app/contracts/lockpicking'
-import { menuAction } from '../../platform/ui/menuNavigation'
-import { rotateLockDigit } from './lockWheelInput'
+import type { LockpickingController, LockPuzzle } from '../../app/contracts/interaction/lockpicking'
+import { menuAction } from '../../platform/ui/keyboard/menuNavigation'
+import { rotateLockDigit } from './wheel/lockWheelInput'
 
 /**
  * Map menu keys to wheel selection and typed puzzle actions.

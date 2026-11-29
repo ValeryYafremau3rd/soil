@@ -1,0 +1,57 @@
+.ui-modal.dossier-modal.controls-dialog {
+  width: min(820px, calc(100vw - 24px));
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  color-scheme: light;
+}
+
+.controls-dialog::backdrop { background: #0d101aaa; }
+.controls-dialog .ui-panel {
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 20px 28px;
+  overflow: auto;
+}
+.controls-dialog .ui-modal__header { margin-bottom: 12px; padding-bottom: 8px; }
+.controls-dialog .ui-modal__header h2 { font-size: 22px; }
+.controls-dialog .ui-button { min-height: 36px; padding: 6px 12px; }
+.controls-guide { display: grid; gap: 14px; margin-bottom: 12px; }
+.controls-guide h3 { margin: 0 0 8px; font-size: 15px; }
+.controls-guide p { margin: 10px 0 0; color: var(--paper-muted); font-size: 13px; line-height: 1.4; }
+.controls-guide__diagrams { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.control-key-diagram { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
+.control-key-diagram > :first-child { grid-column: 2; }
+.control-key-diagram > :nth-child(2) { grid-column: 1; }
+.control-binding { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.control-binding kbd {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 2px solid var(--paper-ink);
+  border-radius: 3px;
+  background: var(--paper-highlight);
+  box-shadow: 0 3px 0 var(--paper-edge);
+  font: 600 16px / 1.2 system-ui, sans-serif;
+  text-transform: capitalize;
+}
+.control-binding__line { height: 8px; border-left: 1px solid var(--paper-edge); }
+.control-binding > :last-child { max-width: 150px; font-size: 12px; line-height: 1.25; }
+.controls-guide__actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.controls-guide__shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
+.controls-guide__shortcuts .control-binding {
+  flex-direction: row;
+  gap: 8px;
+  text-align: left;
+}
+.controls-guide__shortcuts kbd { flex-shrink: 0; min-width: 32px; font-size: 13px; }
+.controls-guide__shortcuts .control-binding__line { display: none; }
+
+@media (max-width: 600px) {
+  .controls-dialog .ui-panel { padding: 18px; }
+  .controls-guide__diagrams { grid-template-columns: 1fr; gap: 14px; }
+  .controls-guide__actions, .controls-guide__shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

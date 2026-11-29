@@ -1,5 +1,5 @@
 import type { Platform } from '../../domain/movement/platforms'
-import type { SurfaceDefinition } from '../../content/types'
+import type { SurfaceDefinition } from '../../content/runtime/types'
 
 /**
  * Perform world surfaces.

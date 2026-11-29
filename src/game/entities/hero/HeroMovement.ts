@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { HERO_ACTION, HERO_SETTINGS } from '../../../content/hero'
+import { HERO_ACTION, HERO_SETTINGS } from '../../../content/runtime/actors/hero'
 import type { FallDamageSettings } from '../../../domain/movement/fallDamage'
 import { FallTracker } from '../../../domain/movement/fallDamage'
 import type { Platform, VerticalState } from '../../../domain/movement/platforms'
@@ -18,6 +18,11 @@ interface MovementAccess {
   movementMultiplier(): number
   spendMovementEnergy(distance: number, jumped: boolean): void
   onDistanceMoved(distance: number): void
+  /**
+   * Notify a real airborne-to-grounded transition, including platform landings.
+   * @returns {void} Reports contact without changing movement or damage rules.
+   */
+  onLanded(): void
   takeFallDamage(amount: number): void
 }
 
@@ -166,6 +171,7 @@ export class HeroMovement {
       this.access.sprite.displayHeight
     )
     this.access.sprite.y = this.vertical.y
+    if (!wasGrounded && this.vertical.grounded) this.access.onLanded()
     // Measure the actual path without charging extra Energy for vertical movement.
     this.access.onDistanceMoved(Math.hypot(this.access.sprite.x - movementStart.x, this.access.sprite.y - movementStart.y))
     const damage = this.fallTracker.update(previous, this.vertical)

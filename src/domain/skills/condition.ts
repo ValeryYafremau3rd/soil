@@ -1,11 +1,12 @@
 import type { Character } from './character'
 import { applyCarriedBonuses } from '../inventory/items.ts'
 import type { InventoryItemDefinition } from '../inventory/items'
-import type { ItemStack } from '../inventory/loot'
+import type { ItemStack } from '../inventory/storage/loot'
 import config from '../../content/skills.json' with { type: 'json' }
-import { legendarySkill, scaleItemBuff } from './effects.ts'
-import { perkCharacter } from '../character/perks.ts'
-import type { ConsumableBuffDefinition, PerkDefinition, PerksSnapshot } from '../character/perks'
+import { legendarySkill } from './effects.ts'
+import { medicalBuffAmount, medicineMultiplier } from '../character/medicineEffects.ts'
+import { perkCharacter } from '../character/perks/perks.ts'
+import type { ConsumableBuffDefinition, PerkDefinition, PerksSnapshot } from '../character/perks/perks'
 
 type ConditionVitals = Readonly<{
   energy: number
@@ -23,10 +24,10 @@ const ratio = (current: number, maximum: number, threshold: number): number => m
   ? Math.max(0, Math.min(1, current / (maximum * threshold))) : 0
 
 /**
- * Perform condition multipliers.
- * @param {Readonly<{ energy: number; sanity: number; }>} vitals - The vitals supplied to this operation.
- * @param {Readonly<{ energy: number; sanity: number; }>} limits - The limits supplied to this operation.
- * @returns {{ energy: number; sanity: number; }} The result described by the TypeScript return signature.
+ * Scale resource deficits by their authored strengths below each penalty threshold.
+ * @param {ConditionVitals} vitals - Current Energy and Sanity points.
+ * @param {ConditionVitals} limits - Maximum points used to measure each resource fraction.
+ * @returns {{ energy: number; sanity: number }} Attribute and skill multipliers respectively.
  */
 export function conditionMultipliers(
   vitals: ConditionVitals,
@@ -36,8 +37,10 @@ export function conditionMultipliers(
   sanity: number
 } {
   return {
-    energy: ratio(vitals.energy, limits.energy, config.conditionPenaltyThreshold),
-    sanity: 1 - config.sanityPenaltyStrength * (1 - ratio(vitals.sanity, limits.sanity, config.sanityPenaltyThreshold)),
+    energy: 1 - config.energyPenaltyStrength
+      * (1 - ratio(vitals.energy, limits.energy, config.conditionPenaltyThreshold)),
+    sanity: 1 - config.sanityPenaltyStrength
+      * (1 - ratio(vitals.sanity, limits.sanity, config.sanityPenaltyThreshold)),
   }
 }
 
@@ -119,8 +122,13 @@ export function resolveEffectiveCharacter(
           ? { ...habit, willpower: 0 } : habit
       ]))
     }
+    const medicalSkills = activation ?? conditionedCharacter(
+      character, items, definitions, vitals, limits, multiplier
+    ).skills
+    // Read potency before medical buffs so Intelligence bonuses cannot amplify themselves.
+    const potency = medicineMultiplier(medicalSkills)
     const effects = buffs.filter(buff => !(medicine && protectedPenalty(buff)))
-      .map(buff => ({ ...buff, amount: scaleItemBuff(buff.amount, multiplier) }))
+      .map(buff => ({ ...buff, amount: medicalBuffAmount(buff, potency) }))
     const base = perkCharacter(character, medicine ? cleanState : state, effects, perks)
     result = conditioned ? conditionedCharacter(base, items, definitions, vitals, limits, multiplier)
       : applyCarriedBonuses(base, items, definitions, 1, 1, multiplier)

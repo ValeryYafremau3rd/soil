@@ -1,12 +1,12 @@
-import type { DayTimeController } from '../../contracts/daytime'
-import { DAY_PHASES } from '../../contracts/daytime.ts'
-import type { RestController, RestKind, RestSnapshot } from '../../contracts/rest'
+import type { DayTimeController } from '../../contracts/world/daytime'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
+import type { RestController, RestKind, RestSnapshot } from '../../contracts/world/rest'
 import { ObservableStore } from '../core/ObservableStore.ts'
-import type { StatusController } from '../../contracts/status'
+import type { StatusController } from '../../contracts/character/status'
 import { StatusService } from '../character/StatusService.ts'
 import type { Recovery } from '../../../domain/inventory/items'
-import { UI_CONFIG } from '../../../content/ui.ts'
-import type { LoadingController } from '../../contracts/loading'
+import { UI_CONFIG } from '../../../content/runtime/interface/ui.ts'
+import type { LoadingController } from '../../contracts/presentation/loading'
 
 /**
  * Perform default recovery.
@@ -173,7 +173,7 @@ export class RestService extends ObservableStore<RestSnapshot> implements RestCo
               loading.finish()
               this.pending = false
             }, loading.fadeMs)
-          }, loading.fadeMs * 2)
+          }, Math.max(loading.fadeMs * 2, loading.remainingMs))
         }
       }, loading.fadeMs)
     } else {

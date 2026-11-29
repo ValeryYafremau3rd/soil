@@ -1,6 +1,12 @@
 {
-  "fadeMs": 200,
+  "fadeMs": 600,
+  "minimumMs": 3000,
+  "otherMinimumMs": 1000,
+  "interiorDurationMs": 500,
   "readyFrames": 4,
   "readyFrameMaxMs": 100,
-  "label": "Loading"
+  "label": "Loading",
+  "backgroundLabel": "Loading background assets",
+  "tipLabel": "Survival hint",
+  "tipRotationMs": 10000
 }

@@ -1,13 +1,13 @@
 {
   "start": "greeting",
   "openingLines": [
-    "Keep the pavement clean and your papers in order. That is how we get through this.",
-    "Morning. Have you taken your prescribed tablets?",
-    "The patrols are protecting us. Please do not interfere with their work."
+    "Morning, dear. Have you taken your tablets?",
+    "Quiet streets today. Too quiet, sometimes.",
+    "The patrols are looking after us. Best not to get in their way."
   ],
   "nodes": {
     "tablet-response": {
-      "text": "Thank you very much, kind sir. Please give Nadia my heartfelt thanks as well. It is a great comfort to know that someone is looking out for us.",
+      "text": "Thank you, dear. Tell Nadia I haven't forgotten a single dose. It's a comfort knowing someone still remembers to come by.",
       "choices": [
         {
           "id": "back",
@@ -22,7 +22,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Take this parcel to the recipient named in your journal.",
+      "text": "Here you are, dear. The name is in your journal. Don't keep them waiting.",
       "choices": [
         {
           "id": "back",
@@ -32,7 +32,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Thank you. Here is your payment.",
+      "text": "Thank you, dear. Take what we agreed on. You've saved my old legs a trip.",
       "choices": [
         {
           "id": "back",
@@ -42,7 +42,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "Find the requested item and take it to the recipient in your journal.",
+      "text": "The item and the name are in your journal. See if you can help them, won't you?",
       "choices": [
         {
           "id": "back",
@@ -52,7 +52,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "Exactly what was requested. Here is your payment.",
+      "text": "That's just what they needed. Take your pay, dear.",
       "choices": [
         {
           "id": "back",
@@ -62,11 +62,11 @@
       ]
     },
     "greeting": {
-      "text": "Elena Jovanovic. I clean the streets and look after the buildings. There is enough work without people spreading rumors. What do you need? Nadia keeps telling me to take my tablets, and I do. There is no shame in following medical advice.",
+      "text": "Elena Jovanovic. I sweep these streets. Used to be children playing here before breakfast. Now at least the soldiers keep order. Nadia tells me to take my tablets, and I do. What can I do for you?",
       "choices": [
         {
           "id": "nurse-tablet-deliver",
-          "text": "[Medicine] Nadia sent me with a white tablet for you.",
+          "text": "[Medicine] Nadia sent me with a Virostat tablet for you.",
           "questId": "nurse-tablet-deliveries",
           "next": "tablet-response"
         },
@@ -134,7 +134,7 @@
       ]
     },
     "town-opinion": {
-      "text": "The capital has sent soldiers and medicine. That is more than enough proof they mean to help us. People who complain should try keeping these streets clean for a week. That student Milena keeps asking after her parents. I feel sorry for the girl, but shouting at officials will not bring anyone home.",
+      "text": "I've lived through worse winters. The government looked after us in the end. It has to be the same this time. That poor Milena keeps asking about her parents. I wish she'd stop before she gets herself into trouble.",
       "choices": [
         {
           "id": "back",
@@ -194,7 +194,7 @@
       ]
     },
     "disappear": {
-      "text": "If someone has been taken for treatment, it is for their own good. Do you think the soldiers enjoy doing that? I do not ask questions that might interfere with their duty.",
+      "text": "If they've taken someone for treatment, there must be a reason. I don't ask where. What good would it do? The soldiers have their orders, and I have my streets to sweep.",
       "choices": [
         {
           "id": "back",
@@ -354,7 +354,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Oh, a letter. Thank you, dear. I don't get many these days.",
       "choices": [
         {
           "id": "back",

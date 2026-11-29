@@ -1,9 +1,9 @@
 {
   "start": "greeting",
   "openingLines": [
-    "We cannot keep the factory running on promises. Have you heard anything useful?",
-    "Another shift, another wait for supplies. What brings you here?",
-    "The workers notice when something is missing, even if the paperwork says otherwise. What do you need?"
+    "Another shift. Still no supplies. What brings you here?",
+    "I could do with a quiet evening for once. What do you need?",
+    "The figures say we're doing fine. The machines disagree."
   ],
   "nodes": {
     "find-service-pistol-thanks": {
@@ -17,7 +17,7 @@
       ]
     },
     "greeting": {
-      "text": "Irina Kovalenko. I manage the factory work plan—shifts, repairs, what little material we have left. Lately the machines aren't the only things keeping people awake. But we still have to turn up in the morning.",
+      "text": "Irina Kovalenko. I organize the factory shifts and repairs. Wake up, work, queue for bread, go home. Sometimes I forget what day it is. Still, someone has to keep the place running. What do you need?",
       "choices": [
         {
           "id": "last-night-incident",
@@ -172,7 +172,7 @@
       ]
     },
     "scrap-request": {
-      "text": "We're down to salvaging metal from rubbish bins. It isn't much of a production plan, but it's what we have. Bring me one piece of scrap and I'll pay you 10 Thalers and give you work gloves. The caretaker empties the bins in the morning, so you'll have better luck after dark. Please be careful out there.",
+      "text": "We're salvaging metal from rubbish bins now. Bring me one usable piece of scrap. I can pay you for it. The caretaker clears the bins in the morning, so try after dark. Please be careful. A machine can wait.",
       "choices": [
         {
           "id": "accept-scrap",
@@ -198,7 +198,7 @@
       ]
     },
     "scrap-thanks": {
-      "text": "This is good metal. I can put it to use today. Here—10 Thalers and the work gloves I promised. Thank you. You have no idea how much a small thing like this helps.",
+      "text": "Good metal. We can use this today. Take your pay. And these work gloves are from our stores. Decent material; we haven't had replacements in months. Keep them.",
       "choices": [
         {
           "id": "back",
@@ -208,7 +208,7 @@
       ]
     },
     "advice": {
-      "text": "If you're exhausted, sit on a bench to rest for one phase and recover Energy. A bed or sofa will let you sleep until morning. And please, get some proper sleep. People make dangerous mistakes when they're worn out.",
+      "text": "Sit on a bench or chair for a while if you're worn out. A bed or sofa will let you sleep until morning. I've seen what happens when people try to work through exhaustion.",
       "choices": [
         {
           "id": "back",
@@ -223,7 +223,7 @@
       ]
     },
     "about": {
-      "text": "I organize shifts and repairs at the factory. In the morning and afternoon, you'll find me outside the factory; in the evening, I'm in Center. At night, I stay in apartment 31 in Living District. I've heard things moving in the street after curfew—heavy steps, sometimes a sound like metal being dragged. I don't look out. The authorities say to keep our windows shut, and on that point I'm happy to listen.",
+      "text": "I organize shifts and repairs at the factory. In the morning and afternoon, you'll find me outside the factory; in the evening, I'm in Market Square. At night, I stay in apartment 31 in Neighborhood. I've heard things moving in the street after curfew—heavy steps, sometimes a sound like metal being dragged. I don't look out. The authorities say to keep our windows shut, and on that point I'm happy to listen.",
       "choices": [
         {
           "id": "back",
@@ -253,7 +253,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Here's the parcel. The recipient is listed in your journal. Please make sure it reaches the right person—replacing anything these days is difficult.",
+      "text": "Here's the parcel. The name is in your journal. Please don't lose it; we can't replace much these days.",
       "choices": [
         {
           "id": "back",
@@ -263,7 +263,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Everything's here. Thank you for seeing it through. Here's your payment, as agreed.",
+      "text": "Thank you. Take your pay. At least that's one job finished.",
       "choices": [
         {
           "id": "back",
@@ -273,7 +273,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The item we need is listed in your journal, along with the recipient. Please take it to them when you find it. These little requests matter more than they used to.",
+      "text": "The item and recipient are in your journal. Someone's waiting for it. Please see what you can do.",
       "choices": [
         {
           "id": "back",
@@ -283,7 +283,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "Yes, that's exactly what was needed. Thank you. Here's your payment.",
+      "text": "That's it. Take what we agreed on. It'll make someone's day a little easier.",
       "choices": [
         {
           "id": "back",
@@ -339,7 +339,7 @@
       ]
     },
     "supplies-concern": {
-      "text": "The militia are inspecting the shipment? That's procedure, yes. But why do they keep the truck beside the factory until night? Please check the crates outside. You can approach at night or use Stealth 8 to avoid being noticed. I know what I'm asking. If you go after dark, don't linger in the yard, whatever you hear.",
+      "text": "The militia are inspecting it? Then why keep the truck beside the factory until night? Please check the crates outside. Go after dark, or approach unnoticed if you're good at keeping out of sight. Don't linger in the yard.",
       "choices": [
         {
           "id": "back",
@@ -349,7 +349,7 @@
       ]
     },
     "supplies-empty": {
-      "text": "Empty? Every crate? Then what have the soldiers been guarding all this time? I've promised those materials to people who can barely feed their families. I'll raise the discrepancy through the proper channels. And I'll find another way to keep the workers paid. Thank you for taking the risk. Take this spare work jacket from our stores. It's little enough for what you've done.",
+      "text": "Empty? I've promised those materials to people who can barely feed their families. I'll raise it officially, for all the good that does. Take this spare work jacket. Good cloth, and our stores won't be getting more anytime soon. Thank you.",
       "choices": [
         {
           "id": "back",
@@ -440,7 +440,7 @@
       ]
     },
     "ask-about-answer-1": {
-      "text": "The morning crew comes in looking as if they haven't slept for a week. They talk about dragging sounds, a strange cry, and footsteps that stop beneath their windows. One man swears he heard his dead brother calling him from the street. The doctors say the infection can cause hallucinations. Perhaps it can. But I heard something heavy pass my own building last night, and my neighbor heard it too. We kept the lights off until morning.",
+      "text": "The morning crew comes in looking as if they haven't slept for a week. They talk about dragging sounds, a strange cry, and footsteps that stop beneath their windows. One man swears he heard his dead brother calling him from the street. The doctors say the illness can cause hallucinations. Perhaps it can. But I heard something heavy pass my own building last night, and my neighbor heard it too. We kept the lights off until morning.",
       "choices": [
         {
           "id": "ask-more",
@@ -745,7 +745,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Thank you. It's nice to receive something other than a work order.",
       "choices": [
         {
           "id": "back",

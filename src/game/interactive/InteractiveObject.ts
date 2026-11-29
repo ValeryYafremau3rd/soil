@@ -1,13 +1,23 @@
 import type Phaser from 'phaser'
-import { GAME_SETTINGS } from '../../content/world'
+import { GAME_SETTINGS } from '../../content/runtime/rules/world'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
-import { createWorldHint, isSelectedHint } from '../rendering/createWorldHint'
+import { createWorldHint, isSelectedHint } from '../rendering/hints/createWorldHint'
+import { worldHintAnchor } from '../rendering/hints/worldHintAnchor'
+import type { WorldHintAnchor } from '../rendering/hints/worldHintAnchor'
 
 /**
  * Owns interactive object state and behavior.
  */
 export abstract class InteractiveObject<T extends Phaser.GameObjects.Image | Phaser.GameObjects.Sprite = Phaser.GameObjects.Image> {
+  /**
+   * Read this object's current Enter prompt for quest-label placement.
+   * @returns {WorldHintAnchor | undefined} Prompt bounds only while this interaction is available.
+   */
+  get questPrompt(): WorldHintAnchor | undefined {
+    return worldHintAnchor(this.hint)
+  }
+
   readonly sprite: T
   private readonly hint: Phaser.GameObjects.Text
   private readonly radius: number
@@ -53,7 +63,8 @@ export abstract class InteractiveObject<T extends Phaser.GameObjects.Image | Pha
   ): boolean {
     const nearby = enabled && this.canInteractWith(hero)
     const anchor = this.hintAnchor === 'actor' ? hero.sprite : this.sprite
-    this.hint.setVisible(nearby).setPosition(
+    // Empty prompts keep interaction available without drawing an overhead tooltip.
+    this.hint.setVisible(nearby && this.hint.text.length > 0).setPosition(
       anchor.x,
       anchor.y - anchor.displayHeight - GAME_SETTINGS.interaction.hintGap
     )

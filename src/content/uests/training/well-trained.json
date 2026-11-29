@@ -1,0 +1,60 @@
+{
+  "id": "well-trained",
+  "reward": {
+    "items": [
+      {
+        "itemId": "medal",
+        "quantity": 1
+      }
+    ]
+  },
+  "name": "Well Trained",
+  "description": "Surviving the district requires more than finding food and shelter. Collect your apartment keys from Pavel, practice defending yourself with a firearm and melee attacks, and learn to hide behind an object. Completing these tasks earns a commemorative medal and +1 Weapons, +1 Martial Arts and +1 Sneaking.",
+  "autoStart": true,
+  "stages": [
+    {
+      "id": "ask-for-work",
+      "description": "Collect your apartment keys from Pavel Sokolov.",
+      "trigger": {
+        "kind": "action",
+        "action": "workAsked"
+      }
+    },
+    {
+      "id": "gun",
+      "description": "Defeat an enemy with a gun.",
+      "parallelGroup": "training",
+      "trigger": {
+        "kind": "action",
+        "action": "gunDefeat"
+      }
+    },
+    {
+      "id": "melee",
+      "description": "Defeat an enemy with melee attacks.",
+      "parallelGroup": "training",
+      "trigger": {
+        "kind": "action",
+        "action": "meleeDefeat"
+      }
+    },
+    {
+      "id": "hide",
+      "description": "Hide behind any object.",
+      "parallelGroup": "training",
+      "trigger": {
+        "kind": "action",
+        "action": "objectHidden"
+      }
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Optional combat and stealth training helps with the dangerous final night.",
+    "implementationNotes": [
+      "Keep optional; can unlock alternate stealth dialogue."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

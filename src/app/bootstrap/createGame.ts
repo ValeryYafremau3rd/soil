@@ -2,7 +2,7 @@
 import Phaser from 'phaser'
 import { GameplayScene } from '../../game/scenes/GameplayScene'
 import type { GameServices } from '../contracts/game'
-import { GAME_SETTINGS } from '../../content/world'
+import { GAME_SETTINGS } from '../../content/runtime/rules/world'
 
 /**
  * Create game.

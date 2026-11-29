@@ -6,6 +6,8 @@ interface PatrolDeathAccess {
   health(): number
   hide(): void
   onCorpse?: () => void
+  /** Report the start of a real death once, before corpse creation. */
+  onDeath?: () => void
 }
 
 /** Owns death animation completion, corpse creation and the final visibility hold. */
@@ -40,7 +42,10 @@ export class PatrolDeathController {
    * @returns {void} Registers one sprite completion callback for this death.
    */
   begin(): void {
+    if (this.dying || this.complete) return
+
     this.dying = true
+    this.access.onDeath?.()
     this.access.sprite.clearTint().play(this.animation)
     this.access.sprite.once(`animationcomplete-${this.animation}`, () => {
       this.complete = true

@@ -1,9 +1,9 @@
-import { menuAction } from '../../platform/ui/menuNavigation'
-import { selectionIndex } from '../components/selection'
+import { menuAction } from '../../platform/ui/keyboard/menuNavigation'
+import { selectionIndex } from '../components/controls/selection'
 import { useRef, useState } from "react"
-import { CLASSES } from "../../content/classes"
-import { ITEM_BY_ID } from "../../content/items"
-import { difficultyRules } from '../../content/difficulty'
+import { CLASSES } from "../../content/runtime/rules/classes"
+import { ITEM_BY_ID } from "../../content/runtime/inventory/items"
+import { difficultyRules } from '../../content/runtime/rules/difficulty'
 import { attributeVitals } from '../../domain/skills/vitals'
 import {
   createCharacter,
@@ -15,16 +15,16 @@ import {
   activeBonusItems,
   applyCarriedBonuses
 } from "../../domain/inventory/items"
-import { ItemRequirements } from '../inventory/ItemRequirements'
-import { ItemBonusText } from '../inventory/ItemBonusText'
+import { ItemRequirements } from '../inventory/details/ItemRequirements'
+import { ItemBonusText } from '../inventory/details/ItemBonusText'
 import type { Vital } from "../../domain/inventory/items"
-import { useModalDialog } from "../../platform/ui/useModalDialog"
+import { useModalDialog } from "../../platform/ui/hooks/useModalDialog"
 import { CharacterDetails } from "../character/CharacterDetails"
-import { Button } from "../components/Button"
-import { ItemIcon } from "../inventory/ItemIcon"
-import "../components/components.css"
-import "../inventory/inventory.css"
-import "../components/dossier.css"
+import { Button } from "../components/controls/Button"
+import { ItemIcon } from "../inventory/icons/ItemIcon"
+import "../components/controls/components.css"
+import "../inventory/window/inventory.css"
+import "../components/modal/dossier.css"
 import "./classes.css"
 
 /**

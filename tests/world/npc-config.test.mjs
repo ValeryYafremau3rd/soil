@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { content } from '../helpers/content.mjs'
-import { resolveNpcPlacements } from '../../src/app/content/resolveNpcPlacements.ts'
+import { resolveNpcPlacements } from '../../src/app/content/population/resolveNpcPlacements.ts'
 
 test('clerk and caretaker visit their configured daytime districts and keep night rooms', () => {
   const { npcs, locations } = content()

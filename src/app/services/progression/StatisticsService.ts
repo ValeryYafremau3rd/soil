@@ -1,5 +1,5 @@
-import type { Statistic, StatisticsController, StatisticsSnapshot } from '../../contracts/statistics'
-import { FRACTIONAL_STATISTICS, STATISTICS } from '../../contracts/statistics.ts'
+import type { Statistic, StatisticsController, StatisticsSnapshot } from '../../contracts/character/statistics'
+import { FRACTIONAL_STATISTICS, STATISTICS } from '../../contracts/character/statistics.ts'
 import { ObservableStore } from '../core/ObservableStore.ts'
 
 /** Totals for committed gameplay actions. */

@@ -1,0 +1,98 @@
+{
+  "id": "cashier-2",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "cashier"
+    }
+  ],
+  "name": "A courier in the making",
+  "description": "Medical supplies are scarce, and Nadia has patients waiting. Zofia has entrusted you with one bandage for the district nurse. Deliver it to Nadia Morozova and return to Zofia for payment.",
+  "offeredBy": "cashier",
+  "offerText": "The nurse is waiting for medical supplies. Can you make another delivery?",
+  "prerequisites": [
+    "cashier-1"
+  ],
+  "stages": [
+    {
+      "id": "cashier-2-collect",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Receive the delivery goods from Zofia.",
+      "trigger": {
+        "kind": "accept"
+      },
+      "grantItems": [
+        {
+          "itemId": "bandage",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cashier-2-deliver-0",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-nurse"
+          }
+      ],
+      "description": "Deliver 1 Bandage to Nadia Morozova.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-nurse",
+        "choiceId": "cashier-2-deliver-0"
+      },
+      "requiredItems": [
+        {
+          "itemId": "bandage",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "bandage",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cashier-2-return",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Return to Zofia Nowak to confirm the delivery and collect your wages.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "cashier-2-return"
+      }
+    }
+  ],
+  "reward": {
+    "money": 8,
+    "items": [
+      {
+        "itemId": "flat-cap",
+        "quantity": 1
+      }
+    ]
+  },
+  "deliveryKind": "courier",
+  "_codex": {
+    "narrativeIntent": "Zofia gradually trusts the courier with more sensitive deliveries.",
+    "implementationNotes": [
+      "Preserve delivery targets and timing."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

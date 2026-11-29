@@ -1,0 +1,64 @@
+.ui-modal.travel-menu { width: max-content; max-width: calc(100vw - 32px); height: auto; }
+.travel-menu .ui-panel { padding: 8px; }
+
+.ui-modal.travel-menu--bus { width: min(620px, calc(100vw - 32px)); }
+.travel-menu--bus .ui-panel { padding: 20px; }
+.bus-destinations { display: grid; gap: 16px; }
+.bus-destinations__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bus-destinations h2 { margin: 0; font-size: 24px; }
+.bus-destinations p { margin: 0; }
+.bus-destinations__header p { color: #6f4f24; white-space: nowrap; }
+.bus-destinations__prompt { text-align: center; color: #6f6049; }
+.bus-destinations .selection-list__option {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 180px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 12px;
+}
+.bus-destinations .selection-list__marker { grid-area: 1 / 1 / 3 / 2; }
+.bus-destinations .location-preview { grid-area: 1 / 2 / 3 / 3; }
+.bus-destinations .selection-list__option > span:not(.selection-list__marker) {
+  grid-area: 1 / 3 / 2 / 4;
+  align-self: end;
+  font-size: 20px;
+  font-weight: bold;
+}
+.bus-destinations .selection-list__option > small {
+  grid-area: 2 / 3 / 3 / 4;
+  align-self: start;
+  margin-left: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6f6049;
+}
+.location-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 3px;
+}
+.bus-destinations__hint { text-align: center; color: #6f6049; font-size: 12px; line-height: 1.5; }
+.bus-destinations__error { color: #873e30; text-align: center; }
+@media (max-width: 480px) {
+  .travel-menu--bus .ui-panel { padding: 12px; }
+  .bus-destinations__header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .bus-destinations .selection-list__option {
+    grid-template-columns: 8px minmax(0, 108px) minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 10px 8px;
+  }
+  .bus-destinations .selection-list__option > span:not(.selection-list__marker) {
+    font-size: 17px;
+  }
+  .bus-destinations .selection-list__option > small { font-size: 12px; }
+}

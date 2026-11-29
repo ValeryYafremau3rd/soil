@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { DayTimeService } from '../../src/app/services/world/DayTimeService.ts'
 import { RestService } from '../../src/app/services/world/RestService.ts'
-import { DAY_PHASES } from '../../src/app/contracts/daytime.ts'
+import { DAY_PHASES } from '../../src/app/contracts/world/daytime.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 import { catalogue, content } from '../helpers/content.mjs'
 

@@ -1,13 +1,13 @@
 {
   "start": "greeting",
   "openingLines": [
-    "I spent years watching the railway. Now I watch these streets. Are you finding your way?",
-    "You look as though you have questions. I may still know a useful thing or two.",
-    "A town feels different when nobody can leave. Come, tell me what is on your mind."
+    "I keep thinking I'll hear from my parents today. Have you heard anything?",
+    "Sorry, I was thinking about home. What did you want to ask?",
+    "A town feels different when nobody can leave. What brings you here?"
   ],
   "nodes": {
     "greeting": {
-      "text": "I'm Milena Vukovic. I came home from university to find my father missing and my mother locked away in a hospital. They say the virus damaged her mind. Funny how every question in this town gets the same answer. Can I help you with something?",
+      "text": "Milena Vukovic. I came home from university for my parents. Father was gone, Mother was in hospital. They won't let me see her. I still catch myself thinking I'll go back to lectures when this is over. Sorry. Did you need something?",
       "choices": [
         {
           "id": "hospital-register-milena",
@@ -170,7 +170,7 @@
       ]
     },
     "about": {
-      "text": "I was studying away from home when everything happened. I came back for my parents. Father had vanished, and Mother was taken to the hospital for what they called severe virus-related damage. Nobody will tell me where Father went or let me speak to her. I'm still learning what's happened here. In the morning I'm on the streets of Living District; in the afternoon, Center; in the evening, Living District again. At night I stay in apartment 11 in Living District.",
+      "text": "I was studying away from home when everything happened. I came back for my parents. Father had vanished, and Mother was taken to the hospital for what they called severe neurological symptoms of the illness. Nobody will tell me where Father went or let me speak to her. I'm still learning what's happened here. In the morning I'm on the streets of Neighborhood; in the afternoon, Market Square; in the evening, Neighborhood again. At night I stay in apartment 11 in Neighborhood.",
       "choices": [
         {
           "id": "back",
@@ -185,7 +185,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Here's the parcel. The recipient is written in your journal. Please make sure it reaches them. People are depending on these little deliveries now.",
+      "text": "Here's the parcel. The name is in your journal. Please make sure it reaches them.",
       "choices": [
         {
           "id": "back",
@@ -195,7 +195,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "You brought it! Thank you. Here's your payment. It's good to know some things still get where they're meant to go.",
+      "text": "Thank you. Take what we agreed on. It's nice when something actually reaches the person waiting for it.",
       "choices": [
         {
           "id": "back",
@@ -205,7 +205,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The item and its recipient are in your journal. If you can find it, please take it to them. I know what it's like to be waiting for something that never comes.",
+      "text": "The item and recipient are in your journal. I know what it's like to wait for something that never arrives.",
       "choices": [
         {
           "id": "back",
@@ -215,7 +215,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "That's exactly it. Thank you. Here's what I promised you.",
+      "text": "You found it. Thank you. Take what I promised.",
       "choices": [
         {
           "id": "back",
@@ -225,7 +225,7 @@
       ]
     },
     "lost-suitcase": {
-      "text": "I lost my suitcase near the bus stop in Living District. It has a family photograph inside—one of the few pictures I have of us together, before Father disappeared and they took Mother away. If you find it, please bring me the photo. Keep anything else. I can give you an Athletics magazine for your trouble.",
+      "text": "I lost my suitcase near the bus stop in Neighborhood. There's a family photograph inside. One of the few I have from before Father vanished. Please bring me the photo if you find it. Keep everything else.",
       "choices": [
         {
           "id": "accept-photo-quest",
@@ -251,7 +251,7 @@
       ]
     },
     "photo-thanks": {
-      "text": "That's us. Look—Father's smiling. I almost forgot what that looked like. Thank you, really. Here's the Athletics magazine I promised. I wish I could give you more.",
+      "text": "That's us. Father never liked being photographed, but look at him smiling. Thank you. Do you follow athletics? I have a magazine from university. It's hard to find copies here. I'd like you to have it.",
       "choices": [
         {
           "id": "goodbye",
@@ -271,7 +271,7 @@
       ]
     },
     "mother-room": {
-      "text": "You're staying in room 21? Mother lived there when she worked at the factory. She kept a safe, and I still have the key. They won't let me see her at the hospital, so even an old note would mean something. Would you check the safe and bring me anything she left?",
+      "text": "You're in room 21? Mother lived there when she worked at the factory. I still have the key to her safe. They won't let me visit her. Even an old note would mean something. Would you look inside?",
       "choices": [
         {
           "id": "accept-mother-letter",
@@ -297,7 +297,7 @@
       ]
     },
     "mother-thanks": {
-      "text": "It's her handwriting... She was frightened. She never told me things had gotten this bad. They called it severe damage from the virus, but this letter raises more questions than it answers. Thank you. Please take this romance novel and some Thalers. Mother worked at the factory; maybe she left something there too. Irina Kovalenko might know.",
+      "text": "Her handwriting... She never told me she was frightened. Thank you. Take this money, and the novel I brought home from university. I've read it twice already. Mother worked at the factory. Perhaps Irina knows what happened to her things.",
       "choices": [
         {
           "id": "mother-factory",
@@ -724,7 +724,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "A letter? Thank you. I still get hopeful whenever someone brings one.",
       "choices": [
         {
           "id": "back",

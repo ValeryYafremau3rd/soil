@@ -1,5 +1,11 @@
 {
   "masterVolume": 0.8,
+  "startupTracks": [
+    "running", "jump", "chase", "fight", "miss", "punch", "shot", "spotted",
+    "titanSpotted", "monsterDeath", "door", "ui", "newDay", "read", "lockpick",
+    "container", "containerClose", "consume", "weather", "factory", "factoryInside",
+    "horror", "calm", "calm2", "theme"
+  ],
   "tracks": {
     "chase": {
       "path": "combat/chase.mp3",
@@ -14,7 +20,7 @@
       "volume": 0.7
     },
     "punch": {
-      "path": "combat/punch.mp3",
+      "path": "combat/punch.wav",
       "volume": 0.7
     },
     "shot": {
@@ -70,9 +76,21 @@
       "volume": 0.7
     },
     "running": {
-      "path": "action/running.mp3",
+      "path": "action/running.wav",
       "volume": 0.4
-    }
+    },
+    "jump": {
+      "path": "action/running.wav",
+      "volume": 0.4,
+      "durationMs": 180
+    },
+    "monsterDeath": { "path": "combat/monster_death.mp3", "volume": 0.7 },
+    "read": { "path": "action/read.mp3", "volume": 0.5 },
+    "lockpick": { "path": "action/lockpick.mp3", "volume": 0.5 },
+    "container": { "path": "action/container_open.wav", "volume": 0.5 },
+    "containerClose": { "path": "action/container_close.wav", "volume": 0.5 },
+    "consume": { "path": "action/consume.mp3", "volume": 0.5 },
+    "weather": { "path": "ambient/weather.mp3", "volume": 0.4 }
   },
   "events": {
     "shot": "shot",
@@ -81,8 +99,18 @@
     "door": "door",
     "ui": "ui",
     "wake": "newDay",
-    "death": "newDay"
+    "death": "newDay",
+    "jump": "jump",
+    "monsterDeath": "monsterDeath",
+    "read": "read",
+    "equip": "ui",
+    "lockpick": "lockpick",
+    "container": "container",
+    "containerClose": "containerClose",
+    "consume": "consume"
   },
+  "uiReplacements": ["read", "equip", "lockpick", "container", "containerClose", "consume"],
+  "weatherAmbient": { "track": "weather", "conditions": ["rain", "snow"], "outside": 1, "inside": 0.25 },
   "music": {
     "loading": "theme",
     "ending": "theme",

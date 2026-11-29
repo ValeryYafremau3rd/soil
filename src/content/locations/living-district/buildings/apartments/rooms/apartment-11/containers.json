@@ -22,7 +22,8 @@
   {
     "id": "dusan-apartment-11-loot",
     "type": "suitcase",
-    "x": 370.7,
+    "x": 153,
+    "heightOffset": 0,
     "scale": 0.6875,
     "quality": 5,
     "locked": false,

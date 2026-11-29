@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { removeEdgeBackground } from '../../src/game/rendering/removeEdgeBackground.ts'
+import { removeEdgeBackground } from '../../src/game/rendering/textures/removeEdgeBackground.ts'
 
 test('checkerboard removal preserves the object and its enclosed pale window', () => {
   const data = new Uint8ClampedArray(5 * 5 * 4).fill(255)

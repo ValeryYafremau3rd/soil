@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { DAY_PHASES } from '../../src/app/contracts/daytime.ts'
+import { DAY_PHASES } from '../../src/app/contracts/world/daytime.ts'
 import { DayTimeService } from '../../src/app/services/world/DayTimeService.ts'
 import { TravelService } from '../../src/app/services/world/TravelService.ts'
-import { resolveNpcPlacements } from '../../src/app/content/resolveNpcPlacements.ts'
+import { resolveNpcPlacements } from '../../src/app/content/population/resolveNpcPlacements.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 import { catalogue, content } from '../helpers/content.mjs'
 

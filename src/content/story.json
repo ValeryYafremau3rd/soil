@@ -8,7 +8,6 @@
     "officialBlocked": "The checkpoint requires the confidential handoff and an exit permit. A work pass is not sufficient. Make room for the quest reward.",
     "leave": "Leave.",
     "complete": "Prologue complete.",
-    "save": "Save ending",
     "load": "Load game",
     "newGame": "New game"
   },
@@ -99,7 +98,7 @@
       "locationId": "factory",
       "buildingId": "factory-main",
       "floor": 0,
-      "x": 250,
+      "x": 410,
       "questId": "factory-missing-worker",
       "stageId": "inspect-locker",
       "text": "An abandoned locker holds a night-shift maintenance slip. The worker was assigned to the sealed workshop. There is no record here of his death."
@@ -110,7 +109,7 @@
       "locationId": "factory",
       "buildingId": "factory-main",
       "floor": 0,
-      "x": 1500,
+      "x": 994,
       "questId": "factory-locked-workshop",
       "stageId": "enter-workshop",
       "text": "The maintenance passage bypasses the sealed main door. Beyond it, reinforced containment doors bear the same supply markings as the ledger. The records do not explain what was held here."
@@ -191,7 +190,7 @@
       "id": "resident-confiscation-notice",
       "name": "Apartment inquiry notice",
       "locationId": "living-district",
-      "x": 1250,
+      "x": 2400,
       "absentNpcId": "citizen-caretaker",
       "fallbackNpcId": "citizen-caretaker",
       "text": "The resident has been detained for a containment inquiry. Notes left at the apartment preserve the tablet delivery acknowledgement and her earlier account of the district."

@@ -25,19 +25,20 @@ Production output goes to dist/. The canvas fits a 960 x 540 logical viewport.
 This runs on desktop and mobile browsers. Native desktop installers and mobile app
 packages need wrappers and platform testing later. No native tooling is configured.
 
-## GitHub Pages
+## Vercel deployment
 
-The repository root contains this game's package.json. The Pages workflow builds
-and publishes dist/ on pushes to main, or when run manually from GitHub Actions.
-Vite uses /soil/ as its base path for the soil repository.
+Import ValeryYafremau3rd/soil into Vercel. This repository contains package.json
+at its root, so leave Root Directory at its default. Use the Vite framework preset,
+npm ci as the install command, npm run build as the build command, and dist as
+the output directory. No environment variables are required.
 
-In the repository's Settings → Pages, select GitHub Actions as the deployment source.
-After the changes are committed and pushed, check the Deploy SOIL to GitHub Pages
-workflow in the Actions tab. The published URL is
-https://ValeryYafremau3rd.github.io/soil/.
+Vercel publishes the game at the domain root. Connected Git deployments rebuild
+automatically when changes are pushed. To deploy local changes using the Vercel
+CLI, run `npx vercel login` once, then `npm run deploy` from this directory.
+The deploy script uses `npx vercel --prod` to publish to production and prompts
+for project linking on the first run. npm may prompt to download the Vercel CLI.
 
-Run npm run build and npm run preview to preview the production build locally;
-open the printed URL under /soil/.
+Run npm run build and npm run preview to preview the production build locally.
 
 ## Game versions and saves
 

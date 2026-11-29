@@ -1,4 +1,4 @@
-import type { HudController, HudSnapshot } from '../../contracts/hud'
+import type { HudController, HudSnapshot } from '../../contracts/presentation/hud'
 import { ObservableStore } from '../core/ObservableStore.ts'
 
 /**

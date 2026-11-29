@@ -2,11 +2,11 @@ import skillConfig from '../../../content/skills.json' with { type: 'json' }
 import type { QuestDefinition, QuestProgress, CourierBoard } from './types'
 
 /**
- * Check whether quest completed is true.
- * @param {string} id - The id supplied to this operation.
- * @param {readonly QuestProgress[]} progress - The progress supplied to this operation.
- * @param {readonly QuestDefinition[]} definitions - Authored definitions used to resolve identifiers and rules.
- * @returns {boolean} Whether the requested condition is satisfied.
+ * Recognize a finished quest by comparing saved progress with its authored stage count.
+ * @param {string} id - Quest identifier being checked.
+ * @param {readonly QuestProgress[]} progress - Saved attempts and their current stage indices.
+ * @param {readonly QuestDefinition[]} definitions - Authored quest definitions.
+ * @returns {boolean} Whether a known quest has reached its final stage boundary.
  */
 export function isQuestCompleted(
   id: string,
@@ -15,16 +15,17 @@ export function isQuestCompleted(
 ): boolean {
   const definition = definitions.find(quest => quest.id === id)
 
-  return !!definition && progress.some(entry => entry.questId === id && entry.stageIndex >= definition.stages.length)
+  return !!definition && progress.some(entry =>
+    entry.questId === id && entry.stageIndex >= definition.stages.length)
 }
 
 /**
  * Derive trust from current persuasion and finished story quests, including older saves.
- * @param {string} npcId - The npc id supplied to this operation.
- * @param {readonly QuestProgress[]} progress - The progress supplied to this operation.
- * @param {readonly QuestDefinition[]} definitions - Authored definitions used to resolve identifiers and rules.
- * @param {number} persuasion - The persuasion supplied to this operation.
- * @returns {number} The calculated numeric result.
+ * @param {string} npcId - Resident whose completed jobs contribute trust.
+ * @param {readonly QuestProgress[]} progress - Current quest completion records.
+ * @param {readonly QuestDefinition[]} definitions - Authored jobs and final dialogue recipients.
+ * @param {number} [persuasion=0] - Effective persuasion points before trust conversion.
+ * @returns {number} Trust points capped at five, or zero for an absent resident ID.
  */
 export function npcTrust(
   npcId: string,
@@ -43,18 +44,19 @@ export function npcTrust(
 
       const recipient = quest.stages.findLast(stage => stage.trigger.kind === 'dialogue')?.trigger
 
-      return (quest.offeredBy ?? (recipient?.kind === 'dialogue' ? recipient.npcId : undefined)) === npcId
+      const recipientId = recipient?.kind === 'dialogue' ? recipient.npcId : undefined
+      return (quest.offeredBy ?? recipientId) === npcId
     }).map(quest => quest.id)).size
   )
 }
 
 /**
- * Check whether quest available is true.
- * @param {QuestDefinition} quest - The quest supplied to this operation.
- * @param {readonly QuestProgress[]} progress - The progress supplied to this operation.
- * @param {CourierBoard} board - The board supplied to this operation.
- * @param {readonly QuestDefinition[]} definitions - Authored definitions used to resolve identifiers and rules.
- * @returns {boolean} Whether the requested condition is satisfied.
+ * Check prerequisites, competing deliveries and daily acceptance before offering a quest.
+ * @param {QuestDefinition} quest - Quest being considered for acceptance.
+ * @param {readonly QuestProgress[]} progress - Saved quest attempts.
+ * @param {CourierBoard} board - Today's offered and already accepted repeatable jobs.
+ * @param {readonly QuestDefinition[]} [definitions=[]] - Definitions for prerequisite checks.
+ * @returns {boolean} Whether this quest can be offered under current progress and board state.
  */
 export function isQuestAvailable(
   quest: QuestDefinition,
@@ -62,52 +64,23 @@ export function isQuestAvailable(
   board: CourierBoard,
   definitions: readonly QuestDefinition[] = []
 ): boolean {
-  if (quest.deliveryKind && definitions.some(other => other.id !== quest.id && other.deliveryKind === quest.deliveryKind
-    && progress.some(entry => entry.questId === other.id && !entry.failed && entry.stageIndex < other.stages.length))) return false
+  const deliveryInProgress = quest.deliveryKind && definitions.some(other => {
+    const sameDeliveryKind = other.id !== quest.id && other.deliveryKind === quest.deliveryKind
+    return sameDeliveryKind && progress.some(entry => entry.questId === other.id
+      && !entry.failed && entry.stageIndex < other.stages.length)
+  })
+  if (deliveryInProgress) return false
 
-  if (quest.prerequisites?.some(id => !isQuestCompleted(id, progress, definitions))) return false
+  const missingPrerequisite = quest.prerequisites?.some(id =>
+    !isQuestCompleted(id, progress, definitions))
+  if (missingPrerequisite) return false
 
   const current = progress.find(entry => entry.questId === quest.id)
   if (!quest.repeatable) return !current
 
-  return board.offeredQuestIds.includes(quest.id) && !board.acceptedQuestIds.includes(quest.id)
-    && (!current || current.failed || current.stageIndex >= quest.stages.length)
-}
-
-/**
- * Share the board offer limit between presentation and acceptance.
- * @param {readonly QuestDefinition[]} definitions - Authored definitions used to resolve identifiers and rules.
- * @param {readonly QuestProgress[]} progress - The progress supplied to this operation.
- * @param {CourierBoard} board - The board supplied to this operation.
- * @param {number} findItemMaxPrice - The find item max price supplied to this operation.
- * @returns {QuestDefinition[]} The result described by the TypeScript return signature.
- */
-export function availableBoardQuests(
-  definitions: readonly QuestDefinition[],
-  progress: readonly QuestProgress[],
-  board: CourierBoard,
-  findItemMaxPrice: number
-): QuestDefinition[] {
-  const activeRequest = definitions.some(quest => quest.findItem && progress.some(entry => entry.questId === quest.id
-    && entry.stageIndex < quest.stages.length))
-  let courierOffered = definitions.some(quest => quest.deliveryKind === 'courier' && progress.some(entry => entry.questId === quest.id && !entry.failed && entry.stageIndex < quest.stages.length))
-  let requestOffered = activeRequest
-
-  return definitions.filter(quest => {
-    if (quest.autoStart || quest.morningStart || quest.offeredBy || !isQuestAvailable(quest, progress, board, definitions)) return false
-
-    if (quest.deliveryKind === 'courier') {
-      if (courierOffered) return false
-
-      courierOffered = true
-    }
-
-    if (!quest.findItem) return true
-
-    if (requestOffered || !quest.reward?.money || quest.reward.money > findItemMaxPrice * 2) return false
-
-    requestOffered = true
-
-    return true
-  })
+  const offeredToday = board.offeredQuestIds.includes(quest.id)
+    && !board.acceptedQuestIds.includes(quest.id)
+  const previousAttemptFinished = !current || current.failed
+    || current.stageIndex >= quest.stages.length
+  return offeredToday && previousAttemptFinished
 }

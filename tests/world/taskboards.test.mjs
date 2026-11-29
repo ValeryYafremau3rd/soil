@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { assembleContent } from '../../src/app/content/assembleContent.ts'
-import { expandLocationFiles } from '../../src/app/content/expandLocationFiles.ts'
+import { expandLocationFiles } from '../../src/app/content/assembly/locations/expandLocationFiles.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 import { PlacedObjectManager } from '../../src/game/interactive/PlacedObjectManager.ts'
 import { HudService } from '../../src/app/services/ui/HudService.ts'
@@ -23,7 +23,12 @@ test('locations own taskboard placements with reusable street and wall definitio
 
 test('taskboards are optional, can be disabled, and new definition files are discovered', () => {
   const files = contentFiles()
+  const removed = new Set(files['./locations/factory.json'].taskboards.map(board => board.id))
   delete files['./locations/factory.json'].taskboards
+  for (const [path, quest] of Object.entries(files)) if (path.startsWith('./uests/')) {
+    quest.startTargets = quest.startTargets?.filter(target =>
+      target.kind !== 'taskboard' || !removed.has(target.id))
+  }
   files['./taskboards/noticeboard.json'] = structuredClone(files['./taskboards/street.json'])
   files['./locations/center.json'].taskboards[0].type = 'noticeboard'
   files['./locations/center.json'].taskboards[0].enabled = false

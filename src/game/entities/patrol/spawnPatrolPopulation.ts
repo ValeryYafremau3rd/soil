@@ -1,19 +1,19 @@
 import type Phaser from 'phaser'
-import { resolveNpcPlacements } from '../../../app/content/resolveNpcPlacements'
-import { resolveOutdoorPatrols } from '../../../app/content/resolveOutdoorPatrols'
-import type { PatrolSpace } from '../../../app/content/resolvePatrolPopulation'
-import { resolveEmptyInteriorSpawns, resolvePatrolEncounter } from '../../../app/content/resolvePatrolPopulation'
-import type { DayPhase } from '../../../app/contracts/daytime'
-import { HERO_SETTINGS } from '../../../content/hero'
-import { LOCATIONS } from '../../../content/locations'
-import { NPCS } from '../../../content/npcs'
-import { PATROLS } from '../../../content/patrols'
-import type { PatrolDefinition } from '../../../content/types'
-import { GAME_SETTINGS } from '../../../content/world'
+import { resolveNpcPlacements } from '../../../app/content/population/resolveNpcPlacements'
+import { resolveOutdoorPatrols } from '../../../app/content/population/resolveOutdoorPatrols'
+import type { PatrolSpace } from '../../../app/content/population/resolvePatrolPopulation'
+import { resolveEmptyInteriorSpawns, resolvePatrolEncounter } from '../../../app/content/population/resolvePatrolPopulation'
+import type { DayPhase } from '../../../app/contracts/world/daytime'
+import { HERO_SETTINGS } from '../../../content/runtime/actors/hero'
+import { LOCATIONS } from '../../../content/runtime/world/locations'
+import { NPCS } from '../../../content/runtime/actors/npcs'
+import { PATROLS } from '../../../content/runtime/actors/patrols'
+import type { PatrolDefinition } from '../../../content/runtime/types'
+import { GAME_SETTINGS } from '../../../content/runtime/rules/world'
 import type { DifficultyRules } from '../../../domain/character/difficulty'
 import { patrolDifficulty, patrolMovementDifficulty } from '../../../domain/character/difficulty'
 import type { FearSettings } from '../../../domain/combat/patrolCombat'
-import { interiorNpcScale } from '../../rendering/interiorNpcScale'
+import { interiorNpcScale } from '../../rendering/actors/interiorNpcScale'
 import { Patrol } from '../Patrol'
 
 /** Interior ownership attached to each spawned patrol. */
@@ -35,6 +35,7 @@ interface PopulationSetup {
   random: () => number
   heroContext: { buildingId?: string; roomId?: string }
   day: number
+  onMonsterDeath?: () => void
   onCorpse?: (source: Phaser.GameObjects.Sprite, definition: PatrolDefinition,
     context: PatrolContext) => void
   register(patrol: Patrol, definition: PatrolDefinition, context: PatrolContext,
@@ -48,7 +49,7 @@ interface PopulationSetup {
  */
 export function spawnPatrolPopulation({
   scene, locationId, phase, groundY, width, difficulty, spaces,
-  random, heroContext, day, onCorpse, register,
+  random, heroContext, day, onCorpse, onMonsterDeath, register,
 }: PopulationSetup): Patrol[] {
   const patrols: Patrol[] = []
 
@@ -93,7 +94,9 @@ export function spawnPatrolPopulation({
         y,
         bounds,
         definition.kind === 'monster' ? chaseBounds : bounds,
-        definition.corpseLoot && onCorpse ? () => onCorpse(patrol.sprite, definition, context) : undefined
+        definition.corpseLoot && onCorpse
+          ? () => onCorpse(patrol.sprite, definition, context) : undefined,
+        definition.kind === 'monster' ? onMonsterDeath : undefined,
       )
       register(patrol, definition, context, combat.fear)
       patrols.push(patrol)

@@ -1,6 +1,6 @@
 ﻿import assert from 'node:assert/strict'
 import test from 'node:test'
-import { lootTableFiles } from '../../src/app/content/lootTableFiles.ts'
+import { lootTableFiles } from '../../src/app/content/assembly/lootTableFiles.ts'
 import { contentFiles, content } from '../helpers/content.mjs'
 
 test('vendor and corpse tables expand without mutating authored references', () => {

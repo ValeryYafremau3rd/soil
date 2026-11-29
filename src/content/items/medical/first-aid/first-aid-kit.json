@@ -1,0 +1,23 @@
+{
+  "id": "first-aid-kit",
+  "price": 14,
+  "name": "First aid kit",
+  "description": "Fully restores Health, Energy and Sanity after granting +10 to each maximum, plus 5% damage and fear resistance for four phases or until sleep. Reuse refreshes the bonuses without stacking.",
+  "fullRecovery": true,
+  "consumable": true,
+  "maxStack": 5,
+  "recovery": {},
+  "rarity": "rare",
+  "quality": 4,
+  "category": "Medical",
+  "icon": {
+    "x": 375,
+    "y": 270,
+    "width": 170,
+    "height": 145
+  },
+  "scale": 1,
+  "skillRequirements": {
+    "medicine": 12
+  }
+}

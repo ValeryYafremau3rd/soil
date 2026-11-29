@@ -1,7 +1,7 @@
 {
   "outer": {
     "key": "bar-outer",
-    "groundY": 495,
+    "groundY": 464.375,
     "crop": {
       "x": 0,
       "y": 0,
@@ -10,7 +10,7 @@
     },
     "floors": [
       {
-        "y": 495,
+        "y": 464.375,
         "left": 25,
         "right": 975,
         "ceiling": 0
@@ -26,7 +26,7 @@
   },
   "inner": {
     "key": "bar-inner",
-    "groundY": 520,
+    "groundY": 485.375,
     "crop": {
       "x": 0,
       "y": 0,
@@ -35,7 +35,7 @@
     },
     "floors": [
       {
-        "y": 520,
+        "y": 485.375,
         "left": 35,
         "right": 950,
         "ceiling": 120
@@ -60,7 +60,7 @@
   "interactionRadius": 38,
   "stairDurationMs": 1400,
   "scale": 0.8,
-  "name": "bar",
+  "name": "Bar",
   "sprites": [
     {
       "key": "bar-outer",

@@ -1,10 +1,10 @@
-import { UI_CONFIG } from '../../../content/ui.ts'
+import { UI_CONFIG } from '../../../content/runtime/interface/ui.ts'
 import type { SaveGame } from '../../contracts/save'
 import { ObservableStore } from '../core/ObservableStore.ts'
 import { DayTimeService } from './DayTimeService.ts'
-import { DAYTIME_CONFIG } from '../../../content/daytime.ts'
-import type { DayTimeController } from '../../contracts/daytime'
-import type { TravelController, TravelLocation, TravelSnapshot, TravelMode } from '../../contracts/travel'
+import { DAYTIME_CONFIG } from '../../../content/runtime/rules/daytime.ts'
+import type { DayTimeController } from '../../contracts/world/daytime'
+import type { TravelController, TravelLocation, TravelSnapshot, TravelMode } from '../../contracts/world/travel'
 
 /**
  * Owns travel service state and behavior.

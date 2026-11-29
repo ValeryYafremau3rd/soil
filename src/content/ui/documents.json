@@ -1,0 +1,7 @@
+{
+  "manual": { "label": "Manual", "path": "docs/S.O.I.L.-Player-Manual.pdf" },
+  "documentation": {
+    "label": "Documentation",
+    "path": "docs/S.O.I.L.-Project-Documentation.pdf"
+  }
+}

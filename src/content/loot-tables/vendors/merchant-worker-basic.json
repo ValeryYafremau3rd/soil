@@ -1,6 +1,7 @@
 {
   "categories": [
-    "Tool"
+    "Tool",
+    "Other"
   ],
   "minItems": 1,
   "maxItems": 2,
@@ -34,10 +35,6 @@
     {
       "itemId": "cloth",
       "chance": 0.86
-    },
-    {
-      "itemId": "compact-pistol",
-      "chance": 0.06
     },
     {
       "itemId": "compass",
@@ -140,10 +137,6 @@
       "chance": 0.2
     },
     {
-      "itemId": "revolver",
-      "chance": 0.05
-    },
-    {
       "itemId": "rope",
       "chance": 0.25
     },
@@ -154,14 +147,6 @@
     {
       "itemId": "screwdriver",
       "chance": 0.4
-    },
-    {
-      "itemId": "service-pistol",
-      "chance": 0.05
-    },
-    {
-      "itemId": "shotgun-shells",
-      "chance": 0.29
     },
     {
       "itemId": "soldering-iron",

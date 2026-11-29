@@ -1,4 +1,4 @@
-import { DAY_PHASES } from '../../contracts/daytime.ts'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
 import { array, boolean, choice, number, object, optional, text } from '../schema.ts'
 export const positive = number(Number.MIN_VALUE)
 export const integer = number(0, true)

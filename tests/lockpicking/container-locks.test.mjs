@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { catalogue, content } from '../helpers/content.mjs'
-import { buildContainerSeeds } from '../../src/app/content/containerSeeds.ts'
-import { roomContainerPlacements } from '../../src/app/content/roomContainerPlacements.ts'
+import { buildContainerSeeds } from '../../src/app/content/inventory/containerSeeds.ts'
+import { roomContainerPlacements } from '../../src/app/content/assembly/locations/roomContainerPlacements.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
 import { LockpickingService } from '../../src/app/services/puzzles/LockpickingService.ts'
@@ -69,6 +69,7 @@ test('locked containers require lockpicking during daytime and remain closed aft
 
 test('failure spends one lockpick, retains the lock and loot, and unlocked containers bypass the puzzle', () => {
   const { inventory, locks, expire } = setup()
+  locks.restoreState(['1:previous'])
   inventory.openContainer('locked')
   expire()
   assert.equal(inventory.getSnapshot().containers.locked.locked, true)

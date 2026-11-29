@@ -1,10 +1,10 @@
 import { useState, useSyncExternalStore } from 'react'
-import type { InventoryController } from '../../app/contracts/inventory'
-import type { QuestController } from '../../app/contracts/quests'
-import { ITEMS, ITEM_BY_ID } from '../../content/items'
-import { NPCS } from '../../content/npcs'
-import { ItemNote } from '../notes/ItemNote'
-import { itemGroup } from '../notes/itemGroups'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import type { QuestController } from '../../app/contracts/progression/quests'
+import { ITEMS, ITEM_BY_ID } from '../../content/runtime/inventory/items'
+import { NPCS } from '../../content/runtime/actors/npcs'
+import { ItemNote } from '../notes/items/ItemNote'
+import { itemGroup } from '../notes/items/itemGroups'
 import { developerKeyboard } from './developerKeyboard'
 import '../notes/notes.css'
 
@@ -28,6 +28,7 @@ export function DeveloperConsole({ inventory, quests }: {
   const selected = entries.find(entry => entry.id === selection) ?? entries[0]
   const quest = tab === 'quests' ? definitions.find(entry => entry.id === selected?.id) : undefined
   const active = !!quest && quests.isActive(quest.id)
+  const completed = !!quest && !quest.repeatable && quests.isCompleted(quest.id)
   const groups = new Map<string, {
     id: string
     name: string
@@ -73,7 +74,7 @@ export function DeveloperConsole({ inventory, quests }: {
       const added = inventory.tryExchangeItems([], [{ itemId: selected.id, quantity: 1 }])
       setMessage(added ? `Added: ${selected.name}.` : 'No free room in inventory.')
     } else {
-      setMessage(quests.startForTesting(selected.id) ? `Started: ${selected.name}.` : 'Quest is already active.')
+      setMessage(quests.startForTesting(selected.id) ? `Started: ${selected.name}.` : 'Quest is already active or completed.')
     }
   }
 
@@ -121,8 +122,9 @@ export function DeveloperConsole({ inventory, quests }: {
             <ol>{quest?.stages.map(stage => <li key={stage.id}>{stage.description}</li>)}</ol>
           </>}
           <p><code>{selected.id}</code></p>
-          <button type="button" disabled={active} onClick={act}>
-            {tab === 'items' ? 'Add one to inventory' : active ? 'Already active' : 'Start quest without conditions'}
+          <button type="button" disabled={active || completed} onClick={act}>
+            {tab === 'items' ? 'Add one to inventory' : completed ? 'Completed'
+              : active ? 'Already active' : 'Start quest without conditions'}
           </button>
         </>}
         <p role="status">{message}</p>

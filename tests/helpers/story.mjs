@@ -21,10 +21,10 @@ export function progressFor(data, id, stageIndex) {
 }
 
 /** Real inventory, quest and dialogue services; no Phaser or Vite discovery under Node. */
-export function storySetup(items = [], phase = 'night', skills = () => ({})) {
+export function storySetup(items = [], phase = 'night', skills = () => ({}), containers = []) {
   const data = content(), notifications = []
   const daytime = new DayTimeService(1, phase)
-  const inventory = new InventoryService(data.items, [], () => 0, items)
+  const inventory = new InventoryService(data.items, containers, () => 0, items)
   const quests = new QuestService(data.quests, inventory, text => notifications.push(text), daytime)
   let story
   const dialogue = new DialogueService(undefined, {

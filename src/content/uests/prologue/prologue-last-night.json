@@ -1,0 +1,87 @@
+{
+  "id": "prologue-last-night",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-clerk"
+    }
+  ],
+  "name": "The Last Night",
+  "description": "The factory investigation, missing patient records and military supply codes point toward a nighttime operation. Compare the evidence with Pavel, identify the convoy departure and reach the restricted factory area at night. Find out what the operation means for your chances of leaving the district.",
+  "offeredBy": "citizen-clerk",
+  "offerText": "The records point to a nighttime operation at the factory.",
+  "prerequisites": [
+    "factory-locked-workshop",
+    "hospital-no-visitors",
+    "clerk-official-seal"
+  ],
+  "stages": [
+    {
+      "id": "compare-evidence",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ],
+      "description": "Compare the factory, hospital and government evidence with Pavel to identify the convoy departure.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "last-night-evidence"
+      }
+    },
+    {
+      "id": "reach-factory",
+      "targets": [{ "kind": "interaction", "id": "factory-convoy-entry" }],
+      "description": "At night only, inspect the Convoy maintenance route in the restricted factory area.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "last-night-factory"
+      },
+      "worldInteraction": "factory-convoy-entry",
+      "phases": [
+        "night"
+      ]
+    },
+    {
+      "id": "witness-incident",
+      "targets": [{ "kind": "interaction", "id": "factory-convoy-incident" }],
+      "description": "At night only, inspect the Convoy observation point and discover a possible route beyond the district.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "last-night-incident"
+      },
+      "worldInteraction": "factory-convoy-incident",
+      "phases": [
+        "night"
+      ]
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Three separate investigations converge on a nighttime operation at the factory.",
+    "implementationNotes": [
+      "Unlock only when all three branch finales are complete, regardless of order.",
+      "Use world-object interaction for factory entry; current dialogue triggers are compatibility stubs.",
+      "Incident reveals a massive creature but does not explain the larger origin of the outbreak.",
+      "After incident set escape_routes_unlocked; Titan strange-key route and Pavel permit route are alternatives.",
+      "If Dusan arrested, his workshop is closed but maintenance access remains obtainable through discovered notes.",
+      "If Milena detained, optional rescue can occur during convoy chaos; do not hard-lock ending."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [
+      "factory-locked-workshop",
+      "hospital-no-visitors",
+      "clerk-official-seal"
+    ],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "escape_routes_unlocked",
+        "value": true
+      }
+    ]
+  }
+}

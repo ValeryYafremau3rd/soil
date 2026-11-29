@@ -1,9 +1,9 @@
 {
   "start": "greeting",
   "openingLines": [
-    "Have a look while you can. I never know what the next delivery will bring.",
-    "I can help you at the counter, but I cannot promise what will be on the shelves tomorrow.",
-    "Buying, selling, or looking for work? Let us see what we can arrange."
+    "Have a look while there's still something on the shelves.",
+    "No, I don't know when the next truck is coming. What do you need?",
+    "Buying, selling, or looking for work?"
   ],
   "barter": {
     "id": "merchant:cashier",
@@ -19,7 +19,7 @@
   },
   "nodes": {
     "greeting": {
-      "text": "Zofia Nowak. I manage the shop and its allocations. Every item comes through approved channels, so please don't ask me to sell what hasn't been issued. Mr. Sokolov keeps the records in order. If everyone did their part, we'd have far fewer problems.",
+      "text": "Zofia Nowak. I run the shop. People look at empty shelves as if I've hidden their supper. I can only sell what's issued. Mr. Sokolov keeps the allocations in order. What do you need?",
       "choices": [
         {
           "id": "official-seal-cashier",
@@ -200,7 +200,7 @@
       ]
     },
     "advice": {
-      "text": "You have six inventory slots. Stack what you can and leave room before collecting deliveries. Order begins with small things. People who cannot organize a bag shouldn't lecture the authorities on organizing a city.",
+      "text": "Leave room in your bag before collecting parcels. Pack identical goods together. Six spaces fill up quickly, and I can't have deliveries left on the pavement.",
       "choices": [
         {
           "id": "back",
@@ -215,7 +215,7 @@
       ]
     },
     "about": {
-      "text": "I run the shop in Center and coordinate deliveries with Pavel Sokolov, the capital's representative. He's a capable man, whatever people say. I'm at the shop morning, afternoon, and evening. At night I go straight home to apartment 41 in Living District. I lock my door, take my tablets, and sleep. That's what sensible people do.",
+      "text": "I run the shop in Market Square and coordinate deliveries with Pavel Sokolov, the capital's representative. He's a capable man, whatever people say. I'm at the shop morning, afternoon, and evening. At night I go straight home to apartment 41 in Neighborhood. I lock my door, take my tablets, and sleep. That's what sensible people do.",
       "choices": [
         {
           "id": "back",
@@ -245,7 +245,7 @@
       ]
     },
     "cashier-1-cashier-1-return": {
-      "text": "Delivery confirmed. Here's your pay, and a leather belt from the shop stock. Keep your delivery things secured. See? When people follow instructions, things get done. Ask me for another assignment.",
+      "text": "Viktor signed? Good. Take your wages. There's a leather belt from the shop stock, too. Proper leather is difficult to get now. It'll keep your things secure. Ask me about the next delivery.",
       "choices": [
         {
           "id": "back",
@@ -275,7 +275,7 @@
       ]
     },
     "cashier-2-cashier-2-return": {
-      "text": "Here's your pay and a cap. You're qualified for courier work now. It's a modest responsibility, but responsibility is how we keep this town alive.",
+      "text": "Good work. Take your wages. I've put aside a cap for you; the material is quite decent. You can take regular courier assignments now. I need people I can depend on.",
       "choices": [
         {
           "id": "back",
@@ -290,7 +290,7 @@
       ]
     },
     "cashier-3-cashier-3-accept": {
-      "text": "One set of batteries for Dusan Markovic. Deliver them and return for payment within one day—four phases, including the return trip. If he starts complaining about the government, remind him the factory still runs on supplies the government provides.",
+      "text": "One set of batteries for Dusan Markovic. Deliver them and return for payment within one day—including the return trip. If he starts complaining about the government, remind him the factory still runs on supplies the government provides.",
       "choices": [
         {
           "id": "back",
@@ -305,7 +305,7 @@
       ]
     },
     "cashier-3-cashier-3-return": {
-      "text": "On time. Good. Here's your pay and a bag; you'll be carrying several deliveries at once soon. I wish every worker were this dependable.",
+      "text": "On time. Good. Take your wages. I've kept a sturdy bag aside for you. We hardly get these anymore, and you'll soon be carrying several parcels at once.",
       "choices": [
         {
           "id": "back",
@@ -320,7 +320,7 @@
       ]
     },
     "cashier-4-cashier-4-accept": {
-      "text": "Two deliveries: one roll of duct tape to Elena Jovanovic and one water bottle to Irina Kovalenko. Return within one day—four phases, including your return. Both women understand the value of honest work.",
+      "text": "Two deliveries: one roll of duct tape to Pavel Sokolov and one water bottle to Irina Kovalenko. Return within one day—including your return. Both recipients understand the value of honest work.",
       "choices": [
         {
           "id": "back",
@@ -335,7 +335,7 @@
       ]
     },
     "cashier-4-cashier-4-return": {
-      "text": "Here are your wages and a courier night pass. Carry it and the patrols will treat you as an authorized courier, as they would during the day. The pass does not protect you from whatever dangerous things may be outside. The militia has its reasons for the curfew; don't test them unnecessarily.",
+      "text": "Both deliveries accounted for. Your wages are ready. I've also arranged a night courier pass. Show it to the patrols and they'll treat you as an authorized courier. It won't protect you from anything else outside. Don't give me reason to regret this.",
       "choices": [
         {
           "id": "back",
@@ -350,7 +350,7 @@
       ]
     },
     "cashier-5-cashier-5-accept": {
-      "text": "There's a bandage in the courier crate near the shop in Center. Collect it at night, deliver it to Nadia Morozova the next morning, and return before afternoon. Keep your night pass with you and follow the patrols' instructions without argument.",
+      "text": "There's a bandage in the wooden crate labeled Smuggler crate just to the right of the shop in Market Square. Collect it at night, deliver it to Nadia Morozova the next morning, and return before afternoon. Keep your night pass with you and follow the patrols' instructions without argument.",
       "choices": [
         {
           "id": "back",
@@ -365,7 +365,7 @@
       ]
     },
     "cashier-5-cashier-5-return": {
-      "text": "Night delivery completed and properly recorded. Here's your pay, and a pair of leather boots from the shop stock. A reliable courier needs sound footwear. The taskboards list more nighttime deliveries. Authorized work is one thing; wandering about to satisfy morbid curiosity is another.",
+      "text": "Everything recorded. Take your wages. Try these boots; genuine leather, and we haven't had another shipment in weeks. You'll find more night deliveries on the taskboards. Authorized work is one thing. Wandering after dark is another.",
       "choices": [
         {
           "id": "back",
@@ -380,7 +380,7 @@
       ]
     },
     "cashier-3-retry": {
-      "text": "Your assignment has been reactivated. No replacement goods will be issued. Consult your journal and complete the delivery this time. We cannot afford waste.",
+      "text": "You can try the assignment again. No replacement goods will be issued. Consult your journal and complete the delivery this time. We cannot afford waste.",
       "choices": [
         {
           "id": "back",
@@ -410,7 +410,7 @@
       ]
     },
     "cashier-5-retry": {
-      "text": "Your night delivery has been reactivated. No replacement goods. Read your journal carefully, and don't linger outside after completing your route.",
+      "text": "You can try the night delivery again. No replacement goods. Read your journal carefully, and don't linger outside after completing your route.",
       "choices": [
         {
           "id": "back",
@@ -425,7 +425,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "Here is the parcel. The recipient is listed in your journal. Deliver it directly; every missing package becomes another report on Mr. Sokolov's desk.",
+      "text": "The parcel is ready. The recipient is in your journal. Please go directly there.",
       "choices": [
         {
           "id": "back",
@@ -435,7 +435,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Delivery received. Thank you. Here's your payment. A little reliability is a welcome change.",
+      "text": "Everything accounted for. Your wages are ready. Thank you.",
       "choices": [
         {
           "id": "back",
@@ -445,7 +445,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The requested item and its recipient are listed in your journal. Please follow the instructions exactly; improvisation usually creates more work for everyone else.",
+      "text": "The item and recipient are in your journal. Please follow the instructions; replacements are scarce.",
       "choices": [
         {
           "id": "back",
@@ -455,7 +455,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "Yes, that's the correct item. Here's the agreed payment. It's pleasant when a transaction goes according to plan.",
+      "text": "Correct. Take the agreed payment. I'll record the transaction.",
       "choices": [
         {
           "id": "back",
@@ -465,7 +465,7 @@
       ]
     },
     "town-opinion": {
-      "text": "The quarantine is necessary. The capital sends medicine, soldiers, and supplies, and still people find reasons to complain. I trust Mr. Sokolov. I trust the militia. Things will improve once everyone stops spreading panic and follows the rules. They have to improve.",
+      "text": "The capital sends medicine, soldiers, supplies. People call me heartless when I refuse goods without authorization. Who will keep this shop open if I lose my position? I trust Mr. Sokolov. Things have to improve.",
       "choices": [
         {
           "id": "back",
@@ -560,7 +560,7 @@
       ]
     },
     "ask-about-answer-2": {
-      "text": "Every few days someone claims to hear screams, engines, or gunfire after curfew. I hear none of it. I'm home with my windows shut, like we're instructed. The doctors say infection can cause hallucinations, and people who refuse their tablets make themselves worse. What else am I supposed to believe—Viktor's drunken stories? Nadia says some patients still report symptoms after taking their medicine. Then she should speak to the Health Department, not encourage the rest of us to doubt our treatment.",
+      "text": "Every few days someone claims to hear screams, engines, or gunfire after curfew. I hear none of it. I'm home with my windows shut, like we're instructed. The doctors say the illness can cause hallucinations, and people who refuse their tablets make themselves worse. What else am I supposed to believe—Viktor's drunken stories? Nadia says some patients still report symptoms after taking their medicine. Then she should speak to the Health Department, not encourage the rest of us to doubt our treatment.",
       "choices": [
         {
           "id": "ask-more",
@@ -780,7 +780,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Thank you. I was concerned the correspondence had been mislaid.",
       "choices": [
         {
           "id": "back",

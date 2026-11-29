@@ -1,0 +1,110 @@
+{
+  "id": "smuggler-delivery",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-mechanic"
+    }
+  ],
+  "name": "Night delivery: {source} to {destination}",
+  "description": "Dusan needs an unofficial shipment moved without attracting attention. Collect the Smuggler parcel from the Smuggler crate in {source} at night only, before four phases have elapsed since acceptance. Deposit it in the Smuggler crate in {destination} before four phases have elapsed since pickup, then report to Dusan before four phases have elapsed since deposit. Deposit and reporting have no time-of-day restriction. Agreed payment: 16 Thalers.",
+  "repeatable": true,
+  "offeredBy": "citizen-mechanic",
+  "prerequisites": [
+    "smuggler-4"
+  ],
+  "offerText": "I need a shipment moved from {source} to {destination}.",
+  "deliveryKind": "smuggler",
+  "deliveryItemId": "smuggler-parcel",
+  "reward": {
+    "money": 16
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "$source"
+          }
+      ],
+      "description": "At night only, take the Smuggler parcel from the Smuggler crate in {source} before four phases have elapsed since acceptance.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "$source"
+      },
+      "phases": [
+        "night"
+      ],
+      "deadlinePhases": 4,
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "$destination"
+          }
+      ],
+      "description": "Put the Smuggler parcel in the Smuggler crate in {destination} before four phases have elapsed since pickup. Deposit is allowed at any time of day.",
+      "trigger": {
+        "kind": "deposit",
+        "containerId": "$destination"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "deadlinePhases": 4
+    },
+    {
+      "id": "report",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-mechanic"
+        }
+      ],
+      "description": "Return to Dusan Markovic for 16 Thalers before four phases have elapsed since deposit. Find him at his current location; reporting has no time-of-day restriction.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "smuggler-delivery-report"
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "center",
+      "name": "Market Square",
+      "containerId": "cashier-5-crate"
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "containerId": "smuggler-factory-crate"
+    },
+    {
+      "id": "living-district",
+      "name": "Neighborhood",
+      "containerId": "smuggler-living-crate"
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Optional smuggling delivery provides equipment and trust, not a mandatory main story step.",
+    "implementationNotes": [
+      "Keep existing requirements and rewards."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

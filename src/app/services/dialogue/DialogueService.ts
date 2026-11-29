@@ -1,8 +1,11 @@
 import { ObservableStore } from '../core/ObservableStore.ts'
 import { DialogueNavigation } from './DialogueNavigation.ts'
 import { formatChoiceRequirements } from '../../../domain/dialogue/choiceRequirements.ts'
+import {
+  choiceQuestId, cleanChoiceLabel, prefixQuestLabel,
+} from '../../../domain/dialogue/choiceLabels.ts'
 import { isChoiceExhausted } from '../../../domain/dialogue/visitedChoices.ts'
-import type { DialogueController, DialogueSnapshot } from '../../contracts/dialogue'
+import type { DialogueController, DialogueSnapshot } from '../../contracts/interaction/dialogue'
 import type { AdviceConfiguration, DialogueChoice, DialogueDefinition } from '../../../domain/dialogue/dialogue'
 import { advanceDialogue, chooseAdvice, intimidationPayment, INTIMIDATE_MONEY, orderNpcChoices } from '../../../domain/dialogue/dialogue.ts'
 
@@ -37,6 +40,7 @@ interface QuestActions {
   skill?(skill: string): number
   isRepeatable?(questId: string): boolean
   describeQuest?(questId: string): string | undefined
+  getQuestTitle?(questId: string): string | undefined
   canChoose(npcId: string, choice: DialogueChoice): boolean
   choose(npcId: string, choice: DialogueChoice): boolean
   canOffer?(questId: string, npcId: string): boolean
@@ -370,11 +374,18 @@ export class DialogueService extends ObservableStore<DialogueSnapshot> implement
 
           return {
             id: choice.id,
-            text: formatChoiceRequirements(
-              choice, text, this.questActions?.getTrust?.(this.npcId) ?? 0,
+            questRelated: !this.investigating
+              && Boolean(choiceQuestId(choice, this.definition!)),
+            text: prefixQuestLabel(formatChoiceRequirements(
+              choice, this.investigating ? text : cleanChoiceLabel(choice, text),
+              this.questActions?.getTrust?.(this.npcId) ?? 0,
               this.choiceSkill(choice),
-            ),
-            ...(this.isChoiceVisited(choice) ? { visited: true } : {})
+            ), this.investigating ? undefined : this.questActions?.getQuestTitle?.(
+              choiceQuestId(choice, this.definition!) ?? '',
+            ), !this.investigating && Boolean(this.questActions?.isRepeatable?.(
+              choiceQuestId(choice, this.definition!) ?? '',
+            ))),
+            ...(this.isChoiceGreyed(choice) ? { visited: true } : {})
           }
         }),
       }
@@ -382,17 +393,19 @@ export class DialogueService extends ObservableStore<DialogueSnapshot> implement
   }
 
   /**
-   * Derive greyed reply styling from selection history and remaining nested questions.
+   * Derive grey styling from requirements, selection history and nested questions.
    * @param {DialogueChoice} choice - Displayed reply in the current conversation node.
-   * @returns {boolean} Whether the reply's visible branch has been fully explored.
+   * @returns {boolean} Whether requirements fail or every visible question is grey.
    */
-  private isChoiceVisited(choice: DialogueChoice): boolean {
-    if (this.investigating || !this.definition) return false
+  private isChoiceGreyed(choice: DialogueChoice): boolean {
+    if (this.investigating) return !this.meetsRequirements(choice)
+    if (!this.definition) return false
 
     return isChoiceExhausted(
       this.definition, this.nodeId, choice,
       (nodeId, reply) => this.visited.has(`${this.npcId}:${nodeId}:${reply.id}`),
       this.canChoose,
+      reply => this.meetsRequirements(reply),
     )
   }
 

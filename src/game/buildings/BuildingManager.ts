@@ -1,14 +1,25 @@
-import type { LockpickingController } from '../../app/contracts/lockpicking'
-import { HERO_SETTINGS } from '../../content/hero'
+import type { LockpickingController } from '../../app/contracts/interaction/lockpicking'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import type { Building, BuildingTransition } from './Building'
 import type { PlayerPosition } from '../../app/contracts/save'
+import type { QuestDoorAnchor } from '../quests/markerTypes'
 
 /**
  * Owns building manager state and behavior.
  */
 export class BuildingManager {
+  /**
+   * Snapshot doors in the currently visible world context.
+   * @returns {QuestDoorAnchor[]} Exterior or corridor entrances ready for marker placement.
+   */
+  get questDoors(): QuestDoorAnchor[] {
+    return this.buildings.flatMap(building => building.questDoors).map(door => ({
+      ...door, visible: door.visible && door.buildingId === this.activeId,
+    }))
+  }
+
   private readonly buildings: readonly Building[]
 
   /**

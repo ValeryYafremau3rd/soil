@@ -1,0 +1,86 @@
+{
+  "id": "clerk-official-seal",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "bartender"
+    }
+  ],
+  "name": "The Official Seal",
+  "description": "Viktor’s findings and the medical deliveries suggest that civilian supplies may be moving through military channels. Compare his notes with Zofia’s register, question Pavel about the shared routing code and report your findings to Viktor.",
+  "offeredBy": "bartender",
+  "offerText": "The same military code keeps turning up. We need to know why.",
+  "prerequisites": [
+    "bartender-letter",
+    "cashier-5",
+    "factory-supplies"
+  ],
+  "stages": [
+    {
+      "id": "compare-manifests",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Speak to Zofia and compare her delivery register with Viktor’s notes.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "official-seal-cashier"
+      }
+    },
+    {
+      "id": "question-pavel",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ],
+      "description": "Ask Pavel why the civilian and medical shipments share a military routing code.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "official-seal-clerk"
+      }
+    },
+    {
+      "id": "return-viktor",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "bartender"
+        }
+      ],
+      "description": "Tell Viktor what you learned about the restricted factory warehouse.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "bartender",
+        "choiceId": "official-seal-viktor"
+      }
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Investigate why supply and medical shipments share a restricted military routing code.",
+    "implementationNotes": [
+      "Add delivery register inspection via Zofia dialogue; do not fabricate item IDs.",
+      "Pavel admits only that emergency transport is authorized under quarantine powers.",
+      "Unlock official route negotiation later, not immediate permission."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [
+      "bartender-letter",
+      "cashier-5",
+      "factory-supplies"
+    ],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "government_transport_evidence",
+        "value": true
+      }
+    ]
+  }
+}

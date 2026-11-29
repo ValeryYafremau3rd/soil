@@ -1,5 +1,5 @@
-import { DAY_PHASES } from '../../contracts/daytime.ts'
-import type { DayPhase, DayTimeController, DayTimeSnapshot } from '../../contracts/daytime'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
+import type { DayPhase, DayTimeController, DayTimeSnapshot } from '../../contracts/world/daytime'
 import { ObservableStore } from '../core/ObservableStore.ts'
 import { rollWeather } from '../../../domain/character/weather.ts'
 import type { Weather } from '../../../domain/character/weather.ts'

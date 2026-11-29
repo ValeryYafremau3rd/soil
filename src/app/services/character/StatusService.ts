@@ -1,7 +1,7 @@
-import type { StatusController, StatusSnapshot, VitalConfig } from '../../contracts/status'
+import type { StatusController, StatusSnapshot, VitalConfig } from '../../contracts/character/status'
 import type { Recovery, Vital } from '../../../domain/inventory/items'
 import { ObservableStore } from '../core/ObservableStore.ts'
-import { UI_CONFIG } from '../../../content/ui.ts'
+import { UI_CONFIG } from '../../../content/runtime/interface/ui.ts'
 import { scaleRecovery } from '../../../domain/character/difficulty.ts'
 
 /**
@@ -30,6 +30,7 @@ function configuredStats(config: readonly VitalConfig[]) {
 export class StatusService extends ObservableStore<StatusSnapshot> implements StatusController {
   private limits: StatusSnapshot
   private itemRecoveryMultiplier = 1
+  private treatment?: { recovery: Recovery; remainingMs: number }
   private readonly damageResistance: () => number
   private readonly recoveryMultiplier: () => number
 
@@ -59,6 +60,7 @@ export class StatusService extends ObservableStore<StatusSnapshot> implements St
    * @returns {void} Completes the operation without returning a value.
    */
   configure = (config: readonly VitalConfig[], itemRecoveryMultiplier: number): void => {
+    this.treatment = undefined
     const initial = configuredStats(config)
     this.limits = initial.limits
     this.itemRecoveryMultiplier = itemRecoveryMultiplier
@@ -86,6 +88,7 @@ export class StatusService extends ObservableStore<StatusSnapshot> implements St
    * @returns {void} Completes the operation without returning a value.
    */
   restoreState = (saved: StatusSnapshot): void => {
+    this.treatment = undefined
     this.publishVitals({
       health: Math.min(saved.health, this.limits.health),
       energy: Math.min(saved.energy, this.limits.energy),
@@ -207,7 +210,52 @@ export class StatusService extends ObservableStore<StatusSnapshot> implements St
   recover = (recovery: Recovery): boolean => {
     if (this.snapshot.sanity <= 0) return false
 
-    recovery = this.getRecovery(recovery)
+    return this.applyRecovery(this.getRecovery(recovery))
+  }
+
+  /**
+   * Begin treatment, replacing any unfinished dose without instant healing.
+   * @param {Recovery} recovery - Item-scaled recovery; Medicine applies once here.
+   * @param {number} durationMs - Active gameplay milliseconds until completion.
+   * @returns {boolean} Whether a living character accepted the treatment.
+   */
+  startRecovery = (recovery: Recovery, durationMs: number): boolean => {
+    if (this.snapshot.health <= 0 || this.snapshot.sanity <= 0
+      || !Number.isFinite(durationMs) || durationMs <= 0) return false
+
+    this.treatment = { recovery: this.getRecovery(recovery), remainingMs: durationMs }
+    return true
+  }
+
+  /**
+   * Deliver only the elapsed portion of treatment; dead characters cannot heal.
+   * @param {number} deltaMs - Unpaused gameplay time in milliseconds.
+   * @returns {void} Updates vitals and retires completed treatment.
+   */
+  updateRecovery = (deltaMs: number): void => {
+    if (this.snapshot.health <= 0 || this.snapshot.sanity <= 0) this.treatment = undefined
+    const treatment = this.treatment
+    if (!treatment || !Number.isFinite(deltaMs) || deltaMs <= 0) return
+
+    const elapsed = Math.min(deltaMs, treatment.remainingMs)
+    const portion = elapsed / treatment.remainingMs
+    const recovery: Recovery = {}
+    for (const vital of ['health', 'energy', 'sanity'] as const) {
+      const amount = (treatment.recovery[vital] ?? 0) * portion
+      recovery[vital] = amount
+      treatment.recovery[vital] = (treatment.recovery[vital] ?? 0) - amount
+    }
+    treatment.remainingMs -= elapsed
+    if (treatment.remainingMs <= 0) this.treatment = undefined
+    this.applyRecovery(recovery)
+  }
+
+  /**
+   * Apply already scaled recovery without multiplying incremental doses again.
+   * @param {Recovery} recovery - Final amounts to add, capped at current limits.
+   * @returns {boolean} Whether any vital changed.
+   */
+  private applyRecovery(recovery: Recovery): boolean {
     const next = { ...this.snapshot }
     let changed = false
 
@@ -222,5 +270,16 @@ export class StatusService extends ObservableStore<StatusSnapshot> implements St
     if (changed) this.publishVitals(next)
 
     return changed
+  }
+
+  /**
+   * Fill all resources to their current limits after treatment bonuses apply.
+   * @returns {boolean} Whether a living character received full restoration.
+   */
+  restoreResources = (): boolean => {
+    if (this.snapshot.health <= 0 || this.snapshot.sanity <= 0) return false
+
+    this.publishVitals({ ...this.limits })
+    return true
   }
 }

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { content, catalogue } from '../helpers/content.mjs'
-import { roomContainerPlacements } from '../../src/app/content/roomContainerPlacements.ts'
-import { buildContainerSeeds } from '../../src/app/content/containerSeeds.ts'
+import { roomContainerPlacements } from '../../src/app/content/assembly/locations/roomContainerPlacements.ts'
+import { buildContainerSeeds } from '../../src/app/content/inventory/containerSeeds.ts'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 

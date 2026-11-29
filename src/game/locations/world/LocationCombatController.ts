@@ -1,10 +1,10 @@
 import type Phaser from 'phaser'
 import type { GameServices } from '../../../app/contracts/game'
-import { ITEM_BY_ID } from '../../../content/items'
-import { buffFearResistance, chargePerkAction } from '../../../domain/character/perks'
+import { ITEM_BY_ID } from '../../../content/runtime/inventory/items'
+import { buffFearResistance, chargePerkAction } from '../../../domain/character/perks/perks'
 import { fearDamage } from '../../../domain/combat/patrolCombat'
 import { resolveFearResistance } from '../../../domain/inventory/items'
-import { itemBuffMultiplier } from '../../../domain/skills/effects'
+import { medicineMultiplier } from '../../../domain/character/medicineEffects'
 import { Hero } from '../../entities/Hero'
 import { PatrolManager } from '../../entities/PatrolManager'
 
@@ -61,7 +61,7 @@ export class LocationCombatController {
       buffFearResistance(
         this.access.services.perks.getSnapshot(),
         this.access.services.perks.buffDefinitions,
-        itemBuffMultiplier(this.access.services.character?.skills ?? {})
+        medicineMultiplier(this.access.services.character?.skills ?? {})
       )
     )
     const sanityBefore = this.access.services.status.getSnapshot().sanity

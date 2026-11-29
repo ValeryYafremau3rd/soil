@@ -1,0 +1,86 @@
+.location-note { min-width: 0; padding: 0 10px 16px 0; }
+.location-note-header {
+  position: relative;
+  isolation: isolate;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.location-note-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #000c);
+  pointer-events: none;
+}
+.location-note .location-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: center bottom;
+  border: 1px solid var(--paper-edge, #9b8055);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.location-note-caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 12px 16px;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+}
+.notes-details .location-note-caption h3 {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: clamp(16px, 2vw, 23px);
+  letter-spacing: .02em;
+}
+.notes-details .location-note-caption p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.location-note-section { margin-top: 24px; }
+.location-note-section h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--paper-rule, #80684255);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.location-note-section h4 span { color: var(--paper-muted, #6f6049); }
+.location-note-section h5 {
+  margin: 16px 0 4px;
+  color: var(--paper-muted, #6f6049);
+  font-size: 12px;
+  font-weight: 400;
+}
+.location-note-rows { list-style: none; margin: 0; padding: 0; }
+.notes-details .location-note-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paper-rule, #80684255);
+}
+.location-note-rows strong { font-weight: 500; overflow-wrap: anywhere; }
+.location-note-rows span {
+  color: var(--paper-muted, #6f6049);
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .location-note { padding-right: 4px; }
+  .location-note-caption { padding: 6px 8px; }
+  .notes-details .location-note-rows li { flex-wrap: wrap; gap: 4px 8px; }
+  .location-note-rows span { text-align: left; }
+}

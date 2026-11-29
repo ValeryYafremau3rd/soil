@@ -7,12 +7,12 @@ import type {
   PatrolConfiguration,
   RoomDefinition,
   TaskboardConfiguration
-} from '../../../content/types'
+} from '../../../content/runtime/types'
 import type { DifficultyConfiguration } from '../../../domain/character/difficulty'
 import type { AdviceConfiguration, DialogueDefinition } from '../../../domain/dialogue/dialogue'
 import type { QuestDefinition } from '../../../domain/quests/quests'
 import type { SkillAttributeWeights } from '../../../domain/skills/character'
-import type { TravelLocation } from '../../contracts/travel'
+import type { TravelLocation } from '../../contracts/world/travel'
 import type { ContentInput } from '../contentInput.ts'
 
 /**
@@ -38,10 +38,10 @@ export function contentContext(input: ContentInput) {
   const quests = input.quests as QuestDefinition[]
   const items = input.items as ItemDefinition[]
   const perks = (input.ui as {
-    perks: import('../../../domain/character/perks').PerkDefinition[]
+    perks: import('../../../domain/character/perks/perks').PerkDefinition[]
   }).perks
   const buffs = (input.ui as {
-    consumableBuffs: import('../../../domain/character/perks').ConsumableBuffDefinition[]
+    consumableBuffs: import('../../../domain/character/perks/perks').ConsumableBuffDefinition[]
   }).consumableBuffs
   const findRewards = (input.daytime as {
     findItemRewardMultipliers: Record<string, number>

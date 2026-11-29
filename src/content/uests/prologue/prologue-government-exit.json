@@ -1,0 +1,121 @@
+{
+  "id": "prologue-government-exit",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-clerk"
+    }
+  ],
+  "name": "Stamped for Departure",
+  "description": "Pavel may authorize your departure in exchange for cooperation and a confidential assignment. Ask him for permission, negotiate the terms and complete the handoff at the military checkpoint on the eastern side of Market Square. Keep an inventory slot free for the exit permit, then present it there. The acceptance reply shows the required Barter skill. A courier pass is not an exit permit.",
+  "offeredBy": "citizen-clerk",
+  "offerText": "An authorized departure may be possible, subject to your cooperation.",
+  "prerequisites": [
+    "prologue-last-night",
+    "clerk-official-seal"
+  ],
+  "stages": [
+    {
+      "id": "request-permit",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ],
+      "description": "Ask Pavel Sokolov for official permission to leave the district.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "government-exit-request"
+      }
+    },
+    {
+      "id": "negotiate",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ],
+      "description": "Discuss surrendering evidence and accepting Pavel’s final assignment. Check the Barter requirement in the acceptance reply.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "government-exit-negotiate"
+      }
+    },
+    {
+      "id": "handoff",
+      "targets": [{ "kind": "interaction", "id": "checkpoint-handoff" }],
+      "description": "Complete the confidential handoff at the military checkpoint on the eastern side of Market Square. Keep one inventory slot free for the exit permit.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "government-exit-handoff"
+      },
+      "worldInteraction": "checkpoint-handoff",
+      "grantItems": [
+        {
+          "itemId": "exit-permit",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "leave-checkpoint",
+      "targets": [{ "kind": "interaction", "id": "district-official-checkpoint" }],
+      "description": "Present the exit permit at the eastern district checkpoint to depart.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "government-exit-depart"
+      },
+      "worldInteraction": "district-official-checkpoint"
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Pavel offers a controlled exit in return for the evidence and a confidential delivery.",
+    "implementationNotes": [
+      "Add exit-permit item ONLY after creating item registry entry; never reuse cashier work-pass.",
+      "Official exit can be achieved without Titan fight or strange-key.",
+      "Gate/checkpoint interaction should trigger prologue completion and save ending=official.",
+      "If government trust is low, allow a costly evidence handoff or extra assignment rather than softlock.",
+      "Permit is confiscated at exit, and authorities record player identity."
+    ],
+    "decisions": [
+      {
+        "id": "government_exit_bargain",
+        "options": [
+          {
+            "value": "accept",
+            "effects": [
+              "surrender evidence to Pavel",
+              "receive exit-permit after handoff",
+              "ending=official"
+            ]
+          },
+          {
+            "value": "refuse",
+            "effects": [
+              "permit route paused",
+              "illegal route remains available"
+            ]
+          }
+        ],
+        "defaultIfLegacy": "refuse"
+      }
+    ],
+    "crossQuestHooks": [
+      "prologue-last-night",
+      "clerk-official-seal"
+    ],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "official_exit_ready",
+        "value": true
+      }
+    ]
+  }
+}

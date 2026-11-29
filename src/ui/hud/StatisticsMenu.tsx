@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { STATISTICS } from '../../app/contracts/statistics'
-import type { Statistic, StatisticsController } from '../../app/contracts/statistics'
+import { STATISTICS } from '../../app/contracts/character/statistics'
+import type { Statistic, StatisticsController } from '../../app/contracts/character/statistics'
 
 /**
  * Perform statistics menu.

@@ -1,7 +1,7 @@
 ﻿import assert from 'node:assert/strict'
 import test from 'node:test'
 import { content, catalogue } from '../helpers/content.mjs'
-import { normalizeStacks } from '../../src/domain/inventory/loot.ts'
+import { normalizeStacks } from '../../src/domain/inventory/storage/loot.ts'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
 import { validateContent } from '../../src/app/content/validateContent.ts'
 const stack=(itemId,quantity=1)=>({itemId,quantity})

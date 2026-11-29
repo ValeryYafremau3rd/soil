@@ -1,0 +1,95 @@
+{
+  "id": "cashier-1",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "cashier"
+    }
+  ],
+  "name": "First job: beer for Viktor",
+  "description": "Zofia is testing whether you can be trusted with the shop’s limited stock. Take one beer bottle to Viktor Petrov at the bar, then return to Zofia to confirm delivery and collect your wages.",
+  "offeredBy": "cashier",
+  "offerText": "I need someone reliable to deliver goods from the shop.",
+  "stages": [
+    {
+      "id": "cashier-1-collect",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Receive the delivery goods from Zofia.",
+      "trigger": {
+        "kind": "accept"
+      },
+      "grantItems": [
+        {
+          "itemId": "beer-bottle",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cashier-1-deliver-0",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "bartender"
+          }
+      ],
+      "description": "Deliver 1 Beer bottle to Viktor Petrov.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "bartender",
+        "choiceId": "cashier-1-deliver-0"
+      },
+      "requiredItems": [
+        {
+          "itemId": "beer-bottle",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "beer-bottle",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cashier-1-return",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Return to Zofia Nowak to confirm the delivery and collect your wages.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "cashier-1-return"
+      }
+    }
+  ],
+  "reward": {
+    "money": 5,
+    "items": [
+      {
+        "itemId": "leather-belt",
+        "quantity": 1
+      }
+    ]
+  },
+  "deliveryKind": "courier",
+  "_codex": {
+    "narrativeIntent": "Zofia recruits a reliable courier and initially views government rationing as necessary.",
+    "implementationNotes": [
+      "Preserve delivery targets and timing."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "cashier-4",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "cashier"
+    }
+  ],
+  "name": "One day: two deliveries",
+  "description": "Zofia needs two deliveries completed before she can rely on you for more demanding courier work. Deliver one roll of duct tape to Pavel Sokolov and one water bottle to Irina Kovalenko, in either order. Return within one day (four phases), including the return trip. If late, restart with Zofia and buy replacements if needed.",
+  "offeredBy": "cashier",
+  "offerText": "Two deliveries this time. Can you manage both within a day?",
+  "prerequisites": [
+    "cashier-3"
+  ],
+  "retryStage": 1,
+  "stages": [
+    {
+      "id": "cashier-4-collect",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Receive the duct tape and water bottle from Zofia. Complete both deliveries and return for payment before four phases have elapsed since acceptance.",
+      "trigger": {
+        "kind": "accept"
+      },
+      "grantItems": [
+        {
+          "itemId": "duct-tape",
+          "quantity": 1
+        },
+        {
+          "itemId": "water-bottle",
+          "quantity": 1
+        }
+      ],
+      "deadlinePhases": 4
+    },
+    {
+      "id": "cashier-4-deliver-0",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-clerk"
+          }
+      ],
+      "description": "Deliver one roll of duct tape to Pavel Sokolov.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "cashier-4-deliver-0"
+      },
+      "requiredItems": [
+        {
+          "itemId": "duct-tape",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "duct-tape",
+          "quantity": 1
+        }
+      ],
+      "parallelGroup": "deliveries"
+    },
+    {
+      "id": "cashier-4-deliver-1",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "worker"
+          }
+      ],
+      "description": "Deliver one water bottle to Irina Kovalenko.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "cashier-4-deliver-1"
+      },
+      "requiredItems": [
+        {
+          "itemId": "water-bottle",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "water-bottle",
+          "quantity": 1
+        }
+      ],
+      "parallelGroup": "deliveries"
+    },
+    {
+      "id": "cashier-4-return",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Return to Zofia within four phases of starting the assignment, after both deliveries.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "cashier-4-return"
+      }
+    }
+  ],
+  "reward": {
+    "money": 14,
+    "items": [
+      {
+        "itemId": "work-pass",
+        "quantity": 1
+      }
+    ]
+  },
+  "retryTrigger": {
+    "npcId": "cashier",
+    "choiceId": "cashier-4-retry"
+  },
+  "deliveryKind": "courier",
+  "_codex": {
+    "narrativeIntent": "The courier earns a work-pass that allows job-related movement, not district exit.",
+    "implementationNotes": [
+      "Preserve work-pass reward.",
+      "Never treat work-pass as exit-permit."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "courier_work_pass",
+        "value": true
+      }
+    ]
+  }
+}

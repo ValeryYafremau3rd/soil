@@ -1,0 +1,22 @@
+{
+  "id": "check-on-elena",
+  "name": "Check on Elena",
+  "description": "Elena has disappeared. Check the notice in the residential district to learn what happened.",
+  "startsWhenNpcAbsent": "citizen-caretaker",
+  "stages": [
+    {
+      "id": "read-notice",
+      "description": "Investigate the notice about Elena's disappearance.",
+      "trigger": {
+        "kind": "pending"
+      },
+      "worldInteraction": "resident-confiscation-notice",
+      "targets": [
+        {
+          "kind": "interaction",
+          "id": "resident-confiscation-notice"
+        }
+      ]
+    }
+  ]
+}

@@ -55,7 +55,7 @@
   "interactionRadius": 38,
   "stairDurationMs": 1400,
   "scale": 0.8,
-  "name": "shop",
+  "name": "Shop",
   "sprites": [
     {
       "key": "shop-outer",

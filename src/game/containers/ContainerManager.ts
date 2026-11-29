@@ -1,14 +1,28 @@
 import type Phaser from 'phaser'
-import type { InventoryController } from '../../app/contracts/inventory'
-import { CONTAINER_PLACEMENTS } from '../../content/containers'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import { CONTAINER_PLACEMENTS } from '../../content/runtime/inventory/containers'
 import { LootContainer } from './LootContainer'
 import type { BuildingManager } from '../buildings/BuildingManager'
 import { PlacedObjectManager } from '../interactive/PlacedObjectManager'
+import type { QuestMarkerAnchor } from '../quests/markerTypes'
 
 /**
  * Owns container manager state and behavior.
  */
 export class ContainerManager extends PlacedObjectManager<LootContainer> {
+  /**
+   * Snapshot container tops without exposing mutable sprites to marker rendering.
+   * @returns {QuestMarkerAnchor[]} Current world positions and indoor visibility.
+   */
+  get questAnchors(): QuestMarkerAnchor[] {
+    return this.objects.map(container => ({
+      ...container.placement, x: container.sprite.x, y: container.sprite.getBounds().top,
+      target: { kind: 'container', id: container.placement.id },
+      prompt: container.questPrompt,
+      visible: container.sprite.visible,
+    }))
+  }
+
   /**
    * Initialize the ContainerManager instance and its collaborators.
    * @param {Scene} scene - Phaser scene that owns rendering and resources.

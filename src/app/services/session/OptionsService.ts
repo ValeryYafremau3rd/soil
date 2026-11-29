@@ -105,8 +105,8 @@ export class OptionsService implements OptionsController {
   }
 
   /**
-   * Perform save for OptionsService.
-   * @returns {void} Completes the operation without returning a value.
+   * Write the settled sleep checkpoint through the platform storage adapter.
+   * @returns {void} Reports successful storage or a validation/storage failure.
    */
   save = (): void => {
     try {

@@ -2,52 +2,68 @@
   "key": "fly-death",
   "steps": [
     {
-      "x": 949,
-      "y": 522,
-      "width": 104,
-      "height": 165,
-      "anchorX": 52,
-      "anchorY": 165
+      "x": 34,
+      "y": 547,
+      "width": 192,
+      "height": 167,
+      "anchorX": 96,
+      "anchorY": 164
     },
     {
-      "x": 1093,
-      "y": 535,
-      "width": 114,
-      "height": 152,
-      "anchorX": 57,
-      "anchorY": 152
+      "x": 295,
+      "y": 558,
+      "width": 207,
+      "height": 156,
+      "anchorX": 103.5,
+      "anchorY": 153
     },
     {
-      "x": 1248,
-      "y": 567,
-      "width": 133,
-      "height": 117,
-      "anchorX": 66.5,
-      "anchorY": 116
+      "x": 552,
+      "y": 572,
+      "width": 212,
+      "height": 142,
+      "anchorX": 106,
+      "anchorY": 139
     },
     {
-      "x": 1402,
-      "y": 583,
-      "width": 161,
-      "height": 100,
-      "anchorX": 80.5,
+      "x": 802,
+      "y": 599,
+      "width": 240,
+      "height": 115,
+      "anchorX": 120,
+      "anchorY": 112
+    },
+    {
+      "x": 1067,
+      "y": 612,
+      "width": 241,
+      "height": 102,
+      "anchorX": 120.5,
       "anchorY": 99
     },
     {
-      "x": 1584,
-      "y": 611,
-      "width": 215,
-      "height": 71,
-      "anchorX": 107.5,
-      "anchorY": 71
+      "x": 1327,
+      "y": 624,
+      "width": 265,
+      "height": 91,
+      "anchorX": 132.5,
+      "anchorY": 88
     },
     {
-      "x": 1816,
-      "y": 640,
-      "width": 271,
-      "height": 42,
-      "anchorX": 135.5,
-      "anchorY": 42
+      "x": 1599,
+      "y": 633,
+      "width": 258,
+      "height": 81,
+      "anchorX": 129,
+      "anchorY": 78
+    },
+    {
+      "x": 1863,
+      "y": 645,
+      "width": 293,
+      "height": 69,
+      "anchorX": 146.5,
+      "anchorY": 66
     }
   ],
   "frameRate": 10

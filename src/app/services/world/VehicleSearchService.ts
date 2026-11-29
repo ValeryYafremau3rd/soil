@@ -1,6 +1,6 @@
-import type { DialogueController } from '../../contracts/dialogue'
-import type { InventoryController } from '../../contracts/inventory'
-import type { QuestController } from '../../contracts/quests'
+import type { DialogueController } from '../../contracts/interaction/dialogue'
+import type { InventoryController } from '../../contracts/inventory/inventory'
+import type { QuestController } from '../../contracts/progression/quests'
 import type { DialogueDefinition } from '../../../domain/dialogue/dialogue'
 import config from '../../../content/skills.json' with { type: 'json' }
 

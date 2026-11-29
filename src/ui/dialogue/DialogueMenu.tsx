@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
-import type { DialogueController } from '../../app/contracts/dialogue'
-import { Modal } from '../components/Modal'
-import { SelectionList } from '../components/SelectionList'
-import { NpcPortrait } from '../components/NpcPortrait'
+import type { DialogueController } from '../../app/contracts/interaction/dialogue'
+import { Modal } from '../components/modal/Modal'
+import { SelectionList } from '../components/controls/SelectionList'
+import { NpcPortrait } from '../components/illustrations/NpcPortrait'
 import './dialogue.css'
 
 /**
@@ -35,6 +35,7 @@ export function DialogueMenu({ dialogue }: {
       <section className="dialogue-replies" aria-label={actionsLabel}>
         <SelectionList label={actionsLabel} wrap={false} items={conversation.choices.map(choice => ({
           id: choice.id, label: choice.text, visited: choice.visited,
+          emphasized: choice.questRelated,
         }))} onChoose={dialogue.chooseReply} />
         <p className="dialogue-help">W / S: Select · Enter: {investigating ? 'Act' : 'Reply'} · Escape: Close</p>
       </section>

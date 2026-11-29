@@ -3,7 +3,8 @@
   "connections": {
     "left": "center"
   },
-  "name": "Living District",
+  "name": "Neighborhood",
+  "previewImage": "assets/locations/living-district.png",
   "description": "Apartment blocks, quiet courtyards, and the neighbourhood bus stop.",
   "background": {
     "key": "living",

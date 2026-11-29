@@ -1,0 +1,52 @@
+{
+  "id": "milena-family-photo",
+  "name": "A family keepsake",
+  "description": "Milena lost her suitcase near the Neighborhood bus stop. Keep the other contents, but return her treasured family photo for an Athletics magazine.",
+  "offeredBy": "stranger",
+  "offerText": "Have you seen my suitcase near the bus stop?",
+  "stages": [
+    {
+      "id": "find-photo",
+      "targets": [{ "kind": "container", "id": "milena-bus-stop-suitcase" }],
+      "description": "Find Milena's family photo in the suitcase near the Neighborhood bus stop.",
+      "trigger": {
+        "kind": "inventory"
+      },
+      "requiredItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "return-photo",
+      "description": "Return the family photo to Milena Vukovic.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "stranger",
+        "choiceId": "return-family-photo"
+      },
+      "requiredItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "items": [
+      {
+        "itemId": "sport-magazine-athletics",
+        "quantity": 1
+      }
+    ]
+  }
+}

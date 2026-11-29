@@ -1,6 +1,6 @@
 ﻿import test from 'node:test'
 import assert from 'node:assert/strict'
-import { migrateOpening } from '../../src/app/persistence/migrateOpening.ts'
+import { migrateOpening } from '../../src/app/persistence/migrations/story/migrateOpening.ts'
 
 test('older clerk saves retain their keys and begin the tutorial after handover, exactly once', () => {
   const references = { quests: [{ id: 'first-steps' }] }

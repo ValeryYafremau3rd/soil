@@ -1,0 +1,94 @@
+{
+  "id": "find-item",
+  "name": "Find item: {item} for {destination}",
+  "repeatable": true,
+  "findItem": "$item",
+  "description": "{source} has asked you to obtain one {item} for {destination}. Speak to {source} for the details, find or buy the item and deliver it to the recipient. Agreed payment is twice the item’s listed price.",
+  "destinations": [
+    {
+      "id": "bartender",
+      "name": "Viktor Petrov"
+    },
+    {
+      "id": "cashier",
+      "name": "Zofia Nowak"
+    },
+    {
+      "id": "citizen-caretaker",
+      "name": "Elena Jovanovic"
+    },
+    {
+      "id": "citizen-clerk",
+      "name": "Pavel Sokolov"
+    },
+    {
+      "id": "citizen-mechanic",
+      "name": "Dusan Markovic"
+    },
+    {
+      "id": "citizen-nurse",
+      "name": "Nadia Morozova"
+    },
+    {
+      "id": "stranger",
+      "name": "Milena Vukovic"
+    },
+    {
+      "id": "worker",
+      "name": "Irina Kovalenko"
+    }
+  ],
+  "stages": [
+    {
+      "id": "instructions",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "$source"
+        }
+      ],
+      "description": "Talk to {source} about finding {item} for {destination}.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "$source",
+        "choiceId": "find-item-start"
+      }
+    },
+    {
+      "id": "hand-over",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "$destination"
+          }
+      ],
+      "description": "Find one {item} and hand it to {destination}.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "$destination",
+        "choiceId": "find-item-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "$item",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "$item",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Repeatable item-search job reflects scarcity; optional hints only.",
+    "implementationNotes": [
+      "Do not gate main quest."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

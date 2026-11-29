@@ -3,8 +3,8 @@ import test from 'node:test'
 import { DayTimeService } from '../../src/app/services/world/DayTimeService.ts'
 import { RestService } from '../../src/app/services/world/RestService.ts'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
-import { refreshContainersEachMorning } from '../../src/app/services/inventory/refreshContainersEachMorning.ts'
-import { buildContainerSeeds } from '../../src/app/content/containerSeeds.ts'
+import { refreshContainersEachMorning } from '../../src/app/services/inventory/persistence/refreshContainersEachMorning.ts'
+import { buildContainerSeeds } from '../../src/app/content/inventory/containerSeeds.ts'
 import { content } from '../helpers/content.mjs'
 
 const definitions = [{ id: 'loot', maxStack: 5 }, { id: 'keepsake' }]

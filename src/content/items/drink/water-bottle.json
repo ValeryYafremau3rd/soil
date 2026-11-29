@@ -2,12 +2,11 @@
   "id": "water-bottle",
   "price": 1,
   "name": "Water bottle",
-  "description": "A capped bottle of drinking water.",
+  "description": "A capped bottle of drinking water. Grants +10 maximum Energy for four phases or until sleep.",
   "consumable": true,
   "maxStack": 1,
   "recovery": {
-    "energy": 30,
-    "sanity": 10
+    "energy": 30
   },
   "rarity": "common",
   "quality": 2,

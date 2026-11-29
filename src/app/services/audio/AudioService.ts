@@ -1,6 +1,8 @@
-import type { AudioConfig, AudioController, AudioPlayback } from '../../contracts/audio.ts'
+import type { AudioConfig, AudioController, AudioPlayback } from '../../contracts/presentation/audio.ts'
 import type { GameServices } from '../../contracts/game.ts'
 import { isMenuOpen } from '../session/isGameplayBlocked.ts'
+import { observeActionSounds } from './observeActionSounds.ts'
+import { UiAudioFeedback } from './UiAudioFeedback.ts'
 
 // Preserve sound preference across session replacement.
 let soundEnabled = true
@@ -40,7 +42,7 @@ export class AudioService implements AudioController {
     this.listeners.forEach(listener => listener())
   }
   private playback?: AudioPlayback
-  private uiActionPending = false
+  private readonly uiFeedback = new UiAudioFeedback()
   private running = false
   private inside = false
   private pursuit: 'human' | 'monster' | null = null
@@ -93,8 +95,10 @@ export class AudioService implements AudioController {
       previous = next
       this.refresh()
     }
-    const releases = [services.hud, services.inventory, services.travel, services.dialogue,
-    services.rest, services.lockpicking, services.quests].map(store => store.subscribe(syncWindows))
+    const releases = [observeActionSounds(services, this),
+      ...[services.hud, services.inventory, services.travel, services.dialogue,
+        services.rest, services.lockpicking, services.quests]
+        .map(store => store.subscribe(syncWindows))]
     // Observe the edge, so later updates and attaching to a dead save stay silent.
     let dead = services.status.getSnapshot().health <= 0
     releases.push(services.status.subscribe(() => {
@@ -109,6 +113,7 @@ export class AudioService implements AudioController {
 
     return () => {
       releases.forEach(release => release())
+      this.uiFeedback.clear()
       playback.dispose()
       this.playback = undefined
       this.services = undefined
@@ -144,13 +149,19 @@ export class AudioService implements AudioController {
    */
   cue(event: string): void {
     if (event === 'ui') {
-      if (this.uiActionPending) return
-
-      this.uiActionPending = true
-      // React commits and native control changes can follow the original input handler.
-      setTimeout(() => { this.uiActionPending = false }, 0)
+      this.uiFeedback.queue(() => this.playCue(event))
+      return
     }
+    if (this.config.uiReplacements.includes(event) && !this.isEnding()) this.uiFeedback.replace()
+    this.playCue(event)
+  }
 
+  /**
+   * Play a resolved cue after action priority has been decided.
+   * @param {string} event - Authored event ID; only UI feedback remains available in endings.
+   * @returns {void} Checks current mute and narrative state at actual playback time.
+   */
+  private playCue(event: string): void {
     const id = this.config.events[event]
     if (id && soundEnabled && (event === 'ui' || !this.isEnding())) {
       this.playback?.play(id, this.volume(id))
@@ -226,6 +237,11 @@ export class AudioService implements AudioController {
       if (this.running && !isMenuOpen(services)) add(this.config.running)
 
       const night = services.daytime.getSnapshot().phase === 'night'
+      const weather = services.daytime.getSnapshot().weather
+      const ambience = this.config.weatherAmbient
+      if (weather && ambience.conditions.includes(weather)) {
+        add(ambience.track, this.inside ? ambience.inside : ambience.outside)
+      }
 
       for (const mix of [...(this.config.locations[services.travel.getSnapshot().currentLocationId] ?? []),
       ...(night ? this.config.nightAmbient : [])]) add(mix.track, this.inside ? mix.inside : mix.outside)

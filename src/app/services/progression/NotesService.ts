@@ -1,6 +1,6 @@
-import type { NotesController, NotesSnapshot } from '../../contracts/notes'
-import type { TravelController } from '../../contracts/travel'
-import type { InventoryController } from '../../contracts/inventory'
+import type { NotesController, NotesSnapshot } from '../../contracts/progression/notes'
+import type { TravelController } from '../../contracts/world/travel'
+import type { InventoryController } from '../../contracts/inventory/inventory'
 import { ObservableStore } from '../core/ObservableStore.ts'
 
 /**

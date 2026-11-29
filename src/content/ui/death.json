@@ -1,0 +1,33 @@
+{
+  "tipLabel": "For your next attempt",
+  "tips": [
+    "Physique raises maximum Health and Energy and supports Athletics and Martial Arts. Concentration raises maximum Energy and supports Sneaking and Lockpicking.",
+    "Intelligence and Charisma raise maximum Sanity. Intelligence supports Medicine, Scraper and Erudition; Charisma supports Diplomacy and Barter.",
+    "Willpower raises all three maximum resources and strongly supports Weapons. Attributes also contribute to other skills; check your character sheet before choosing equipment.",
+    "Weapons increases ranged damage; Martial Arts increases melee damage. Athletics improves movement. Sneaking reduces enemy detection range.",
+    "Lockpicking gives you more time to solve lock puzzles. Scraper improves your chance of recovering useful items when scrapping.",
+    "Medicine strengthens healing and medical bonuses. Erudition lowers book requirements; at legendary rank it grants +1 to every skill.",
+    "Diplomacy and Intimidation open skill-based dialogue options. Barter improves selling prices; check the displayed price before trading.",
+    "Low Energy or Sanity weakens your effective skills. Eligible carried items can improve them, so check your current values before a difficult task.",
+    "Fear damages Sanity: nearby monsters can drain it over time, spotting you can cause a shock, and monster attacks can also harm Sanity. Keep your distance.",
+    "Fear resistance reduces Sanity damage from monster auras, detection shocks and attacks. Health damage resistance is separate; check item effects for the protection you need.",
+    "Alcohol and cigarettes restore Sanity. Check their other effects before using them.",
+    "Read magazines and newspapers to permanently improve the skills listed in their descriptions.",
+    "Each training book can teach you only once. Reading another copy gives no extra skill bonus.",
+    "Some medicines temporarily raise attributes, but may lower others. Read the effects and requirements first.",
+    "Sleep in a bed or on a sofa to recover Health, Energy and Sanity while time passes.",
+    "Rest on a bench when Energy runs low. Resting advances time, so watch your deadlines.",
+    "Carry food, drinks and healing supplies. Ordinary recovery items do not need high skills to use.",
+    "Bandages and balm restore Health. Your Medicine skill improves recovery from healing items.",
+    "Painkillers temporarily reduce incoming Health damage. Another dose refreshes the effect instead of stacking it.",
+    "Night streets are dangerous. Finish errands before dark and keep a route to shelter in mind.",
+    "Buses do not run at night. You can still walk between districts for free.",
+    "You start with six inventory slots. Carry bags to make room for supplies and discoveries.",
+    "Ordinary container storage is free. Store spare goods so you have room for useful loot.",
+    "Check item requirements before buying equipment or medicine. Owning an item does not mean you can use it.",
+    "Hold and release your attack button to control its timing. Weapons and ammunition matter when shooting.",
+    "Read taskboards and speak to residents. Jobs can earn Thalers without picking a fight.",
+    "Check your Journal for the next quest objective, and read documents for clues.",
+    "Sleep before a dangerous trip. Your progress is saved when you wake; resting on a bench does not save."
+  ]
+}

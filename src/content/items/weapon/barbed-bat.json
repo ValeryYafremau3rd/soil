@@ -1,5 +1,5 @@
 {
-  "damageMultiplier": 1.3,
+  "damageMultiplier": 1.4,
   "id": "barbed-bat",
   "price": 18,
   "name": "Barbed bat",
@@ -19,12 +19,12 @@
     "intimidation": 14
   },
   "bonus": {
-    "skill": "intimidation",
+    "skill": "martialArts",
     "amount": 3
   },
   "bonuses": [
     {
-      "skill": "persuasion",
+      "skill": "intimidation",
       "amount": 1
     }
   ]

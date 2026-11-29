@@ -1,0 +1,94 @@
+{
+  "id": "hospital-patient-register",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-nurse"
+    }
+  ],
+  "name": "The Patient Register",
+  "description": "Nadia is troubled by discrepancies between tablet deliveries and the hospital’s patient register. Help her review the missing transfer entries and ask Milena whether her mother appears among them. Return to Nadia with what you establish.",
+  "offeredBy": "citizen-nurse",
+  "offerText": "The register and our deliveries do not match. Could you help me check?",
+  "prerequisites": [
+    "nurse-tablet-deliveries",
+    "milena-mother-letter"
+  ],
+  "stages": [
+    {
+      "id": "ask-nadia",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-nurse"
+        }
+      ],
+      "description": "Ask Nadia why the patient register does not match the tablet deliveries.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-nurse",
+        "choiceId": "hospital-register-start"
+      }
+    },
+    {
+      "id": "check-records",
+      "targets": [{ "kind": "interaction", "id": "hospital-register" }],
+      "description": "Review the register with Nadia and note the missing transfer entries.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-nurse",
+        "choiceId": "hospital-register-inspect"
+      },
+      "worldInteraction": "hospital-register"
+    },
+    {
+      "id": "ask-milena",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "stranger"
+        }
+      ],
+      "description": "Ask Milena whether her mother appears among the missing entries.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "stranger",
+        "choiceId": "hospital-register-milena"
+      }
+    },
+    {
+      "id": "return-nadia",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-nurse"
+        }
+      ],
+      "description": "Return to Nadia and discuss the discrepancies you found.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-nurse",
+        "choiceId": "hospital-register-report"
+      }
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Nadia needs help reconciling missing patient records and tablet deliveries.",
+    "implementationNotes": [
+      "Add readable hospital register object; inspection stage requires world interaction or dialogue proxy.",
+      "No supernatural proof; patients may be transferred for claimed specialist care."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [
+      "nurse-tablet-deliveries",
+      "milena-mother-letter"
+    ],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "hospital_missing_records",
+        "value": true
+      }
+    ]
+  }
+}

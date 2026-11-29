@@ -1,9 +1,9 @@
-import type { LockpickingController } from '../../app/contracts/lockpicking'
+import type { LockpickingController } from '../../app/contracts/interaction/lockpicking'
 import Phaser from 'phaser'
-import type { BuildingDefinition, BuildingView } from '../../content/buildings'
-import { HERO_SETTINGS } from '../../content/hero'
-import { GAME_SETTINGS, WORLD_LAYERS, MINIMUM_INTERIOR_HEIGHT } from '../../content/world'
-import { createWorldHint, isSelectedHint } from '../rendering/createWorldHint'
+import type { BuildingDefinition, BuildingView } from '../../content/runtime/world/buildings'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import { GAME_SETTINGS, WORLD_LAYERS, MINIMUM_INTERIOR_HEIGHT } from '../../content/runtime/rules/world'
+import { createWorldHint, isSelectedHint } from '../rendering/hints/createWorldHint'
 import { worldSurfaces } from '../physics/surfaces'
 import { isNearEntrance, stairPosition, stairRoute } from '../../domain/buildings/navigation'
 import type { Point } from '../../domain/buildings/navigation'
@@ -11,7 +11,9 @@ import { Hero } from '../entities/Hero'
 import type { MovementBounds } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import { RoomManager } from './RoomManager'
-import { createObjectLight } from '../rendering/createObjectLight'
+import { createObjectLight } from '../rendering/effects/createObjectLight'
+import type { QuestDoorAnchor } from '../quests/markerTypes'
+import { worldHintAnchor } from '../rendering/hints/worldHintAnchor'
 
 /**
  * In-progress stair traversal between its start and destination positions.
@@ -30,6 +32,28 @@ export type BuildingTransition = (name: string, entering: boolean, change: () =>
  * Owns building state and behavior.
  */
 export abstract class Building {
+  /**
+   * Snapshot entrances and room doors for quest navigation without exposing room state.
+   * @returns {QuestDoorAnchor[]} Door anchors with explicit destination and visibility.
+   */
+  get questDoors(): QuestDoorAnchor[] {
+    const points = this.entrancePoints
+    const nearest = points.reduce((best, point, index) =>
+      Math.abs(point.x - this.hint.x) < Math.abs(points[best].x - this.hint.x) ? index : best, 0)
+    const prompt = worldHintAnchor(this.hint)
+    return [
+      ...points.map((point, index) => ({
+        ...point, id: `${this.id}:entrance:${index}`, destinationBuildingId: this.id,
+        visible: !this.inside, prompt: index === nearest ? prompt : undefined,
+      })),
+      ...this.rooms.questDoors.map(door => ({
+        ...door, id: `${this.id}:room:${door.id}`, buildingId: this.id,
+        destinationBuildingId: this.id, destinationRoomId: door.id,
+        visible: this.inside && door.visible,
+      })),
+    ]
+  }
+
   readonly id: string
 
   /**
@@ -416,7 +440,22 @@ export abstract class Building {
       return false
     }
 
-    if (this.inside && !this.trip && this.rooms.update(hero, actions, this.floorIndex, locks, this.id)) {
+    // Room transitions finish under the loading cover, after this frame's room update.
+    // Restore the corridor sign on the next frame when the active room has changed.
+    this.exitMarker.setVisible(this.inside && !this.rooms.isInside)
+
+    /**
+     * Route room exits to this building's corridor rather than the outdoor district.
+     * @param {string} name - Room name shown when entering.
+     * @param {boolean} entering - Whether the room action enters or leaves.
+     * @param {() => void} change - Room change applied beneath the loading cover.
+     * @returns {void} Starts a transition with the destination label.
+     */
+    const roomTransition: BuildingTransition | undefined = transition
+      && ((name, entering, change) => transition(entering ? name : this.name, true, change))
+    if (this.inside && !this.trip && this.rooms.update(
+      hero, actions, this.floorIndex, locks, this.id, roomTransition,
+    )) {
       this.hint.setVisible(false)
       this.exitMarker.setVisible(!this.rooms.isInside)
 

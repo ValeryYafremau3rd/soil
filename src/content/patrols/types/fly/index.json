@@ -23,17 +23,16 @@
   "sourceKey": "fly-source",
   "textureKey": "fly",
   "path": "assets/characters/patrol/topa.png",
-  "referenceWidth": 2172,
-  "background": "dark",
-  "backgroundThreshold": 6,
+  "referenceWidth": 2170,
+  "background": "none",
   "keepLargestComponent": true,
   "displayHeight": 140,
   "frameSize": {
     "referenceHeight": 180,
-    "width": 300,
+    "width": 360,
     "height": 210
   },
-  "scale": 0.75,
+  "scale": 0.72,
   "depth": 6.5,
   "interactionRadius": 65,
   "movement": {

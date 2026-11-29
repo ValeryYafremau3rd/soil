@@ -1,10 +1,10 @@
 import type Phaser from 'phaser'
-import type { InventoryController } from '../../app/contracts/inventory'
-import { CONTAINER_SHEET, CONTAINER_TYPES } from '../../content/containers'
-import type { ContainerPlacement } from '../../content/containers'
-import { createCutoutTexture } from '../rendering/createCutoutTexture'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import { CONTAINER_SHEET, CONTAINER_TYPES } from '../../content/runtime/inventory/containers'
+import type { ContainerPlacement } from '../../content/runtime/inventory/containers'
+import { createCutoutTexture } from '../rendering/textures/createCutoutTexture'
 import { Container } from './Container'
-import { WORLD_LAYERS } from '../../content/world'
+import { WORLD_LAYERS } from '../../content/runtime/rules/world'
 import { worldSurfaces } from '../physics/surfaces'
 
 /**

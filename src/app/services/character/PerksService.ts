@@ -9,12 +9,12 @@ import {
   perkRecovery,
   perkWithdrawal,
   normalizeConsumableGroups
-} from '../../../domain/character/perks.ts'
-import type { ConsumableBuffDefinition, PerkAction, PerkDefinition, PerksSnapshot } from '../../../domain/character/perks'
+} from '../../../domain/character/perks/perks.ts'
+import type { ConsumableBuffDefinition, PerkAction, PerkDefinition, PerksSnapshot } from '../../../domain/character/perks/perks'
 import type { Recovery } from '../../../domain/inventory/items'
-import type { DayTimeController } from '../../contracts/daytime'
-import { DAY_PHASES } from '../../contracts/daytime.ts'
-import type { StatusController } from '../../contracts/status'
+import type { DayTimeController } from '../../contracts/world/daytime'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
+import type { StatusController } from '../../contracts/character/status'
 
 /**
  * Owns perks service state and behavior.

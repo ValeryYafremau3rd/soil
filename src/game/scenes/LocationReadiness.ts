@@ -1,6 +1,6 @@
 import Phaser from 'phaser'
-import type { LoadingController } from '../../app/contracts/loading'
-import { UI_CONFIG } from '../../content/ui'
+import type { LoadingController } from '../../app/contracts/presentation/loading'
+import { UI_CONFIG } from '../../content/runtime/interface/ui'
 
 /** Keeps a location covered until rendering settles, and owns its render listeners. */
 export class LocationReadiness {
@@ -43,7 +43,7 @@ export class LocationReadiness {
 
     const { readyFrames, readyFrameMaxMs } = UI_CONFIG.locationTransition
     this.stableFrames = elapsed <= readyFrameMaxMs ? this.stableFrames + 1 : 0
-    if (this.stableFrames < readyFrames) return
+    if (this.stableFrames < readyFrames || this.loading.remainingMs > 0) return
 
     this.revealStarted = now
     this.onReady?.()

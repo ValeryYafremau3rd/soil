@@ -1,4 +1,4 @@
-import type { ObjectPlacement } from '../../content/types'
+import type { ObjectPlacement } from '../../content/runtime/types'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import type { InteractiveObject } from './InteractiveObject'

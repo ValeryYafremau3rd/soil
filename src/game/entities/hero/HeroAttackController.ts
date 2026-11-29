@@ -1,5 +1,5 @@
 import type Phaser from 'phaser'
-import { HERO_ACTION, HERO_SETTINGS } from '../../../content/hero'
+import { HERO_ACTION, HERO_SETTINGS } from '../../../content/runtime/actors/hero'
 import { AttackTiming } from '../../../domain/combat/attackTiming'
 import { AttackTimingOverlay } from '../../combat/AttackTimingOverlay'
 import type { InputActions } from '../../input/KeyboardMouseInput'

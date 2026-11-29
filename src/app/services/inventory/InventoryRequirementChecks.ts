@@ -77,17 +77,12 @@ export class InventoryRequirementChecks {
   }
 
   /**
-   * Enforce understanding before checking remaining requirements, preserving feedback order.
+   * Explain unmet effective skill requirements before allowing item use.
    * @param {InventoryItemDefinition} definition - Authored item requirements.
    * @param {boolean} notify - Whether failed checks should display feedback; defaults to true.
    * @returns {boolean} Whether all applicable requirements pass.
    */
   meetsRequirement(definition: InventoryItemDefinition, notify = true): boolean {
-    if (!understandsItem(definition, this.access.erudition(), this.access.skills())) {
-      if (notify) this.access.notify(`Requires Erudition ${definition.eruditionRequired}`)
-      return false
-    }
-
     const missing = unmetItemRequirements(definition, this.currentSkills())
     if (!missing.length) return true
 

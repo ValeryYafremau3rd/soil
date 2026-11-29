@@ -7,16 +7,22 @@ Use Node 22.12 or newer. Tests use Node's built-in runner and TypeScript strippi
 - `npm run test:inventory`: run one subsystem.
 - `npm test -- inventory quests`: combine affected modules without duplicate files.
 - `npm test -- persistence/save`: run a single test file (the extension is optional).
-- `npm test -- inventory/trade name=afford`: filter test names within the selected file.
+- `npm test -- inventory/trading/trade name=afford`: filter test names within the selected file.
 - `npm run test:list`: list all modules and automatically discovered test files.
 - `npm run test:list -- quests`: preview a focused selection without running it.
 - `npm test` or `npm run test:all`: run the entire suite at a broad integration/release checkpoint.
 
-Selectors also accept full paths such as `tests/inventory/trade.test.mjs`. Unknown modules and ambiguous filenames fail with an error; the runner never silently falls back to running everything. New `*.test.mjs` files inside module folders are discovered automatically. `scripts/test-selection.mjs` handles discovery/selection; `scripts/test.mjs` invokes the existing Node test runner and preserves its exit code.
+Selectors also accept full paths such as `tests/inventory/trading/trade.test.mjs`. Unknown modules and ambiguous filenames fail with an error; the runner never silently falls back to running everything. New `*.test.mjs` files inside module folders are discovered automatically. `scripts/test-selection.mjs` handles discovery/selection; `scripts/test.mjs` invokes the existing Node test runner and preserves its exit code.
 
 Use the shown `name=...` form and `test:list` alias through npm on Windows: PowerShell/npm can swallow extra `--flags` before they reach the test script. Direct Node invocation also supports `--name=...` and `--list`.
 
 ## Modules
+
+Tests are grouped into responsibility subfolders within each module, with at most ten
+files directly in a folder. Module selectors still include every nested test. Use
+`npm run test:list -- inventory` to find current paths, or a unique test basename
+such as `npm test -- stack-limits`. Source code folders use a five-file guideline;
+authored JSON and test folders use ten. `tooling/folder-layout` checks these limits.
 
 Each module has a `npm run test:<module>` shortcut. Start with the owning module, then add only the integration modules affected by the change.
 
@@ -53,7 +59,7 @@ Examples: a vendor price fix normally needs `inventory`; a quest reward transact
 
 Put new tests in their owning module folder. Source imports from these files start with `../../src/`; runtime TypeScript imports must include `.ts`. Use `../helpers/content.mjs` to load real authored content, and `../../public/` for asset reads. Keep engine-independent rules and service actions testable without Phaser rendering. Add boundary tests for meaningful behavior, not tests that mirror implementation details.
 
-Verified baseline after this reorganization (2026-11-10): 238 tests, 234 passed, 4 failed. All 235 original tests were retained, and three tooling tests were added. The failures are one authored class-skill expectation in `character/classes.test.mjs` and three fall-damage expectations in `movement/fall-time-costs.test.mjs`. Recheck when running those modules; do not change balance to hide failures. A focused run that excludes these modules must not imply that the full suite passed.
+Verified baseline after this reorganization (2026-11-10): 238 tests, 234 passed, 4 failed. All 235 original tests were retained, and three tooling tests were added. The failures are one authored class-skill expectation in `character/creation/classes.test.mjs` and three fall-damage expectations in `movement/fall-time-costs.test.mjs`. Recheck when running those modules; do not change balance to hide failures. A focused run that excludes these modules must not imply that the full suite passed.
 
 See `src/content/README.md` for authoring conventions.
 
@@ -80,7 +86,7 @@ Run only the scenarios affected by the current change. Existing Chrome/CDP helpe
   reflect the new phase. Verify outdoor cover uses jump frame 0 behind the prop;
   Enter again restores the front layer/idle, and movement is blocked while hidden.
 - Verify patrol populations by phase: Center and Living District always 2 Soldiers + 1 Militia; Factory daytime 2 Soldiers + 1 Militia,
-  nighttime Titan plus a 10% roll for 2 Soldiers + 1 Militia. Center/Living District each roll 50% for 3 Octopuses and 50% for 1 Fly at night. Watch walk/idle transitions and boundary turns;
+  nighttime Titan plus a 30% roll for 2 Soldiers + 1 Militia. Center/Living District each roll 50% for 3 Octopuses and 50% for 1 Fly at night. Watch walk/idle transitions and boundary turns;
   officers pause in menus, hide indoors and never provide jump surfaces.
 - Approach street taskboards and press Enter to list available quests. Accept with Enter, use up/down for quests and left/right for journal tabs. Enter
   each building: street boards hide and its wall board becomes visible. Verify

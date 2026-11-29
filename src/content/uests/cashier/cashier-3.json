@@ -1,0 +1,104 @@
+{
+  "id": "cashier-3",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "cashier"
+    }
+  ],
+  "name": "One day: supplies for Dusan",
+  "description": "Dusan needs batteries that are becoming difficult to obtain through the factory. Zofia wants one set delivered to him. Complete the delivery and return to her within one day (four phases). If late, restart with Zofia and buy replacements if needed.",
+  "offeredBy": "cashier",
+  "offerText": "Dusan needs batteries. I need you back within a day.",
+  "prerequisites": [
+    "cashier-2"
+  ],
+  "retryStage": 1,
+  "stages": [
+    {
+      "id": "cashier-3-collect",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Receive the batteries from Zofia. The four-phase deadline starts on acceptance and includes delivery and returning for payment.",
+      "trigger": {
+        "kind": "accept"
+      },
+      "grantItems": [
+        {
+          "itemId": "batteries",
+          "quantity": 1
+        }
+      ],
+      "deadlinePhases": 4
+    },
+    {
+      "id": "cashier-3-deliver-0",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-mechanic"
+          }
+      ],
+      "description": "Deliver one set of batteries to Dusan Markovic, then return to Zofia before four phases have elapsed since acceptance.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "cashier-3-deliver-0"
+      },
+      "requiredItems": [
+        {
+          "itemId": "batteries",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "batteries",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cashier-3-return",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Return to Zofia for payment before four phases have elapsed since acceptance.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "cashier-3-return"
+      }
+    }
+  ],
+  "reward": {
+    "money": 10,
+    "items": [
+      {
+        "itemId": "canvas-backpack",
+        "quantity": 1
+      }
+    ]
+  },
+  "retryTrigger": {
+    "npcId": "cashier",
+    "choiceId": "cashier-3-retry"
+  },
+  "deliveryKind": "courier",
+  "_codex": {
+    "narrativeIntent": "Delivery paperwork starts using unfamiliar military routing codes.",
+    "implementationNotes": [
+      "Preserve delivery targets and timing."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

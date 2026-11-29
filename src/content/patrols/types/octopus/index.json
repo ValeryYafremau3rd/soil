@@ -10,7 +10,7 @@
     "chaseStopRatio": 0.8,
     "hitFlashMs": 180,
     "detectionRadius": 480,
-    "health": 320,
+    "health": 220,
     "deathHoldMs": 700,
     "fear": {
       "radius": 500,
@@ -34,7 +34,7 @@
     "width": 280,
     "height": 180
   },
-  "scale": 0.5,
+  "scale": 0.65,
   "depth": 6.5,
   "interactionRadius": 65,
   "movement": {

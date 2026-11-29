@@ -1,9 +1,9 @@
 import type { DialogueChoice } from '../../../domain/dialogue/dialogue'
-import type { StoryConfig, StoryState } from '../../../domain/quests/story'
-import { meetsStoryConditions } from '../../../domain/quests/story.ts'
-import type { DayTimeController } from '../../contracts/daytime'
-import type { QuestController } from '../../contracts/quests'
-import type { StoryController } from '../../contracts/story'
+import type { StoryConfig, StoryState } from '../../../domain/quests/narrative/story'
+import { meetsStoryConditions } from '../../../domain/quests/narrative/story.ts'
+import type { DayTimeController } from '../../contracts/world/daytime'
+import type { QuestController } from '../../contracts/progression/quests'
+import type { StoryController } from '../../contracts/world/story'
 import { ObservableStore } from '../core/ObservableStore.ts'
 import { StoryInteractions } from './StoryInteractions.ts'
 
@@ -42,7 +42,8 @@ export class StoryService extends ObservableStore<StoryState> implements StoryCo
    * @returns {void} Reconciles quest evidence and any overdue next-day consequences.
    */
   restoreState(saved?: StoryState): void {
-    if (saved) this.snapshot = structuredClone(saved)
+    // Restoring absence/branch facts must notify derived consumers even when sync adds no flags.
+    if (saved) this.publish(structuredClone(saved))
     else for (const decision of this.config.decisions) {
       const quest = this.quests.definitions.find(q => q.id === decision.questId)
       const stage = quest?.stages.findIndex(s => s.trigger.kind === 'dialogue'
@@ -140,5 +141,6 @@ export class StoryService extends ObservableStore<StoryState> implements StoryCo
       absentNpcIds: [...new Set([...this.snapshot.absentNpcIds, ...due.map(e => e.npcId)])],
     }
     if (JSON.stringify(next) !== JSON.stringify(this.snapshot)) this.publish(next)
+    this.quests.startAbsenceQuests(next.absentNpcIds)
   }
 }

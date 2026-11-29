@@ -4,8 +4,9 @@
     "left": "factory",
     "right": "living-district"
   },
-  "name": "Center",
-  "description": "The town center, with a bar to the west and a shop to the east.",
+  "name": "Market Square",
+  "previewImage": "assets/locations/center.png",
+  "description": "Market Square, with a bar to the west and a shop to the east.",
   "background": {
     "key": "center-background",
     "path": "assets/background/center.png",

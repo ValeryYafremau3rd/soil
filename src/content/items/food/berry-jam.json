@@ -1,7 +1,7 @@
 {
   "id": "berry-jam",
   "name": "Berry jam",
-  "description": "Berry jam recovered from the district. Consume to recover Energy.",
+  "description": "Berry jam recovered from the district. Consume to recover Energy. Grants +10 maximum Sanity for four phases or until sleep.",
   "category": "Food",
   "rarity": "common",
   "quality": 2,

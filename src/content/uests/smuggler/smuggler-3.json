@@ -1,0 +1,99 @@
+{
+  "id": "smuggler-3",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-mechanic"
+    }
+  ],
+  "name": "The Warehouse Lock",
+  "offeredBy": "citizen-mechanic",
+  "prerequisites": [
+    "smuggler-2"
+  ],
+  "offerText": "That ledger raises questions. I need something from the warehouse. Bring lockpicks.",
+  "description": "The ledger lists equipment that does not belong in the factory’s normal operations. Dusan needs a Precision core to understand what is being shipped. Retrieve it from the unlocked crate on the factory warehouse ground floor at night. The entrance is locked; bring lockpicks and return the core to Dusan.",
+  "reward": {
+    "money": 20,
+    "items": [
+      {
+        "itemId": "triquetra-pendant",
+        "quantity": 1
+      },
+      {
+        "itemId": "boris-apartment-keys",
+        "quantity": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "smuggler-factory-crate"
+          }
+      ],
+      "description": "At night only, pick the factory entrance lock. Find the unlocked crate on the warehouse ground floor and collect the Precision core. Dusan sells pliers and a precision screwdriver to help with Lockpicking if needed.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "smuggler-factory-crate"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "phases": [
+        "night"
+      ]
+    },
+    {
+      "id": "deliver",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-mechanic"
+          }
+      ],
+      "description": "Give the Precision core to Dusan Markovic so he can examine the unfamiliar equipment.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "smuggler-3-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "deliveryKind": "smuggler",
+  "deliveryItemId": "smuggler-parcel",
+  "_codex": {
+    "narrativeIntent": "A sealed ledger shows that some shipments reach a restricted factory warehouse.",
+    "implementationNotes": [
+      "Keep existing warehouse container and loot.",
+      "Set factory_ledger_seen on completion."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "factory_ledger_seen",
+        "value": true
+      }
+    ]
+  }
+}

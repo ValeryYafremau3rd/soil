@@ -1,11 +1,11 @@
 import type Phaser from 'phaser'
-import type { RoomDefinition, RoomBinding, BuildingDefinition } from '../../content/types'
-import { GAME_SETTINGS, WORLD_LAYERS, MINIMUM_INTERIOR_HEIGHT } from '../../content/world'
-import { HERO_SETTINGS } from '../../content/hero'
-import { createWorldHint } from '../rendering/createWorldHint'
+import type { RoomDefinition, RoomBinding, BuildingDefinition } from '../../content/runtime/types'
+import { GAME_SETTINGS, WORLD_LAYERS, MINIMUM_INTERIOR_HEIGHT } from '../../content/runtime/rules/world'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import { createWorldHint } from '../rendering/hints/createWorldHint'
 import { worldSurfaces } from '../physics/surfaces'
 import type { RoomDoor } from '../../domain/buildings/rooms'
-import { createObjectLight } from '../rendering/createObjectLight'
+import { createObjectLight } from '../rendering/effects/createObjectLight'
 
 /**
  * Owns room state and behavior.

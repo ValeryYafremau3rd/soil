@@ -1,6 +1,6 @@
 import type Phaser from 'phaser'
-import type { QuestController } from '../../app/contracts/quests'
-import { TASKBOARD_PLACEMENTS } from '../../content/taskboards'
+import type { QuestController } from '../../app/contracts/progression/quests'
+import { TASKBOARD_PLACEMENTS } from '../../content/runtime/world/taskboards'
 import type { BuildingManager } from '../buildings/BuildingManager'
 import { PlacedObjectManager } from '../interactive/PlacedObjectManager'
 import { Taskboard } from './Taskboard'
@@ -9,6 +9,7 @@ import { Taskboard } from './Taskboard'
  * Owns taskboard manager state and behavior.
  */
 export class TaskboardManager extends PlacedObjectManager<Taskboard> {
+
   /**
    * Initialize the TaskboardManager instance and its collaborators.
    * @param {Scene} scene - Phaser scene that owns rendering and resources.

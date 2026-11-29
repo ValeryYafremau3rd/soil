@@ -74,7 +74,7 @@
   "interactionRadius": 38,
   "stairDurationMs": 1400,
   "scale": 0.8,
-  "name": "apartment house",
+  "name": "Apartment house",
   "sprites": [
     {
       "key": "house-outer",

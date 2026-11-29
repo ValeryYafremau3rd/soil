@@ -1,4 +1,4 @@
-import type { ItemStack } from '../../../domain/inventory/loot'
+import type { ItemStack } from '../../../domain/inventory/storage/loot'
 import type { QuestAction, CourierBoard, QuestDefinition, QuestStage, QuestProgress, QuestParameters } from '../../../domain/quests/quests'
 import type { Character } from '../../../domain/skills/character'
 import { resolveQuestMoney } from '../../../domain/quests/quests.ts'
@@ -14,14 +14,14 @@ import {
   resolveQuest,
   resolveFindItemRewards
 } from '../../../domain/quests/quests.ts'
-import type { DayTimeController } from '../../contracts/daytime'
-import { DAYTIME_CONFIG } from '../../../content/daytime.ts'
-import type { QuestController, QuestSnapshot } from '../../contracts/quests'
-import type { InventoryController } from '../../contracts/inventory'
+import type { DayTimeController } from '../../contracts/world/daytime'
+import { DAYTIME_CONFIG } from '../../../content/runtime/rules/daytime.ts'
+import type { QuestController, QuestSnapshot } from '../../contracts/progression/quests'
+import type { InventoryController } from '../../contracts/inventory/inventory'
 import { ObservableStore } from '../core/ObservableStore.ts'
-import { DAY_PHASES } from '../../contracts/daytime.ts'
-import { planEscape } from '../../../domain/quests/escape.ts'
-import { recognizeEscapeKey } from '../../../domain/quests/escapeClues.ts'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
+import { planEscape } from '../../../domain/quests/narrative/escape.ts'
+import { recognizeEscapeKey } from '../../../domain/quests/narrative/escapeClues.ts'
 
 /**
  * Owns quest service state and behavior.
@@ -229,22 +229,23 @@ export class QuestService extends ObservableStore<QuestSnapshot> implements Ques
   }
 
   /**
-   * Prepare delivery.
-   * @param {QuestDefinition} definition - The definition supplied to this operation.
-   * @returns {void} Completes the operation without returning a value.
+   * Stock the current pickup stage without replacing an outer advancement transaction.
+   * @param {QuestDefinition} definition - Active delivery whose pickup needs its quest goods.
+   * @returns {void} Prepares missing goods while preserving nested inventory-event suppression.
    */
   private prepareDelivery(definition: QuestDefinition): void {
     const stage = this.stages(definition.id).find(stage => stage.trigger.kind === 'loot')
     if (stage?.trigger.kind !== 'loot'
       || !definition.deliveryKind && !definition.deliveryItemId) return
 
+    const wasAdvancing = this.advancing
     this.advancing = true
     try {
       if (definition.deliveryItemId) this.inventory.prepareQuestItem?.(stage.trigger.containerId, definition.deliveryItemId)
       else for (const item of stage.requiredItems ?? []) this.inventory.prepareQuestItem?.(stage.trigger.containerId, item.itemId, false)
     }
     finally {
-      this.advancing = false
+      this.advancing = wasAdvancing
     }
   }
 
@@ -256,6 +257,20 @@ export class QuestService extends ObservableStore<QuestSnapshot> implements Ques
     this.startMorningQuests()
     for (const definition of this.definitions) {
       if (definition.autoStart && !this.snapshot.progress.some(entry => entry.questId === definition.id)) this.acceptDefinition(definition)
+    }
+  }
+
+  /**
+   * Add disappearance investigations once, preserving active and completed saved runs.
+   * @param {readonly string[]} npcIds - Residents already absent from every schedule.
+   * @returns {void} Publishes newly accepted investigations through the quest state owner.
+   */
+  startAbsenceQuests = (npcIds: readonly string[]): void => {
+    for (const quest of this.definitions) {
+      if (quest.startsWhenNpcAbsent && npcIds.includes(quest.startsWhenNpcAbsent)
+        && !this.snapshot.progress.some(run => run.questId === quest.id)) {
+        this.acceptDefinition(quest)
+      }
     }
   }
 
@@ -544,13 +559,14 @@ export class QuestService extends ObservableStore<QuestSnapshot> implements Ques
   }
 
   /**
-   * Bypass offer gates; keep active runs intact and roll valid radiant parameters.
+   * Bypass offer gates while preserving active runs and completed one-time quests.
    * @param {string} questId - The quest id supplied to this operation.
    * @returns {boolean} Whether the requested condition is satisfied.
    */
   startForTesting = (questId: string): boolean => {
     const template = this.templates.find(quest => quest.id === questId)
-    if (!template || this.advancing || this.isActive(questId)) return false
+    if (!template || this.advancing || this.isActive(questId)
+      || !template.repeatable && this.isCompleted(questId)) return false
 
     const parameters = this.rollParameters(template)
     if (parameters) {
@@ -801,7 +817,7 @@ export class QuestService extends ObservableStore<QuestSnapshot> implements Ques
   private complete(
     questId: string,
     stage = this.stage(questId),
-    transferredItems?: readonly import('../../../domain/inventory/loot').ItemStack[]
+    transferredItems?: readonly import('../../../domain/inventory/storage/loot').ItemStack[]
   ): boolean {
     if (!stage || stage.phases && !stage.phases.includes(this.phase()) || !canCompleteStage(
       stage,
@@ -845,6 +861,9 @@ export class QuestService extends ObservableStore<QuestSnapshot> implements Ques
           } : quest)
       })
       if (definition.deliveryItemId && (stage.trigger.kind === 'deposit' || finished)) this.inventory.discardItemsEverywhere?.([definition.deliveryItemId])
+
+      // Briefings may advance into a pickup after initial acceptance has already checked storage.
+      if (!finished) this.prepareDelivery(definition)
 
       if (finished) this.onFinished(questId)
 

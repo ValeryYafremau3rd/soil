@@ -3,5 +3,40 @@
 .death-screen { max-height: calc(100dvh - 32px); box-sizing: border-box; overflow: auto; }
 .death-screen h1 { margin: 0 0 16px; color: #dc8d8d; font-size: 32px; }
 .death-screen .ui-button { min-width: 150px; }
+.death-screen .ui-button--secondary { color: #dfc99f; }
+.death-screen .ui-button--secondary:hover { color: #352d22; }
 .death-screen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .death-screen .game-messages { position: static; transform: none; width: auto; max-width: none; margin-top: 20px; }
+
+.death-screen-tip {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: min(680px, calc(100vw - 32px));
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 16px 20px;
+  border: 1px solid #64717e66;
+  border-radius: 6px;
+  background: #141a22eb;
+  color: #d5dde5;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.death-screen-tip strong {
+  color: #c1aa80;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.death-screen-tip p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+@media (max-height: 480px) {
+  .death-screen { margin-top: 16px; }
+  .death-screen-tip { bottom: max(12px, env(safe-area-inset-bottom)); padding: 10px 14px; }
+}

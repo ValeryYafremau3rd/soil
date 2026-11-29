@@ -1,0 +1,72 @@
+{
+  "id": "milena-mother-journal",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "stranger"
+    }
+  ],
+  "name": "Under Watch",
+  "description": "Milena hopes her mother’s belongings might explain what happened to her. Ask Irina where the factory stored them. Find a way onto the main factory roof, search the toolbox for the journal and read it from your inventory.",
+  "prerequisites": [
+    "milena-mother-letter",
+    "nurse-tablet-deliveries"
+  ],
+  "offeredBy": "stranger",
+  "reward": {
+    "items": [
+      {
+        "itemId": "sun-amulet",
+        "quantity": 1
+      }
+    ]
+  },
+  "offerText": "Could you ask Kovalenko about Mother's belongings?",
+  "stages": [
+    {
+      "id": "ask-kovalenko",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "worker"
+        }
+      ],
+      "description": "Ask Irina Kovalenko where Milena’s mother’s belongings were stored.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "ask-mother-belongings"
+      }
+    },
+    {
+      "id": "find-journal",
+      "targets": [{ "kind": "container", "id": "factory-roof-safe" }],
+      "description": "Find another way onto the main factory roof and search the toolbox for the journal. Select the journal in your inventory and press Enter to read it.",
+      "trigger": {
+        "kind": "inventory"
+      },
+      "requiredItems": [
+        {
+          "itemId": "milena-mother-journal",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "The rooftop journal describes troubling factory shifts and a reference to patient movement, without directly revealing monsters.",
+    "implementationNotes": [
+      "Keep the factory roof toolbox and journal item.",
+      "Set hospital_journal_found on completion; preserve sun-amulet reward."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "hospital_journal_found",
+        "value": true
+      }
+    ]
+  }
+}

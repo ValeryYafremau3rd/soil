@@ -1,12 +1,12 @@
 import { PatrolDeathController } from './patrol/PatrolDeathController'
 import type Phaser from 'phaser'
-import { HERO_SETTINGS } from '../../content/hero'
-import type { PatrolDefinition } from '../../content/types'
-import { GAME_SETTINGS } from '../../content/world'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import type { PatrolDefinition } from '../../content/runtime/types'
+import { GAME_SETTINGS } from '../../content/runtime/rules/world'
 import type { HeroTarget, PatrolAttack } from '../../domain/combat/patrolCombat'
 import { detectsHero, patrolAttackKind, PatrolCombat } from '../../domain/combat/patrolCombat'
 import { Wanderer } from '../../domain/npcs/Wanderer'
-import { HealthBar } from '../rendering/HealthBar'
+import { HealthBar } from '../rendering/actors/HealthBar'
 import { Npc } from './Npc'
 
 /**
@@ -44,6 +44,7 @@ export class Patrol extends Npc {
    * @param {{ left: number; right: number; }} bounds - The bounds supplied to this operation.
    * @param {{ left: number; right: number; }} chaseBounds - The chase bounds supplied to this operation.
    * @param {(() => void) | undefined} onCorpse - The on corpse supplied to this operation.
+   * @param {(() => void) | undefined} onDeath - Notifies the owner once death begins.
    * @returns {Patrol} The initialized instance.
    */
   constructor(
@@ -57,7 +58,8 @@ export class Patrol extends Npc {
       right: number
     },
     chaseBounds = bounds,
-    onCorpse?: () => void
+    onCorpse?: () => void,
+    onDeath?: () => void
   ) {
     super(scene, definition, x, groundY)
     this.id = id
@@ -75,6 +77,7 @@ export class Patrol extends Npc {
       health: () => this.health,
       hide: () => this.setVisible(false),
       onCorpse,
+      onDeath,
     }, definition.death.key, definition.combat.deathHoldMs)
     this.sprite.on(
       `animationcomplete-${this.attackAnimation}`,
@@ -229,6 +232,17 @@ export class Patrol extends Npc {
   }
 
   /**
+   * Scale completed human attacks against monsters using the authored combat multiplier.
+   * @param {number} amount - Completed melee or ranged damage before faction scaling.
+   * @returns {number} Damage to apply to the opposing patrol.
+   */
+  getEnemyDamage(amount: number): number {
+    return this.kind === 'human'
+      ? amount * (this.combatSettings.monsterDamageMultiplier ?? 1)
+      : amount
+  }
+
+  /**
    * Perform engage enemy for Patrol.
    * @returns {void} Completes the operation without returning a value.
    */
@@ -270,7 +284,10 @@ export class Patrol extends Npc {
       const heightDifference = Math.abs(target.y - this.sprite.y)
       const distance = target.x - this.sprite.x
       const available = target.available && heightDifference <= (settings.ranged?.heightTolerance ?? settings.levelTolerance)
-      const attackKind = target.available ? patrolAttackKind(settings, distance, this.provoked, heightDifference) : undefined
+      const attackKind = target.available ? patrolAttackKind(
+        settings, distance, this.provoked, heightDifference,
+        target.kind === 'monster', this.kind === 'human' && target.patrolPass === true
+      ) : undefined
       if (this.attackComplete) {
         this.attackComplete = false
         const range = this.pendingAttack === 'shot' ? settings.ranged!.range : settings.meleeRange

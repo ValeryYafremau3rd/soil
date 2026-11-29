@@ -1,12 +1,12 @@
-import type { AudioController } from '../../app/contracts/audio'
+import type { AudioController } from '../../app/contracts/presentation/audio'
 import type { OptionsController } from '../../app/contracts/save'
-import { useModalDialog } from '../../platform/ui/useModalDialog'
-import { Button } from '../components/Button'
-import { menuKeyboard } from '../components/menuKeyboard'
+import { useModalDialog } from '../../platform/ui/hooks/useModalDialog'
+import { Button } from '../components/controls/Button'
+import { menuKeyboard } from '../components/controls/menuKeyboard'
 import { DifficultyControl } from './DifficultyControl'
 import { SoundToggle } from './SoundToggle'
-import '../components/components.css'
-import '../components/dossier.css'
+import '../components/controls/components.css'
+import '../components/modal/dossier.css'
 import './options.css'
 
 /**

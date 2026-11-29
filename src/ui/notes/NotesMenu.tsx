@@ -1,25 +1,27 @@
-import { useState, useSyncExternalStore } from "react"
-import type { InventoryController } from '../../app/contracts/inventory'
-import type { NotesController } from "../../app/contracts/notes"
-import type { QuestController } from '../../app/contracts/quests'
-import { NPCS } from '../../content/npcs'
-import { AddItemButton } from './AddItemButton'
-import { QuestNote } from './QuestNote'
-import type { PerksController } from '../../app/contracts/perks'
-import { ITEM_BY_ID } from "../../content/items"
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
+import type { AudioController } from '../../app/contracts/presentation/audio'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import type { NotesController } from "../../app/contracts/progression/notes"
+import type { QuestController } from '../../app/contracts/progression/quests'
+import { NPCS } from '../../content/runtime/actors/npcs'
+import { AddItemButton } from './items/AddItemButton'
+import { QuestNote } from './quests/QuestNote'
+import type { PerksController } from '../../app/contracts/character/perks'
+import { ITEM_BY_ID } from "../../content/runtime/inventory/items"
 import skillsConfig from '../../content/skills.json'
 import type { Character } from '../../domain/skills/character'
 import { SKILL_LABELS } from '../../domain/skills/character'
-import type { NoteTarget } from './QuestText'
-import { ItemNote } from './ItemNote'
-import { LocationNote } from './LocationNote'
-import type { Tab } from './noteEntries'
-import { name, TABS } from './noteEntries'
-import { itemGroup } from './itemGroups'
+import type { NoteTarget } from './quests/QuestText'
+import { ItemNote } from './items/ItemNote'
+import { LocationNote } from './entries/LocationNote'
+import type { Tab } from './noteCatalogue'
+import { getNoteEntryName, HINT_IDS, TABS } from './noteCatalogue'
+import { HintNote } from './entries/HintNote'
+import { itemGroup } from './items/itemGroups'
 import "./notes.css"
-import { menuKeyboard } from '../components/menuKeyboard'
-import { PerkNote } from './PerkNote'
-import { PersonNote } from './PersonNote'
+import { menuKeyboard } from '../components/controls/menuKeyboard'
+import { PerkNote } from './perks/PerkNote'
+import { PersonNote } from './entries/PersonNote'
 
 /**
  * Perform notes menu.
@@ -32,12 +34,14 @@ export function NotesMenu({
   inventory,
   perks,
   quests,
+  audio,
 }: {
   notes: NotesController
   initialTarget?: NoteTarget
   inventory: InventoryController
   perks: PerksController
   quests: QuestController
+  audio: Pick<AudioController, 'cue'>
 }) {
   const notesState = useSyncExternalStore(notes.subscribe, notes.getSnapshot)
   const perkState = useSyncExternalStore(perks.subscribe, perks.getSnapshot)
@@ -55,6 +59,7 @@ export function NotesMenu({
   const definitions = quests.definitions
   const discovered = {
     ...notesState,
+    hints: HINT_IDS,
     perks: perkEntries.map(perk => perk.id),
     quests: definitions.map(quest => quest.id)
   }
@@ -84,6 +89,23 @@ export function NotesMenu({
     selection[tab] && discovered[tab].includes(selection[tab]!)
       ? selection[tab]
       : discovered[tab][0]
+  // The audio service sounds the initial Notes opening; this hook owns subsequent page turns.
+  const soundedPage = useRef(selected ? `${tab}:${selected}` : undefined)
+
+  useLayoutEffect(
+    /**
+     * Turn a page only when a visible note opens or the selected entry changes.
+     * @returns {void} Replaces ordinary menu feedback with the reading cue.
+     */
+    () => {
+      const page = selected ? `${tab}:${selected}` : undefined
+      if (!page || page === soundedPage.current) return
+
+      soundedPage.current = page
+      audio.cue('read')
+    },
+    [audio, selected, tab],
+  )
 
   return (
     <div
@@ -144,7 +166,7 @@ export function NotesMenu({
                       <button type="button" aria-pressed={selected === id}
                         onFocus={() => setSelection(current => ({ ...current, [tab]: id }))}
                         onClick={() => setSelection(current => ({ ...current, [tab]: id }))}>
-                        {tab === 'quests' ? definitions.find(quest => quest.id === id)?.name : tab === 'perks' ? perkEntries.find(perk => perk.id === id)?.name : name('items', id)}
+                        {tab === 'quests' ? definitions.find(quest => quest.id === id)?.name : tab === 'perks' ? perkEntries.find(perk => perk.id === id)?.name : getNoteEntryName('items', id)}
                       </button>
                     </li>
                   ))}
@@ -160,14 +182,14 @@ export function NotesMenu({
                     setSelection((current) => ({ ...current, [tab]: id }))
                   }
                 >
-                  {name(tab, id)}
+                  {getNoteEntryName(tab, id)}
                 </button>
               </li>
             ))}
           </ul>
         </aside>
         <section className="notes-details" aria-label="Note details">
-          {selected ? (
+          {tab === 'hints' && selected ? <HintNote id={selected} /> : selected ? (
             tab === 'quests' ? <QuestNote key={selected} id={selected} quests={quests} /> : tab === 'perks' ? <PerkNote id={selected} perks={perks} state={perkState} skills={inventory.getSkills()} />
               : <>{tab === 'locations' ? <LocationNote id={selected} /> : tab === 'people' ? <PersonNote id={selected} /> : <><ItemNote id={selected} inventory={inventory} /><AddItemButton key={selected} id={selected} inventory={inventory} /></>}</>
           ) : (

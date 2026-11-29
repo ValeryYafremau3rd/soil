@@ -1,7 +1,7 @@
 import type Phaser from 'phaser'
 import type { AttackTiming } from '../../domain/combat/attackTiming'
-import { HERO_SETTINGS } from '../../content/hero'
-import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/world'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/runtime/rules/world'
 
 /** Small world overlay: no modal state, pause, or input capture. */
 export class AttackTimingOverlay {

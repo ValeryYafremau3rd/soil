@@ -1,0 +1,95 @@
+{
+  "id": "factory-missing-worker",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "worker"
+    }
+  ],
+  "name": "The Empty Locker",
+  "description": "Irina is worried about a worker who never returned from his night shift. She wants to know where he was assigned, not spread rumors about his death. Examine his locker with Irina’s help, ask Dusan about the maintenance slip and report back.",
+  "offeredBy": "worker",
+  "offerText": "One of our workers never came back from his night shift. Can you help?",
+  "prerequisites": [
+    "factory-supplies",
+    "smuggler-2"
+  ],
+  "stages": [
+    {
+      "id": "ask-irina",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "worker"
+        }
+      ],
+      "description": "Speak to Irina about the worker who failed to return from his night shift.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "factory-missing-worker-start"
+      }
+    },
+    {
+      "id": "inspect-locker",
+      "targets": [{ "kind": "interaction", "id": "factory-locker" }],
+      "description": "Speak to Irina about inspecting the worker’s locker in the factory changing area and recording the maintenance slip.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "factory-missing-worker-locker"
+      },
+      "worldInteraction": "factory-locker"
+    },
+    {
+      "id": "ask-dusan",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-mechanic"
+        }
+      ],
+      "description": "Show Dusan the maintenance slip and ask about its connection to the sealed workshop.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "factory-missing-worker-dusan"
+      }
+    },
+    {
+      "id": "report-irina",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "worker"
+        }
+      ],
+      "description": "Report the maintenance trail to Irina. The worker’s fate remains unknown.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "factory-missing-worker-report"
+      }
+    }
+  ],
+  "_codex": {
+    "narrativeIntent": "Irina asks why a worker assigned to a night shift has not returned.",
+    "implementationNotes": [
+      "Add interactable factory locker and maintenance-slip quest evidence; inspect-locker is a dialogue-style interaction stub until world-object trigger support exists.",
+      "Implement worker locker interaction to emit the stage choiceId or replace stage trigger with supported inspect trigger.",
+      "Worker is missing, not confirmed dead; Irina wants discretion."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [
+      "factory-supplies",
+      "smuggler-2"
+    ],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems.",
+    "onQuestCompleted": [
+      {
+        "setFlag": "factory_worker_clue",
+        "value": true
+      }
+    ]
+  }
+}

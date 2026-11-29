@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { BoundaryTravel } from '../../src/game/interactive/BoundaryTravel.ts'
+import { BoundaryTravel } from '../../src/game/interactive/travel/BoundaryTravel.ts'
 import { TravelService } from '../../src/app/services/world/TravelService.ts'
 import { DayTimeService } from '../../src/app/services/world/DayTimeService.ts'
 import { content } from '../helpers/content.mjs'

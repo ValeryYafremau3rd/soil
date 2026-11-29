@@ -27,10 +27,6 @@
       "chance": 0.45
     },
     {
-      "itemId": "canned-fish",
-      "chance": 0.45
-    },
-    {
       "itemId": "canned-meat",
       "chance": 0.43
     },

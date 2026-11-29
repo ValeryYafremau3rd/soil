@@ -1,10 +1,11 @@
 import type Phaser from 'phaser'
-import type { DayPhase } from '../../app/contracts/daytime'
+import type { DayPhase } from '../../app/contracts/world/daytime'
 import type { GameServices } from '../../app/contracts/game'
-import type { TravelLocation } from '../../app/contracts/travel'
+import type { TravelLocation } from '../../app/contracts/world/travel'
 import { isGameplayBlocked } from '../../app/services/session/isGameplayBlocked'
-import { DAYTIME_CONFIG } from '../../content/daytime'
-import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/world'
+import { DAYTIME_CONFIG } from '../../content/runtime/rules/daytime'
+import { UI_CONFIG } from '../../content/runtime/interface/ui'
+import { GAME_SETTINGS, WORLD_LAYERS } from '../../content/runtime/rules/world'
 import { BuildingManager } from '../buildings/BuildingManager'
 import { ContainerManager } from '../containers/ContainerManager'
 import { CorpseManager } from '../containers/CorpseManager'
@@ -14,23 +15,26 @@ import { Hero } from '../entities/Hero'
 import { PatrolManager } from '../entities/PatrolManager'
 import { FurnitureManager } from '../furniture/FurnitureManager'
 import { KeyboardMouseInput } from '../input/KeyboardMouseInput'
-import { BoundaryTravel } from '../interactive/BoundaryTravel'
-import { BusStop } from '../interactive/BusStop'
-import { StoryWorld } from '../interactive/StoryWorld'
-import { WeatherOverlay } from '../rendering/WeatherOverlay'
-import { setObjectLightPhase } from '../rendering/createObjectLight'
+import { BoundaryTravel } from '../interactive/travel/BoundaryTravel'
+import { BusStop } from '../interactive/travel/BusStop'
+import { StoryWorld } from '../interactive/story/StoryWorld'
+import { WeatherOverlay } from '../rendering/effects/WeatherOverlay'
+import { setObjectLightPhase } from '../rendering/effects/createObjectLight'
 import { Taskboard } from '../taskboards/Taskboard'
 import { TaskboardManager } from '../taskboards/TaskboardManager'
 import { createLocationEntities, createLocationNpcs, preloadLocationEntities } from './locationEntities'
 import { LocationCombatController } from './world/LocationCombatController'
 import { LocationUpdateLoop } from './world/LocationUpdateLoop'
+import { InteriorTransition } from './world/InteriorTransition'
 import { createWorldBackdrop } from './world/createWorldBackdrop'
 import { createWorldHero } from './world/createWorldHero'
+import { QuestWorldMarkers } from '../quests/QuestWorldMarkers'
 
 /** Composes one location; managers own geometry, proximity, and container visibility. */
 export class LocationWorld {
   private readonly combat: LocationCombatController
   private readonly frame: LocationUpdateLoop
+  private readonly interiorTransition: InteriorTransition
   private readonly storyWorld: StoryWorld
   private readonly weather: WeatherOverlay
   private readonly services: GameServices
@@ -96,6 +100,8 @@ export class LocationWorld {
     services: GameServices
   ) {
     this.services = services
+    this.interiorTransition = new InteriorTransition(services.loading)
+    scene.events.once('shutdown', this.interiorTransition.destroy)
     this.combat = new LocationCombatController({
       scene, services,
       getHero: () => this.hero,
@@ -117,7 +123,6 @@ export class LocationWorld {
       groundY,
       services.dialogue,
       services.daytime.getSnapshot().phase,
-      services.quests,
       services.story
     )
     this.buildings = new BuildingManager(entities.buildings)
@@ -235,6 +240,11 @@ export class LocationWorld {
       savePosition: () => this.savePosition(),
       transitionBuilding: this.transitionBuilding,
     })
+    new QuestWorldMarkers(scene, location.id, {
+      furniture: this.furniture, story: this.storyWorld, markers: services.questMarkers, buildings: this.buildings, containers: this.containers,
+      corpses: this.corpses,
+      getNpcs: () => this.npcs,
+    })
   }
 
   /**
@@ -280,18 +290,16 @@ export class LocationWorld {
    * @returns {void} Completes the operation without returning a value.
    */
   private transitionBuilding = (name: string, entering: boolean, change: () => void): void => {
-    const loading = this.services.loading
-    if (!loading.begin(entering ? name : this.location.name)) return
-
-    this.services.audio.cue('door')
-    this.scene.time.delayedCall(loading.fadeMs, () => {
-      loading.covered()
-      change()
-      this.syncContext()
-      this.savePosition()
-      loading.ready()
-      this.scene.time.delayedCall(loading.fadeMs, loading.finish)
-    })
+    const accepted = this.interiorTransition.start(
+      entering ? name : this.location.name,
+      UI_CONFIG.locationTransition.interiorDurationMs,
+      () => {
+        change()
+        this.syncContext()
+        this.savePosition()
+      },
+    )
+    if (accepted) this.services.audio.cue('door')
   }
 
   /**
@@ -381,7 +389,6 @@ export class LocationWorld {
       this.groundY,
       this.services.dialogue,
       phase,
-      this.services.quests,
       this.services.story
     )
 

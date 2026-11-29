@@ -1,0 +1,10 @@
+{
+  "title": "Bus routes",
+  "chooseDestination": "Choose destination",
+  "fareLabel": "Fare",
+  "fareFormat": "{amount} thalers",
+  "singularFareFormat": "{amount} thaler",
+  "freeFare": "Free",
+  "navigationHint": "↑ / ↓ to choose · Enter to travel · Esc to close",
+  "paymentFailed": "Not enough money for this fare."
+}

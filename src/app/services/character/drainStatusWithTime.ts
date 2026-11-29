@@ -1,6 +1,6 @@
-import { DAY_PHASES } from '../../contracts/daytime.ts'
-import type { DayTimeController, DayTimeSnapshot } from '../../contracts/daytime'
-import type { StatusController } from '../../contracts/status'
+import { DAY_PHASES } from '../../contracts/world/daytime.ts'
+import type { DayTimeController, DayTimeSnapshot } from '../../contracts/world/daytime'
+import type { StatusController } from '../../contracts/character/status'
 import { advanceSleepDebt } from '../../../domain/character/sleep.ts'
 import type { SleepSettings } from '../../../domain/character/sleep'
 

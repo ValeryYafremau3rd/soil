@@ -1,39 +1,41 @@
 import { ControlsHelp } from '../ControlsHelp'
-import type { AudioController } from '../../app/contracts/audio'
+import type { AudioController } from '../../app/contracts/presentation/audio'
 import { Fragment, useCallback, useSyncExternalStore } from 'react'
-import type { DayTimeController } from '../../app/contracts/daytime'
-import type { HudController } from '../../app/contracts/hud'
-import type { InventoryController } from '../../app/contracts/inventory'
-import type { LoadingController } from '../../app/contracts/loading'
-import type { NotesController } from '../../app/contracts/notes'
-import type { QuestController } from '../../app/contracts/quests'
+import type { DayTimeController } from '../../app/contracts/world/daytime'
+import type { HudController } from '../../app/contracts/presentation/hud'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import type { LoadingController } from '../../app/contracts/presentation/loading'
+import type { NotesController } from '../../app/contracts/progression/notes'
+import type { QuestController } from '../../app/contracts/progression/quests'
 import type { OptionsController } from '../../app/contracts/save'
-import type { StatusController } from '../../app/contracts/status'
-import type { TravelController } from '../../app/contracts/travel'
-import { DAYTIME_CONFIG } from '../../content/daytime'
-import { ITEM_BY_ID } from '../../content/items'
-import { SKILL_EFFECT_CONFIG } from '../../content/skills'
-import { UI_CONFIG } from '../../content/ui'
+import type { StatusController } from '../../app/contracts/character/status'
+import type { TravelController } from '../../app/contracts/world/travel'
+import { DAYTIME_CONFIG } from '../../content/runtime/rules/daytime'
+import { ITEM_BY_ID } from '../../content/runtime/inventory/items'
+import { SKILL_EFFECT_CONFIG } from '../../content/runtime/rules/skills'
+import { UI_CONFIG } from '../../content/runtime/interface/ui'
 import type { DifficultyRules } from '../../domain/character/difficulty'
-import { buffDamageResistance, buffFearResistance } from '../../domain/character/perks'
+import { buffDamageResistance, buffFearResistance } from '../../domain/character/perks/perks'
 import type { Vital } from '../../domain/inventory/items'
 import { resolveDamageResistance, resolveFearResistance } from '../../domain/inventory/items'
 import type { Character } from '../../domain/skills/character'
 import { resolveEffectiveCharacter } from '../../domain/skills/condition'
-import { itemBuffMultiplier, resolveSkillEffects } from '../../domain/skills/effects'
-import { useMenuShortcuts } from '../../platform/ui/useMenuShortcuts'
+import { resolveSkillEffects } from '../../domain/skills/effects'
+import { medicineMultiplier } from '../../domain/character/medicineEffects'
+import { useMenuShortcuts } from '../../platform/ui/keyboard/useMenuShortcuts'
 import { CharacterDetails } from '../character/CharacterDetails'
 import { ConditionPenalties } from '../character/ConditionPenalties'
 import { CharacterMenu } from '../character/CharacterMenu'
-import { Modal } from '../components/Modal'
-import { SpriteIcon } from '../components/SpriteIcon'
-import { QuickMenu } from '../inventory/QuickMenu'
-import type { NoteTarget } from '../notes/QuestText'
+import { Modal } from '../components/modal/Modal'
+import { SpriteIcon } from '../components/illustrations/SpriteIcon'
+import { QuickMenu } from '../inventory/quick/QuickMenu'
+import type { NoteTarget } from '../notes/quests/QuestText'
 import { NotesMenu } from '../notes/NotesMenu'
 import { DeveloperConsole } from '../developer/DeveloperConsole'
 import { SystemMenu } from '../options/SystemMenu'
 import { QuestJournal } from '../quests/QuestMenus'
-import { LocationMap } from '../travel/LocationMap'
+import { QuestLocationMap } from '../travel/map/QuestLocationMap'
+import type { QuestMarkerController } from '../../app/contracts/progression/questMarkers'
 import './hud.css'
 import { StatisticsMenu } from './StatisticsMenu'
 
@@ -42,12 +44,13 @@ import { StatisticsMenu } from './StatisticsMenu'
  * @param {Function} options - The options supplied to this operation.
  * @returns {Element} The result described by the TypeScript return signature.
  */
-export function GameHud({ audio, noteTarget, onOpenNote, statistics, travel, inventory, hud, daytime, character, status, difficulty, quests, options, loading, notes, perks }: {
+export function GameHud({ audio, noteTarget, onOpenNote, statistics, travel, inventory, hud, daytime, character, status, difficulty, quests, options, loading, notes, perks, questMarkers }: {
+  questMarkers: QuestMarkerController
   audio: AudioController
   noteTarget?: NoteTarget
   onOpenNote: (target: NoteTarget) => void
-  statistics: import('../../app/contracts/statistics').StatisticsController
-  perks: import('../../app/contracts/perks').PerksController
+  statistics: import('../../app/contracts/character/statistics').StatisticsController
+  perks: import('../../app/contracts/character/perks').PerksController
   notes: NotesController
   loading: LoadingController
   options: OptionsController
@@ -173,7 +176,7 @@ export function GameHud({ audio, noteTarget, onOpenNote, statistics, travel, inv
                 buffDamageResistance(
                   perkState,
                   perks.buffDefinitions,
-                  itemBuffMultiplier(effectiveCharacter.skills)
+                  medicineMultiplier(effectiveCharacter.skills)
                 )
               )}%</dd></div>
               <div><dt>Fear resistance</dt><dd>{resolveFearResistance(
@@ -183,7 +186,7 @@ export function GameHud({ audio, noteTarget, onOpenNote, statistics, travel, inv
                 buffFearResistance(
                   perkState,
                   perks.buffDefinitions,
-                  itemBuffMultiplier(effectiveCharacter.skills)
+                  medicineMultiplier(effectiveCharacter.skills)
                 )
               )}%</dd></div>
             </dl>
@@ -191,8 +194,8 @@ export function GameHud({ audio, noteTarget, onOpenNote, statistics, travel, inv
           </section>
         </CharacterDetails></CharacterMenu> :
         activeMenu.id === 'quests' ? <QuestJournal quests={quests} onOpenNote={onOpenNote} /> : activeMenu.id === 'map'
-          ? <LocationMap locations={snapshot.locations} currentId={snapshot.currentLocationId} /> : activeMenu.id === 'options'
-            ? <SystemMenu options={options} audio={audio} /> : activeMenu.id === 'developer' ? <DeveloperConsole inventory={inventory} quests={quests} /> : activeMenu.id === 'notes' ? <NotesMenu initialTarget={noteTarget} notes={notes} inventory={inventory} perks={perks} quests={quests} />
+          ? <QuestLocationMap travel={travel} markers={questMarkers} /> : activeMenu.id === 'options'
+              ? <SystemMenu options={options} audio={audio} /> : activeMenu.id === 'developer' ? <DeveloperConsole inventory={inventory} quests={quests} /> : activeMenu.id === 'notes' ? <NotesMenu initialTarget={noteTarget} notes={notes} inventory={inventory} perks={perks} quests={quests} audio={audio} />
               : <div className="game-hud-empty">{activeMenu.emptyMessage && <p>{activeMenu.emptyMessage}</p>}</div>}
     </Modal>}
   </>

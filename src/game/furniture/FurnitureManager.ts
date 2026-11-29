@@ -1,10 +1,11 @@
+import type { QuestMarkerAnchor } from '../quests/markerTypes'
 import type Phaser from 'phaser'
-import type { RestController } from '../../app/contracts/rest'
-import { FURNITURE } from '../../content/furniture'
+import type { RestController } from '../../app/contracts/world/rest'
+import { FURNITURE } from '../../content/runtime/world/furniture'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import type { BuildingManager } from '../buildings/BuildingManager'
-import { preloadSprites, prepareSprites } from '../rendering/prepareSprites'
+import { preloadSprites, prepareSprites } from '../rendering/animations/prepareSprites'
 import { updateInteractiveObjects } from '../interactive/updateInteractiveObjects'
 import { Furniture } from './Furniture'
 
@@ -12,6 +13,19 @@ import { Furniture } from './Furniture'
  * Owns furniture manager state and behavior.
  */
 export class FurnitureManager {
+
+  /**
+   * Read existing searchable vehicle geometry for quest destinations.
+   * @returns {QuestMarkerAnchor[]} Vehicle tops and current indoor visibility.
+   */
+  get questAnchors(): QuestMarkerAnchor[] {
+    return this.objects.filter(object => object.definition.action === 'vehicle').map(object => ({
+      ...object.placement, x: object.sprite.x,
+      y: object.sprite.getBounds().top, visible: object.sprite.visible,
+      target: { kind: 'vehicle', id: object.placement.id }, prompt: object.questPrompt,
+    }))
+  }
+
   private readonly objects: readonly Furniture[]
 
   /**

@@ -1,9 +1,9 @@
 ﻿import assert from 'node:assert/strict'
 import { content } from '../helpers/content.mjs'
-import { buildContainerSeeds } from '../../src/app/content/containerSeeds.ts'
+import { buildContainerSeeds } from '../../src/app/content/inventory/containerSeeds.ts'
 import test from 'node:test'
 import { InventoryService } from '../../src/app/services/inventory/InventoryService.ts'
-import { INVENTORY_CAPACITY, rollLoot, swapItems, transferItem } from '../../src/domain/inventory/loot.ts'
+import { INVENTORY_CAPACITY, rollLoot, swapItems, transferItem } from '../../src/domain/inventory/storage/loot.ts'
 const config = content().containers
 const CONTAINER_PLACEMENTS = config.placements.filter(placement => placement.enabled !== false)
 const CONTAINER_SEEDS = buildContainerSeeds(config, content().items.map(item => item.id))

@@ -2,7 +2,8 @@
   {
     "id": "apartments-reward-1",
     "type": "safe",
-    "x": 60,
+    "x": 325,
+    "heightOffset": 0,
     "scale": 0.6875,
     "locked": true,
     "items": [

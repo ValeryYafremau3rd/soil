@@ -1,8 +1,8 @@
 import type Phaser from 'phaser'
-import type { BuildingDefinition } from '../../content/types'
-import { prepareSprites } from '../rendering/prepareSprites'
+import type { BuildingDefinition } from '../../content/runtime/types'
+import { prepareSprites } from '../rendering/animations/prepareSprites'
 import { Building } from './Building'
-import { buildingSprites } from '../../content/buildings'
+import { buildingSprites } from '../../content/runtime/world/buildings'
 
 /** Buildings differ by authored views and geometry, not by duplicated subclasses. */
 export class ConfiguredBuilding extends Building {

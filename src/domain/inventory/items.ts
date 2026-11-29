@@ -1,7 +1,7 @@
 import { itemBuffMultiplier, scaleItemBuff } from '../skills/effects.ts'
 import { calculateSkills } from '../skills/character.ts'
 import type { Attributes, Character } from '../skills/character'
-import type { ItemStack } from './loot'
+import type { ItemStack } from './storage/loot'
 import skillConfig from '../../content/skills.json' with { type: 'json' }
 
 export const EQUIPMENT_SLOTS = ['ranged', 'melee', 'tool', 'armor', 'shoes', 'accessory', 'amulet', 'bag'] as const
@@ -130,7 +130,10 @@ export interface InventoryItemDefinition {
   stealthModifier?: number
   damageResistance?: number
   fearResistance?: number
+  vitalBonuses?: Recovery
   recovery?: Recovery
+  recoveryDurationMs?: number
+  fullRecovery?: boolean
   ammunition?: boolean
   firearm?: {
     ammunitionId: string
@@ -191,6 +194,7 @@ export function itemHasStats(item: InventoryItemDefinition): boolean {
   return itemBonuses(item).length > 0 || item.stealthModifier !== undefined
     || item.damageResistance !== undefined || item.fearResistance !== undefined
     || Object.keys(item.recovery ?? {}).length > 0 || item.damageMultiplier !== undefined
+    || Object.keys(item.vitalBonuses ?? {}).length > 0
     || item.firearm !== undefined || item.inventorySlots !== undefined
 }
 

@@ -5,13 +5,13 @@ import {
   HERO_OUTFITS,
   HERO_SETTINGS,
   heroFrameKey
-} from '../../content/hero'
-import { GAME_SETTINGS } from '../../content/world'
+} from '../../content/runtime/actors/hero'
+import { GAME_SETTINGS } from '../../content/runtime/rules/world'
 import type { FallDamageSettings } from '../../domain/movement/fallDamage'
 import type { Platform } from '../../domain/movement/platforms'
 import type { InputActions } from '../input/KeyboardMouseInput'
-import { HeroAppearance } from '../rendering/HeroAppearance'
-import { prepareHeroAnimations } from '../rendering/prepareHeroAnimations'
+import { HeroAppearance } from '../rendering/actors/HeroAppearance'
+import { prepareHeroAnimations } from '../rendering/animations/prepareHeroAnimations'
 import { HeroAttackController } from './hero/HeroAttackController'
 import { HeroMovement } from './hero/HeroMovement'
 
@@ -82,6 +82,7 @@ export class Hero {
    * @param {(distance: number, jumped: boolean) => void} spendMovementEnergy - The spend movement energy supplied to this operation.
    * @param {(charge: number) => number} chargeDamage - The charge damage supplied to this operation.
    * @param {(distance: number) => void} onDistanceMoved - The on distance moved supplied to this operation.
+   * @param {() => void} [onLanded] - Reports contact after airborne movement, once per landing.
    * @returns {Hero} The initialized instance.
    */
   constructor(
@@ -96,7 +97,8 @@ export class Hero {
     canPrepareShot: () => boolean = () => true,
     spendMovementEnergy: (distance: number, jumped: boolean) => void = () => { },
     chargeDamage: (charge: number) => number = () => 0,
-    onDistanceMoved: (distance: number) => void = () => { }
+    onDistanceMoved: (distance: number) => void = () => { },
+    onLanded: () => void = () => { }
   ) {
     prepareHeroAnimations(scene)
     this.sprite = scene.add.sprite(x, y, heroFrameKey(HERO_ACTION.idle, 0))
@@ -107,7 +109,7 @@ export class Hero {
       actionLocked: () => this.actionLocked,
       canClimb: () => !this.dead && !this.isHurt,
       idle: () => this.idle(),
-      movementMultiplier, spendMovementEnergy, onDistanceMoved, takeFallDamage,
+      movementMultiplier, spendMovementEnergy, onDistanceMoved, onLanded, takeFallDamage,
     }, y, fallDamage)
     this.attacks = new HeroAttackController(scene, {
       sprite: this.sprite,

@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { storySetup, progressFor } from '../helpers/story.mjs'
 import { validateSave } from '../../src/app/persistence/validateSave.ts'
-import { migrateStoryPrerequisites } from '../../src/app/persistence/migrateStoryPrerequisites.ts'
-import { validateLegacyStoryPrerequisites } from '../../src/app/persistence/migrateStoryPrerequisites.ts'
+import { migrateStoryPrerequisites } from '../../src/app/persistence/migrations/story/migrateStoryPrerequisites.ts'
+import { validateLegacyStoryPrerequisites } from '../../src/app/persistence/migrations/story/migrateStoryPrerequisites.ts'
 
 function capture(s) {
   const data = s.data

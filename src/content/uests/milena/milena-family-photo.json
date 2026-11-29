@@ -1,0 +1,74 @@
+{
+  "id": "milena-family-photo",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "stranger"
+    }
+  ],
+  "name": "A family keepsake",
+  "description": "Milena lost her suitcase near the Neighborhood bus stop. Among its contents is a family photograph she cannot replace. Find the suitcase and return the photograph to her; she has offered to let you keep the other contents.",
+  "offeredBy": "stranger",
+  "offerText": "Have you seen my suitcase near the bus stop?",
+  "stages": [
+    {
+      "id": "find-photo",
+      "targets": [{ "kind": "container", "id": "milena-bus-stop-suitcase" }],
+      "description": "Find Milena's family photo in the suitcase near the Neighborhood bus stop.",
+      "trigger": {
+        "kind": "inventory"
+      },
+      "requiredItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "return-photo",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "stranger"
+          }
+      ],
+      "description": "Return the family photo to Milena Vukovic.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "stranger",
+        "choiceId": "return-family-photo"
+      },
+      "requiredItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "milena-family-photo",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "items": [
+      {
+        "itemId": "sport-magazine-athletics",
+        "quantity": 1
+      }
+    ]
+  },
+  "_codex": {
+    "narrativeIntent": "The family photograph gives Milena emotional depth and can affect trust without becoming mandatory.",
+    "implementationNotes": [
+      "Keep optional.",
+      "Completing grants narrative trust, not required progression."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

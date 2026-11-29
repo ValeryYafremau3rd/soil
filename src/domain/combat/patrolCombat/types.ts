@@ -35,6 +35,7 @@ export interface PatrolCombatSettings {
   chaseStopRatio: number
   health: number
   meleeDamage: number
+  monsterDamageMultiplier?: number
   meleeRange: number
   ranged?: {
     damage: number
@@ -62,6 +63,7 @@ export interface FearSettings {
  * Hero position and availability flags supplied to patrol detection rules.
  */
 export interface HeroTarget {
+  kind?: 'human' | 'monster'
   x: number
   y: number
   available: boolean

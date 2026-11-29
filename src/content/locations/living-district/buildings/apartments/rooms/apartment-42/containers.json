@@ -9,7 +9,7 @@
       }
     ],
     "type": "safe",
-    "x": 200,
+    "x": 285,
     "scale": 0.6875,
     "quality": 5,
     "locked": true,
@@ -18,7 +18,7 @@
   {
     "id": "apartments-reward-3",
     "type": "suitcase",
-    "x": 388,
+    "x": 396,
     "scale": 0.6875,
     "locked": true,
     "items": [],

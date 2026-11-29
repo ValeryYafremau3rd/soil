@@ -2,7 +2,7 @@
   {
     "id": "dusan-apartment-31-loot",
     "type": "suitcase",
-    "x": 90.2,
+    "x": 115,
     "scale": 0.6875,
     "quality": 5,
     "locked": false,
@@ -11,7 +11,7 @@
   {
     "id": "apartments-reward-2",
     "type": "safe",
-    "x": 155,
+    "x": 58,
     "scale": 0.6875,
     "locked": true,
     "items": [
@@ -29,7 +29,8 @@
   {
     "id": "apartment-notice-case",
     "type": "suitcase",
-    "x": 240,
+    "x": 58,
+    "heightOffset": 0,
     "scale": 0.6,
     "locked": false,
     "restock": false,

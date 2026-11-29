@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import type { AudioController } from '../../app/contracts/audio'
-import { Button } from '../components/Button'
+import type { AudioController } from '../../app/contracts/presentation/audio'
+import { Button } from '../components/controls/Button'
 
 /**
  * Perform sound toggle.

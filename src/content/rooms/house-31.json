@@ -23,13 +23,13 @@
     {
       "id": "chair",
       "type": "chair-armrests",
-      "x": 175,
+      "x": 174,
       "scale": 1
     },
     {
       "id": "sofa",
       "type": "sofa-patterned",
-      "x": 295,
+      "x": 300,
       "scale": 1
     }
   ]

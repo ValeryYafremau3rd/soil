@@ -1,0 +1,35 @@
+{
+  "minItems": 1,
+  "maxItems": 3,
+  "itemIds": [
+    "coins", "banknotes", "matches", "grey-cigarettes", "water-bottle",
+    "bandage", "postcard", "map", "lighter", "flask",
+    "red-cigarettes", "film-reel", "radio-meter", "medal",
+    "bread", "canned-beer", "canned-meat", "antiseptic", "wool-socks",
+    "detective-book", "compass", "canvas-backpack"
+  ],
+  "weights": {
+    "coins": 16,
+    "banknotes": 14,
+    "matches": 12,
+    "grey-cigarettes": 10,
+    "water-bottle": 10,
+    "bandage": 8,
+    "postcard": 8,
+    "map": 6,
+    "lighter": 5,
+    "flask": 4,
+    "red-cigarettes": 3,
+    "film-reel": 2,
+    "radio-meter": 1,
+    "medal": 1,
+    "bread": 8,
+    "canned-beer": 7,
+    "canned-meat": 6,
+    "antiseptic": 5,
+    "wool-socks": 5,
+    "detective-book": 4,
+    "compass": 3,
+    "canvas-backpack": 2
+  }
+}

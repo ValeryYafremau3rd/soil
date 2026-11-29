@@ -90,8 +90,9 @@
     }
   },
   "conditionPenaltyThreshold": 0.5,
+  "energyPenaltyStrength": 0.5,
   "sanityPenaltyThreshold": 0.5,
-  "sanityPenaltyStrength": 1,
+  "sanityPenaltyStrength": 0.5,
   "lockpickingMaxSumByRarity": {
     "common": 12,
     "uncommon": 20,

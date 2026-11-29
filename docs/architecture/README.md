@@ -42,6 +42,13 @@ state owners or a service locator. `app/bootstrap/createSession.ts` constructs a
 connects them through typed capabilities. UI and game callers continue to use
 `app/contracts`, while platform adapters own storage and browser integration.
 
+Code folders contain at most five direct files, grouped into responsibility subfolders
+as needed. Contracts follow gameplay responsibilities; content schemas, validation,
+assembly and population resolution have separate folders. Inventory helpers separate
+access contracts, transfers, item actions and persistence. UI folders group controls,
+views and effects. Authored content and tests allow ten direct files per folder.
+Imports point directly to their owners rather than introducing forwarding files.
+
 Content remains in `src/content`: items use category folders, locations own their
 placements, and container/vendor/corpse loot tables remain separately authored.
 Runtime images stay in `public/assets`; imported audio stays in `src/sounds`.
@@ -64,5 +71,16 @@ RestService owns seat/bed confirmations through an app contract; React reuses Mo
 DayTimeService owns the session day and four-phase cycle through an app contract. TravelService counts bus trips against the configured travelsPerPhase threshold (two by default); walking trips cost a whole phase and preserve partial bus progress. The travel contract carries the mode. BoundaryTravel opens the existing menu at outdoor world bounds and rearms after moving away, allowing cancellation without reopening every frame. Time updates before arrival. React observes the same snapshot for the HUD, and each LocationWorld reads it when applying its configured outdoor tint. Inside buildings, the daytime tint moves behind the occupied interior so outdoor scenery keeps its current lighting without extra dimming. Lighting and icon crops are authored in daytime.json.
 
 Inventory rules seed explicit items and optional random tables once per session, then transfer stacks without mutating prior snapshots. Pure vertical motion accepts standable surfaces from containers, props and building views; NPCs never supply surfaces. Movement accounts for ceiling limits, descending landings and falling from edges.
+
+`InventoryItemActions` selects one action and dispatches through a switch. Its
+`item-actions/` helpers own equipment swaps, reading, scrapping and consumable effects.
+They receive narrow capabilities and publish through the existing inventory owner;
+action priority and effect ordering remain part of the item-use contract.
+
+Content composition uses `ContentFileRegistry` for stable file discovery and source
+diagnostics, and `collectLocationPlacements` for inherited placement ownership.
+Quest rules separate general availability from taskboard offer selection in
+`domain/quests/quests/boardOffers.ts`. Notes label lookup lives in `noteCatalogue.ts`
+and keeps presentation styles in React components.
 
 Configuration is validated before game construction. Validation checks shapes, positive scales, IDs, references, floors, dialogue links, loot pools and icon crops. Vite discovers individual JSON definitions; the framework-free content assembler combines them and maps validation errors back to authored files. Locations own building, NPC and container placements. Container types and loot tables are reusable definitions. Browser-specific lifecycle and keyboard hooks stay in platform.

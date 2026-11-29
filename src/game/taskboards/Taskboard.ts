@@ -1,12 +1,12 @@
 import type Phaser from 'phaser'
-import type { QuestController } from '../../app/contracts/quests'
-import type { TaskboardPlacement } from '../../content/types'
-import { TASKBOARD_TYPES } from '../../content/taskboards'
-import { WORLD_LAYERS } from '../../content/world'
+import type { QuestController } from '../../app/contracts/progression/quests'
+import type { TaskboardPlacement } from '../../content/runtime/types'
+import { TASKBOARD_TYPES } from '../../content/runtime/world/taskboards'
+import { WORLD_LAYERS } from '../../content/runtime/rules/world'
 import { InteractiveObject } from '../interactive/InteractiveObject'
-import { prepareSprites, preloadSprites } from '../rendering/prepareSprites'
+import { prepareSprites, preloadSprites } from '../rendering/animations/prepareSprites'
 import { worldSurfaces } from '../physics/surfaces'
-import { createObjectLight } from '../rendering/createObjectLight'
+import { createObjectLight } from '../rendering/effects/createObjectLight'
 
 /**
  * Owns taskboard state and behavior.

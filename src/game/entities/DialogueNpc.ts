@@ -1,13 +1,12 @@
 import type Phaser from 'phaser'
-import type { DialogueController } from '../../app/contracts/dialogue'
-import type { NpcDefinition } from '../../content/types'
+import type { DialogueController } from '../../app/contracts/interaction/dialogue'
+import type { NpcDefinition } from '../../content/runtime/types'
 import type { Hero } from './Hero'
 import { Npc } from './Npc'
-import { createWorldHint } from '../rendering/createWorldHint'
-import { GAME_SETTINGS } from '../../content/world'
+import type { QuestMarkerAnchor } from '../quests/markerTypes'
 
 /**
- * Owns dialogue npc state and behavior.
+ * Owns a resident sprite and dialogue interaction, exposing its position to shared quest labels.
  */
 export class DialogueNpc extends Npc {
   private readonly dialogue: DialogueController
@@ -16,8 +15,16 @@ export class DialogueNpc extends Npc {
     roomId?: string
     npcId?: string
   }
-  private readonly questHint: Phaser.GameObjects.Text
-  private readonly offer: () => string | null
+  /**
+   * Snapshot the head position and authored NPC identity for shared quest marker rendering.
+   * @returns {QuestMarkerAnchor} Current sprite position and indoor visibility.
+   */
+  get questAnchor(): QuestMarkerAnchor {
+    const id = this.context.npcId ?? ''
+    return { ...this.context, id, target: { kind: 'npc', id },
+      x: this.sprite.x, y: this.sprite.getBounds().top, visible: this.sprite.visible,
+      prompt: this.questPrompt }
+  }
 
   /**
    * Initialize the DialogueNpc instance and its collaborators.
@@ -27,7 +34,6 @@ export class DialogueNpc extends Npc {
    * @param {number} groundY - The ground y supplied to this operation.
    * @param {DialogueController} dialogue - The dialogue supplied to this operation.
    * @param {{ buildingId?: string | undefined; roomId?: string | undefined; npcId?: string | undefined; }} context - The context supplied to this operation.
-   * @param {() => string | null} offer - The offer supplied to this operation.
    * @returns {DialogueNpc} The initialized instance.
    */
   constructor(
@@ -40,20 +46,18 @@ export class DialogueNpc extends Npc {
       buildingId?: string
       roomId?: string
       npcId?: string
-    } = {},
-    offer: () => string | null = () => null
+    } = {}
   ) {
     super(scene, definition, x, groundY)
     this.dialogue = dialogue
     this.context = context
-    this.offer = offer
-    this.questHint = createWorldHint(scene, x, groundY, '').setWordWrapWidth(GAME_SETTINGS.interaction.hintWidth)
+    this.setPrompt(`Enter · Talk to ${definition.name}`)
   }
 
   /**
-   * Set context.
-   * @param {string | undefined} buildingId - The building id supplied to this operation.
-   * @param {string | undefined} roomId - The room id supplied to this operation.
+   * Match the resident's visibility to the hero's current indoor context.
+   * @param {string | undefined} buildingId - Occupied building, or outdoors when omitted.
+   * @param {string | undefined} roomId - Occupied room, or the building corridor when omitted.
    * @returns {void} Completes the operation without returning a value.
    */
   setContext(
@@ -61,12 +65,6 @@ export class DialogueNpc extends Npc {
     roomId?: string
   ): void {
     this.setVisible(this.context.buildingId === buildingId && this.context.roomId === roomId)
-    const text = this.offer()
-    this.questHint.setText(text ?? '').setVisible(this.sprite.visible && !!text)
-      .setPosition(
-        this.sprite.x,
-        this.sprite.y - this.sprite.displayHeight - GAME_SETTINGS.interaction.hintGap * 3
-      )
   }
 
   /**
@@ -79,8 +77,8 @@ export class DialogueNpc extends Npc {
   }
 
   /**
-   * Perform interact for DialogueNpc.
-   * @returns {void} Completes the operation without returning a value.
+   * Open the resident's authored conversation through the dialogue service.
+   * @returns {void} Leaves scene rendering and quest tracking with their existing owners.
    */
   protected interact(): void {
     if (this.definition.dialogue) this.dialogue.openDialogue(
@@ -88,14 +86,5 @@ export class DialogueNpc extends Npc {
       this.definition.dialogue,
       this.context.npcId
     )
-  }
-
-  /**
-   * Perform destroy for DialogueNpc.
-   * @returns {void} Completes the operation without returning a value.
-   */
-  override destroy(): void {
-    this.questHint.destroy()
-    super.destroy()
   }
 }

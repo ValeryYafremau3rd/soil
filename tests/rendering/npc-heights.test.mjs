@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { content } from '../helpers/content.mjs'
-import { resolveNpcPlacements } from '../../src/app/content/resolveNpcPlacements.ts'
-import { interiorNpcScale } from '../../src/game/rendering/interiorNpcScale.ts'
+import { resolveNpcPlacements } from '../../src/app/content/population/resolveNpcPlacements.ts'
+import { interiorNpcScale } from '../../src/game/rendering/actors/interiorNpcScale.ts'
 import { interiorClearance } from '../../src/domain/buildings/navigation.ts'
 
 test('every resident schedule and idle frame stays near the standing hero height', () => {

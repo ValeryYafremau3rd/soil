@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { content } from '../helpers/content.mjs'
-import { DAY_PHASES } from '../../src/app/contracts/daytime.ts'
-import { resolveNpcPlacements } from '../../src/app/content/resolveNpcPlacements.ts'
+import { DAY_PHASES } from '../../src/app/contracts/world/daytime.ts'
+import { resolveNpcPlacements } from '../../src/app/content/population/resolveNpcPlacements.ts'
 
 test('all citizens have six anchored poses within the supplied sheet', () => {
   const { npcs } = content()

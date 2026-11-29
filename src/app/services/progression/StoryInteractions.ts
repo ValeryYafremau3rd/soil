@@ -1,7 +1,7 @@
 import type { DialogueDefinition } from '../../../domain/dialogue/dialogue'
-import type { StoryConfig, StoryInteraction, StoryState } from '../../../domain/quests/story'
-import type { DialogueController } from '../../contracts/dialogue'
-import type { QuestController } from '../../contracts/quests'
+import type { StoryConfig, StoryInteraction, StoryState } from '../../../domain/quests/narrative/story'
+import type { DialogueController } from '../../contracts/interaction/dialogue'
+import type { QuestController } from '../../contracts/progression/quests'
 
 /** Resolves authored clues and missing-NPC recovery through narrow quest/dialogue actions. */
 export class StoryInteractions {
@@ -41,7 +41,10 @@ export class StoryInteractions {
     if (!object || state.flags.prologue_complete) return false
     if (object.absentNpcId && !state.absentNpcIds.includes(object.absentNpcId)) return false
     if (object.route) return this.depart(object.route, state, end)
-    if (object.fallbackNpcId) return this.recoverClue(object)
+    if (object.fallbackNpcId) {
+      this.quests.interactWorld(id)
+      return this.recoverClue(object)
+    }
     const permitted = id !== 'checkpoint-handoff'
       || state.decisions.government_exit_bargain === 'accept'
     const advanced = permitted && this.quests.interactWorld(id)

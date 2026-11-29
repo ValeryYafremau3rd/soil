@@ -1,0 +1,88 @@
+{
+  "id": "smuggler-2",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-mechanic"
+    }
+  ],
+  "name": "After dark: the central drop",
+  "offeredBy": "citizen-mechanic",
+  "prerequisites": [
+    "smuggler-1"
+  ],
+  "offerText": "Something is wrong with the factory deliveries. I need your help again.",
+  "description": "Dusan suspects factory supplies are being diverted. A contact has arranged to leave a sealed transport ledger in a crate near the Market Square shop at night. Retrieve the Sealed ledger and return it unopened to Dusan; the names inside could put his contacts at risk.",
+  "reward": {
+    "money": 12,
+    "items": [
+      {
+        "itemId": "lockpick",
+        "quantity": 3
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "cashier-5-crate"
+          }
+      ],
+      "description": "At night only, collect the Sealed ledger from the crate near the shop in Market Square.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "cashier-5-crate"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "phases": [
+        "night"
+      ]
+    },
+    {
+      "id": "deliver",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-mechanic"
+          }
+      ],
+      "description": "Hand the Sealed ledger to Dusan Markovic without opening it.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "smuggler-2-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "deliveryKind": "smuggler",
+  "deliveryItemId": "smuggler-parcel",
+  "_codex": {
+    "narrativeIntent": "The second delivery suggests industrial supplies are being diverted through unofficial routes.",
+    "implementationNotes": [
+      "Preserve original pickup and reward."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

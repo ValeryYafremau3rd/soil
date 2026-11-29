@@ -1,7 +1,7 @@
 {
   "id": "open-sardines",
   "name": "Open sardine tin",
-  "description": "Open sardine tin recovered from the district. Consume to recover Energy.",
+  "description": "Open sardine tin recovered from the district. Consume to recover Energy. Grants +10 maximum Health for four phases or until sleep.",
   "category": "Food",
   "rarity": "common",
   "quality": 2,

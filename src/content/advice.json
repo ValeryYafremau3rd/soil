@@ -38,7 +38,7 @@
     { "id": "gear-capacity", "rarity": "rare", "level": 12, "text": "Raising a vital limit does not heal you. New equipment may give you room to recover, but you still need recovery." },
     { "id": "dusan-stock", "rarity": "epic", "level": 13, "text": "Dusan trades before you finish his jobs. Look through his stock if you need a way to improve your lockpicking." },
     { "id": "room-21-storage", "rarity": "epic", "level": 13, "text": "Apartment 21 has an unlocked floor suitcase for your belongings. Stash spare goods there before a long trip." },
-    { "id": "night-pass", "rarity": "epic", "level": 14, "text": "A Courier night pass helps with routine militia detection. It will not protect you from monsters or a fight you started." },
+    { "id": "night-pass", "rarity": "epic", "level": 14, "text": "A Courier night pass prevents human patrols from shooting until you damage them. They can still chase and strike you. Monsters ignore it." },
     { "id": "find-item-pay", "rarity": "epic", "level": 14, "text": "Find-and-deliver requests pay twice the item's listed price. That can be a better return than selling it to a trader." },
     { "id": "fear-distance", "rarity": "epic", "level": 15, "text": "A monster's fear can reach farther than its detection. If your Sanity is slipping, put more distance between you." },
     { "id": "night-crates", "rarity": "epic", "level": 15, "text": "Shipment crates belong to active jobs. Accept the right contract before making a dangerous trip to collect one." },

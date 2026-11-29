@@ -1,4 +1,4 @@
-import type { GameMessage, MessageController, MessagePresentation } from '../../contracts/messages'
+import type { GameMessage, MessageController, MessagePresentation } from '../../contracts/presentation/messages'
 import { ObservableStore } from '../core/ObservableStore.ts'
 
 /**
@@ -18,10 +18,10 @@ export class MessageService extends ObservableStore<{
   }
 
   /**
-   * Perform show for MessageService.
-   * @param {string} text - The text supplied to this operation.
-   * @param {MessagePresentation | undefined} presentation - The presentation supplied to this operation.
-   * @returns {void} Completes the operation without returning a value.
+   * Replace the bottom notification while retaining independent floating success feedback.
+   * @param {string} text - Message to show; blank text leaves the current message unchanged.
+   * @param {MessagePresentation} [presentation] - Defaults to a bottom notification.
+   * @returns {void} Publishes a fresh ID so repeated messages restart their visible lifetime.
    */
   show = (
     text: string,
@@ -29,7 +29,8 @@ export class MessageService extends ObservableStore<{
   ): void => {
     if (text.trim()) this.publish({
       messages: [
-        ...this.snapshot.messages,
+        ...this.snapshot.messages.filter(message =>
+          presentation === 'success' || message.presentation === 'success'),
         { id: this.nextId++, text, ...(presentation ? { presentation } : {}) }
       ]
     })

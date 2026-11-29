@@ -1,13 +1,16 @@
-import type { ItemStack } from '../../inventory/loot'
+import type { ItemStack } from '../../inventory/storage/loot'
 import type { InventoryItemDefinition } from '../../inventory/items'
+import type { QuestTarget } from '../tracking/types'
 
 export type QuestAction = 'buy' | 'consume' | 'bus' | 'rest' | 'sleep'
   | 'workAsked' | 'gunDefeat' | 'meleeDefeat' | 'chaseHidden' | 'objectHidden'
+  | 'itemScrapped' | 'lockPicked'
 
 /**
  * One quest objective, including its trigger, required items and grants.
  */
 export interface QuestStage {
+  targets?: readonly QuestTarget[]
   collectedFrom?: string
   worldInteraction?: string
   parallelGroup?: string
@@ -86,11 +89,13 @@ export interface QuestDestination {
  * Authored quest template, prerequisites, stages and completion rewards.
  */
 export interface QuestDefinition {
+  startTargets?: readonly QuestTarget[]
   destinations?: readonly QuestDestination[]
   deliveryKind?: 'courier' | 'smuggler'
   deliveryItemId?: string
   morningStart?: boolean
   autoStart?: boolean
+  startsWhenNpcAbsent?: string
   id: string
   name: string
   description: string

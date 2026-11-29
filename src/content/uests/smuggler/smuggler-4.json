@@ -1,0 +1,67 @@
+{
+  "id": "smuggler-4",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-mechanic"
+    }
+  ],
+  "name": "After dark: the illegal weapon",
+  "offeredBy": "citizen-mechanic",
+  "reward": {
+    "items": [
+      {
+        "itemId": "precision-screwdriver",
+        "quantity": 1
+      }
+    ]
+  },
+  "prerequisites": [
+    "smuggler-3"
+  ],
+  "offerText": "I know where you can find something to defend yourself with.",
+  "description": "Dusan knows of an illegal pistol hidden in a safe in apartment 11, ground floor, Neighborhood. He says you can keep the weapon and ammunition. Wait until nobody is home, pick the apartment door and safe, then take the service pistol. Bullets are optional. Earlier pistol collection counts even if equipped, stored or no longer carried. No return to Dusan is needed; completing the collection also awards a precision screwdriver from the hidden gear.",
+  "stages": [
+    {
+      "id": "collect-pistol",
+      "targets": [{ "kind": "container", "id": "smuggler-apartment-safe" }],
+      "description": "When nobody is home, pick the door to apartment 11 in Neighborhood, then unlock the safe and loot the service pistol. Earlier loot from this safe counts even if the pistol is equipped or stored. Buy extra lockpicking tools from Dusan if needed.",
+      "collectedFrom": "smuggler-apartment-safe",
+      "trigger": {
+        "kind": "inventory"
+      },
+      "requiredItems": [
+        {
+          "itemId": "service-pistol",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "collect-ammunition",
+      "targets": [{ "kind": "container", "id": "smuggler-apartment-safe" }],
+      "description": "Take the service pistol from the apartment 11 safe; earlier collection counts, even if equipped, stored or no longer carried. Bullets are optional.",
+      "collectedFrom": "smuggler-apartment-safe",
+      "trigger": {
+        "kind": "inventory"
+      },
+      "requiredItems": [
+        {
+          "itemId": "service-pistol",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "deliveryKind": "smuggler",
+  "_codex": {
+    "narrativeIntent": "The hidden pistol shows how far Dusan’s network has gone to protect itself.",
+    "implementationNotes": [
+      "Apartment 11 is also Milena’s night location; explain access and consequences in dialogue, do not silently relocate either.",
+      "Only the pistol is required. Preserve the second stage and its ID for saved stage-index compatibility."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

@@ -136,6 +136,7 @@ test('valid solution unlocks only the chosen door for that night', () => {
 
 test('skill extends deadline; timeout closes the puzzle and rejects late matching input', () => {
   const { locks, advance } = setup(5)
+  locks.restoreState(['1:previous'])
   locks.attempt('door', 'Door')
   assert.equal(locks.getSnapshot().puzzle.deadline, 16000)
   advance(15000)
@@ -150,6 +151,7 @@ test('skill extends deadline; timeout closes the puzzle and rejects late matchin
 
 test('timer tick closes the window without unlocking the door', () => {
   const { locks, advance, inventory, messages } = setup()
+  locks.restoreState(['1:previous'])
   locks.attempt('door', 'Door')
   advance(10000)
   locks.tick()
@@ -211,4 +213,28 @@ test('wrong submissions exhaust the supply and cannot reopen a puzzle without a 
   locks.attempt('door', 'Door')
   assert.equal(locks.getSnapshot().puzzle, null)
   assert.match(messages.getSnapshot().messages.at(-1).text, /lockpick is required/)
+})
+
+test('attempts stay untimed until the first successful pick, including after failure', () => {
+  const { locks, advance, inventory } = setup()
+  locks.attempt('first', 'First lock')
+  assert.equal(locks.getSnapshot().puzzle.deadline, null)
+  advance(60000)
+  locks.tick()
+  assert.ok(locks.getSnapshot().puzzle)
+  locks.submit()
+  assert.equal(inventory.getSnapshot().items[0].quantity, 2)
+  locks.attempt('first', 'First lock')
+  assert.equal(locks.getSnapshot().puzzle.deadline, null)
+  locks.close()
+  locks.attemptContainer('chest', 'Chest', () => {})
+  advance(60000)
+  locks.setNumber(0, 2)
+  locks.submit()
+  assert.equal(locks.getSnapshot().puzzle, null)
+  locks.attempt('second', 'Second lock')
+  assert.equal(locks.getSnapshot().puzzle.deadline, 131000)
+  advance(10000)
+  locks.tick()
+  assert.equal(locks.getSnapshot().puzzle, null)
 })

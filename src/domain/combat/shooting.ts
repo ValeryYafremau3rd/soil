@@ -1,4 +1,4 @@
-import type { ItemStack } from '../inventory/loot'
+import type { ItemStack } from '../inventory/storage/loot'
 import type { InventoryItemDefinition } from '../inventory/items'
 
 /**

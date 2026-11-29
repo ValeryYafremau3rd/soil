@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { OptionsController } from '../../app/contracts/save'
-import { DIFFICULTIES } from '../../content/difficulty'
-import { Button } from '../components/Button'
+import { DIFFICULTIES } from '../../content/runtime/rules/difficulty'
+import { Button } from '../components/controls/Button'
 
 /**
  * Preview a challenge selection and apply it only through an explicit action.

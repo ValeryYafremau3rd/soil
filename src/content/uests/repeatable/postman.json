@@ -1,0 +1,100 @@
+{
+  "id": "postman",
+  "startTargets": [
+    {
+      "kind": "container",
+      "id": "center-post"
+    }
+  ],
+  "name": "Postman: a letter for {destination}",
+  "description": "Letters arrive in the Market Square postbox in the morning when no delivery is unfinished. Collect the letter for {destination} and deliver it to the recipient at any time of day; there is no delivery deadline. No further letters will arrive while this delivery remains unfinished.",
+  "repeatable": true,
+  "morningStart": true,
+  "deliveryItemId": "postman-letter",
+  "reward": {
+    "money": 8
+  },
+  "destinations": [
+    {
+      "id": "bartender",
+      "name": "Viktor Petrov"
+    },
+    {
+      "id": "cashier",
+      "name": "Zofia Nowak"
+    },
+    {
+      "id": "citizen-caretaker",
+      "name": "Elena Jovanovic"
+    },
+    {
+      "id": "citizen-clerk",
+      "name": "Pavel Sokolov"
+    },
+    {
+      "id": "citizen-mechanic",
+      "name": "Dusan Markovic"
+    },
+    {
+      "id": "citizen-nurse",
+      "name": "Nadia Morozova"
+    },
+    {
+      "id": "stranger",
+      "name": "Milena Vukovic"
+    },
+    {
+      "id": "worker",
+      "name": "Irina Kovalenko"
+    }
+  ],
+  "stages": [
+    {
+      "id": "pickup",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "center-post"
+          }
+      ],
+      "description": "Take the letter for {destination} from the Market Square postbox. New letters arrive in the morning; an available letter can be collected later.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "center-post"
+      },
+      "requiredItems": [
+        {
+          "itemId": "postman-letter",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "$destination"
+          }
+      ],
+      "description": "Deliver the letter to {destination} whenever you can find the recipient. There is no time-of-day restriction or delivery deadline.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "$destination",
+        "choiceId": "postman-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "postman-letter",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "postman-letter",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

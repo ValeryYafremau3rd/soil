@@ -1,13 +1,13 @@
 {
   "start": "greeting",
   "openingLines": [
-    "If you are hurt, tell me where. I have other people waiting for help too.",
-    "Clean wounds and a little rest can save you a great deal of trouble. How can I help?",
-    "Medical supplies are precious these days. Let us make sure you get what you need."
+    "If you're hurt, tell me where. I'll do what I can.",
+    "I haven't had a quiet shift in weeks. What seems to be wrong?",
+    "Supplies are running low. Let's see what you need."
   ],
   "nodes": {
     "greeting": {
-      "text": "I'm Nadia Morozova, the district nurse. I distribute medicine from the capital and check on patients in the barracks. If you're unwell, tell me your symptoms. Please don't wait until they get worse.",
+      "text": "Nadia Morozova. District nurse. I make rounds in the warehouse and distribute the capital's medicine. I used to remember every patient's name. Now there are so many. Are you hurt?",
       "choices": [
         {
           "id": "hospital-register-report",
@@ -139,7 +139,7 @@
       ]
     },
     "advice": {
-      "text": "Keep bandages and medicine close. They restore Health, and a wound is easier to treat before it gets infected. As for the white tablets... take them as directed. I wish I could tell you exactly how well they work.",
+      "text": "Keep bandages and medicine close. Treat wounds before they get worse. As for the Virostat tablets, follow the instructions. I wish I could tell you more about them.",
       "choices": [
         {
           "id": "back",
@@ -154,7 +154,7 @@
       ]
     },
     "about": {
-      "text": "I trained to treat people, not count tablets, but now half my day is spent signing for shipments from the capital. I make rounds in the barracks in the morning and afternoon, visit Center in the evening, and go home to apartment 22 in Living District at night. The patients still need me, even when the paperwork says they're fine.",
+      "text": "I trained to treat people, not count tablets, but now half my day is spent signing for shipments from the capital. I make rounds in the warehouse in the morning and afternoon, visit Market Square in the evening, and go home to apartment 22 in Neighborhood at night. The patients still need me, even when the paperwork says they're fine.",
       "choices": [
         {
           "id": "back",
@@ -199,7 +199,7 @@
       ]
     },
     "courier-pickup-confirmed": {
-      "text": "The recipient is listed in your journal. Please deliver the parcel intact. Medical shipments are difficult enough to replace.",
+      "text": "The recipient is in your journal. Keep the parcel intact; we can't easily replace it.",
       "choices": [
         {
           "id": "back",
@@ -209,7 +209,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Thank you. Everything is accounted for. Here's your payment; you've saved me another trip through the district.",
+      "text": "Thank you. Take what we agreed on. You've saved me a trip away from my patients.",
       "choices": [
         {
           "id": "back",
@@ -219,7 +219,7 @@
       ]
     },
     "find-item-instructions": {
-      "text": "The item and recipient are in your journal. Bring it to them if you can. These days, small things can make a real difference.",
+      "text": "The item and recipient are in your journal. Please help if you can; even small supplies matter.",
       "choices": [
         {
           "id": "back",
@@ -229,7 +229,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "Yes, that's what was requested. Thank you. Here's your payment.",
+      "text": "That's what we needed. Take your pay. Thank you for making the effort.",
       "choices": [
         {
           "id": "back",
@@ -239,7 +239,7 @@
       ]
     },
     "tablet-request": {
-      "text": "The official guidance says the white tablets protect against the virus's effects. Elena Jovanovic and Dusan Markovic are due for theirs. Would you take one tablet to each of them? I can't leave my patients. I'll give you a tablet and a Medicine magazine for helping. And... please tell me how they're actually feeling, not just whether they took it.",
+      "text": "Elena Jovanovic and Dusan Markovic are due their Virostat tablets. Would you take one to each? I can't leave my patients. The instructions say they reduce symptoms of the illness. Please tell me how those two are feeling, not just whether they swallowed them.",
       "choices": [
         {
           "id": "accept-tablets",
@@ -260,7 +260,7 @@
       ]
     },
     "tablet-accepted": {
-      "text": "Two white tablets: one for Elena, one for Dusan. Either order is fine. Dusan may refuse; don't force him. Come back and tell me what happened, especially if either of them mentions strange symptoms.",
+      "text": "Two Virostat tablets: one for Elena, one for Dusan. Either order is fine. Dusan may refuse; don't force him. Come back and tell me what happened, especially if either of them mentions strange symptoms.",
       "choices": [
         {
           "id": "back",
@@ -275,7 +275,7 @@
       ]
     },
     "tablet-reward": {
-      "text": "Elena took hers, and Dusan refused? I expected as much. Thank you for trying. Here's the white tablet and Medicine magazine I promised. The instructions say to take the tablet if symptoms appear. I follow those instructions... though I still wish the hospital would share its treatment results with us.",
+      "text": "Elena took hers and Dusan refused? I thought he might. Thank you for trying. Keep this spare tablet for symptoms, as instructed. And take my medical magazine. I've read it until the pages came loose. We don't get many new copies here.",
       "choices": [
         {
           "id": "back",
@@ -290,7 +290,7 @@
       ]
     },
     "town-opinion": {
-      "text": "The quarantine is meant to protect us. I know the capital is sending what it can, and I won't tell patients to disregard medical orders. But I've treated people who take every tablet and still report the same visions. Perhaps recovery takes longer than we thought. I keep telling myself that.",
+      "text": "I follow the treatment orders. But some patients take every tablet and still see the same things. I used to think recovery was just slow. Now I find myself repeating that explanation because I have nothing better to offer.",
       "choices": [
         {
           "id": "back",
@@ -314,7 +314,7 @@
         },
         {
           "id": "ask-about-2",
-          "text": "[Medicine] Do the white tablets actually stop the visions?",
+          "text": "[Medicine] Do the Virostat tablets actually stop the visions?",
           "trustRequirement": 2,
           "skillRequirement": {
             "skill": "medicine",
@@ -375,7 +375,7 @@
       ]
     },
     "ask-about-answer-2": {
-      "text": "The white tablets arrive in sealed packets from the capital. I'm told they reduce the virus's effects, but we don't receive the trial records or even a full ingredient list. I've kept notes: some patients improve, some don't, and a few who never miss a dose still see things. That doesn't prove the medicine is useless. It does mean I need better answers. Zofia signs for the medical deliveries at the shop; I sign when they reach the barracks. Between those signatures there are questions neither of us can answer.",
+      "text": "The Virostat tablets arrive in sealed packets from the capital. I'm told they reduce symptoms of the illness, but we don't receive the trial records or even a full ingredient list. I've kept notes: some patients improve, some don't, and a few who never miss a dose still see things. That doesn't prove the medicine is useless. It does mean I need better answers. Zofia signs for the medical deliveries at the shop; I sign when they reach the warehouse. Between those signatures there are questions neither of us can answer.",
       "choices": [
         {
           "id": "ask-more",
@@ -635,7 +635,7 @@
       ]
     },
     "postman-thanks": {
-      "text": "Thank you for bringing my letter.",
+      "text": "Thank you. I'd almost stopped expecting a reply.",
       "choices": [
         {
           "id": "back",

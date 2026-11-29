@@ -21,10 +21,11 @@
 .dialogue-speech { padding: 16px 4px; border-bottom: 1px solid #4c5664; overflow: auto; }
 .dialogue-speech p { margin: 0; font-size: 18px; line-height: 1.6; }
 .dialogue-replies { padding-top: 16px; overflow: auto; }
-.dialogue-help { margin: 12px 0 0; color: #b7c5d6; font-size: 12px; }
+.dialogue-help { margin: 12px 0 0; color: #6f6049; font-size: 12px; }
 
-.dialogue-replies .selection-list__option { color: #fff; }
-.dialogue-replies .selection-list__option[data-visited] { color: #999; }
+.dialogue-replies .selection-list__option { color: #352d22; }
+.dialogue-replies .selection-list__option[data-emphasized] { font-weight: bold; }
+.dialogue-replies .selection-list__option[data-visited] { color: #6f6049; }
 
 .dialogue-modal.dossier-modal .dialogue-speech { border-color: var(--paper-rule); }
 .dialogue-modal.dossier-modal .dialogue-help { color: var(--paper-muted); }

@@ -1,8 +1,8 @@
 ﻿import { useEffect, useState, useSyncExternalStore } from 'react'
-import type { LockpickingController, LockPuzzle } from '../../app/contracts/lockpicking'
+import type { LockpickingController, LockPuzzle } from '../../app/contracts/interaction/lockpicking'
 import config from '../../content/ui/lockpicking.json'
-import { Modal } from '../components/Modal'
-import { LockNumberWheel } from './LockNumberWheel'
+import { Modal } from '../components/modal/Modal'
+import { LockNumberWheel } from './wheel/LockNumberWheel'
 import { useLockpickControls } from './useLockpickControls'
 import './lockpicking.css'
 
@@ -29,14 +29,16 @@ function LockpickingPuzzle({ lockpicking, puzzle }: {
   const [now, setNow] = useState(started)
   const { selected, setSelected, numbers, onKeyDown } = useLockpickControls(lockpicking, puzzle)
   useEffect(() => {
+    if (puzzle.deadline === null) return
+
     const timer = window.setInterval(() => {
       lockpicking.tick()
       setNow(Date.now())
     }, config.tickMs)
     return () => window.clearInterval(timer)
-  }, [lockpicking])
-  const remaining = Math.max(0, puzzle.deadline - now)
-  const duration = Math.max(1, puzzle.deadline - started)
+  }, [lockpicking, puzzle.deadline])
+  const remaining = Math.max(0, (puzzle.deadline ?? now) - now)
+  const duration = Math.max(1, (puzzle.deadline ?? started) - started)
   const sum = puzzle.numbers.reduce((total, value) => total + value, 0)
 
   return <Modal title={config.title} onClose={lockpicking.close} className="lock-modal">
@@ -67,9 +69,12 @@ function LockpickingPuzzle({ lockpicking, puzzle }: {
           <i className="lock-rivet lock-rivet--right" aria-hidden="true" />
         </div>
       </div>
-      <div className="lock-time-label"><span>Time remaining</span><strong>{(remaining / 1000).toFixed(1)}s</strong></div>
-      <progress className="lock-timer" aria-label="Lockpicking time remaining"
-        value={remaining} max={duration} />
+      {puzzle.deadline !== null && <>
+        <div className="lock-time-label"><span>Time remaining</span>
+          <strong>{(remaining / 1000).toFixed(1)}s</strong></div>
+        <progress className="lock-timer" aria-label="Lockpicking time remaining"
+          value={remaining} max={duration} />
+      </>}
       <button className="lock-submit" type="button" onClick={lockpicking.submit}>{config.submitLabel}</button>
       <p className="lock-controls">{config.controls}</p>
     </div>

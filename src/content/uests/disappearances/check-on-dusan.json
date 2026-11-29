@@ -1,0 +1,22 @@
+{
+  "id": "check-on-dusan",
+  "name": "Check on Dusan",
+  "description": "Dusan has disappeared. Check the notice in the factory district to learn what happened.",
+  "startsWhenNpcAbsent": "citizen-mechanic",
+  "stages": [
+    {
+      "id": "read-notice",
+      "description": "Investigate the notice about Dusan's disappearance.",
+      "trigger": {
+        "kind": "pending"
+      },
+      "worldInteraction": "dusan-confiscation-notice",
+      "targets": [
+        {
+          "kind": "interaction",
+          "id": "dusan-confiscation-notice"
+        }
+      ]
+    }
+  ]
+}

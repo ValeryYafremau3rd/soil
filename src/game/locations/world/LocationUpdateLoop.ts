@@ -1,9 +1,9 @@
 import type { Platform } from '../../../domain/movement/platforms'
 import type Phaser from 'phaser'
-import type { DayPhase } from '../../../app/contracts/daytime'
+import type { DayPhase } from '../../../app/contracts/world/daytime'
 import type { GameServices } from '../../../app/contracts/game'
 import { isGameplayBlocked } from '../../../app/services/session/isGameplayBlocked'
-import { ITEM_BY_ID } from '../../../content/items'
+import { ITEM_BY_ID } from '../../../content/runtime/inventory/items'
 import { BuildingManager } from '../../buildings/BuildingManager'
 import { ContainerManager } from '../../containers/ContainerManager'
 import { CorpseManager } from '../../containers/CorpseManager'
@@ -12,13 +12,13 @@ import { Hero } from '../../entities/Hero'
 import { PatrolManager } from '../../entities/PatrolManager'
 import { FurnitureManager } from '../../furniture/FurnitureManager'
 import { KeyboardMouseInput } from '../../input/KeyboardMouseInput'
-import { BoundaryTravel } from '../../interactive/BoundaryTravel'
-import { BusStop } from '../../interactive/BusStop'
+import { BoundaryTravel } from '../../interactive/travel/BoundaryTravel'
+import { BusStop } from '../../interactive/travel/BusStop'
 import { updateInteractiveObjects } from '../../interactive/updateInteractiveObjects'
-import { WeatherOverlay } from '../../rendering/WeatherOverlay'
-import { clearWorldHints, cycleWorldHint } from '../../rendering/createWorldHint'
+import { WeatherOverlay } from '../../rendering/effects/WeatherOverlay'
+import { clearWorldHints, cycleWorldHint } from '../../rendering/hints/createWorldHint'
 import { TaskboardManager } from '../../taskboards/TaskboardManager'
-import type { StoryWorld } from '../../interactive/StoryWorld'
+import type { StoryWorld } from '../../interactive/story/StoryWorld'
 
 /** Scene-owned objects and lifecycle callbacks consumed by the ordered frame loop. */
 interface FrameAccess {
@@ -95,6 +95,7 @@ export class LocationUpdateLoop {
       return
     }
 
+    this.access.services.status.updateRecovery(delta)
     this.updateActive(delta, platforms)
   }
 

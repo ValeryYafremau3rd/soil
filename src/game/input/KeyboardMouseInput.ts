@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { GAME_SETTINGS } from '../../content/world'
+import { GAME_SETTINGS } from '../../content/runtime/rules/world'
 
 /**
  * Mapped gameplay inputs consumed by the game independently of physical keys.

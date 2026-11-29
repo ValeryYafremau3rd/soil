@@ -1,13 +1,13 @@
 import type Phaser from 'phaser'
-import type { PatrolSpace } from '../../app/content/resolvePatrolPopulation'
-import type { AudioController } from '../../app/contracts/audio'
-import type { DayPhase } from '../../app/contracts/daytime'
-import { HERO_SETTINGS } from '../../content/hero'
-import { PATROLS } from '../../content/patrols'
+import type { PatrolSpace } from '../../app/content/population/resolvePatrolPopulation'
+import type { AudioController } from '../../app/contracts/presentation/audio'
+import type { DayPhase } from '../../app/contracts/world/daytime'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import { PATROLS } from '../../content/runtime/actors/patrols'
 import skillConfig from '../../content/skills.json'
-import type { PatrolDefinition } from '../../content/types'
+import type { PatrolDefinition } from '../../content/runtime/types'
 import type { DifficultyRules } from '../../domain/character/difficulty'
-import type { PerkAction } from '../../domain/character/perks'
+import type { PerkAction } from '../../domain/character/perks/perks'
 import type { HeroTarget } from '../../domain/combat/patrolCombat'
 import { closestPatrol, monsterAttackSanityDamage, MonsterFear, PatrolPerkTracker } from '../../domain/combat/patrolCombat'
 import { nearestPatrolEnemy } from '../../domain/combat/patrolEnemies'
@@ -23,6 +23,7 @@ import { spawnPatrolPopulation } from './patrol/spawnPatrolPopulation'
  * Owns patrol manager state and behavior.
  */
 export class PatrolManager {
+
   private readonly patrols: readonly Patrol[]
   private readonly audio?: AudioController
   private readonly types = new Map<Patrol, string>()
@@ -115,6 +116,7 @@ export class PatrolManager {
     this.patrols = spawnPatrolPopulation({
       scene, locationId, phase, groundY, width, difficulty, spaces,
       random, heroContext, day, onCorpse,
+      onMonsterDeath: () => this.audio?.cue('monsterDeath'),
       register: (patrol, definition, context, fear) => {
         this.types.set(patrol,
           Object.entries(PATROLS.types).find(([, entry]) => entry === definition)?.[0] ?? 'monster')
@@ -320,8 +322,11 @@ export class PatrolManager {
 
         patrol.tick(
           delta,
-          { x: enemy.sprite.x, y: enemy.sprite.y, available: enemy.health > 0 },
-          damage => enemy.receiveDamage(damage, false),
+          {
+            x: enemy.sprite.x, y: enemy.sprite.y,
+            available: enemy.health > 0, kind: enemy.kind
+          },
+          damage => enemy.receiveDamage(patrol.getEnemyDamage(damage), false),
           1,
           event => this.audio?.cue(event)
         )

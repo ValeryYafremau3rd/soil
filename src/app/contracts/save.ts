@@ -1,8 +1,8 @@
-import type { ItemStack } from '../../domain/inventory/loot'
+import type { ItemStack } from '../../domain/inventory/storage/loot'
 import type { CourierBoard, QuestProgress } from '../../domain/quests/quests'
-import type { DayTimeSnapshot } from './daytime'
-import type { StatusSnapshot } from './status'
-import type { NotesSnapshot } from './notes'
+import type { DayTimeSnapshot } from './world/daytime'
+import type { StatusSnapshot } from './character/status'
+import type { NotesSnapshot } from './progression/notes'
 
 /**
  * Persisted player location and coordinates for restoring the world view.
@@ -45,7 +45,7 @@ export interface SavedInventory {
  */
 export interface SaveGame {
   legacyQuestPrerequisites?: Readonly<Record<string, readonly string[]>>
-  story?: import('../../domain/quests/story').StoryState
+  story?: import('../../domain/quests/narrative/story').StoryState
   gameVersion?: string
   openingVersion?: 1
   escapeCluesVersion?: 1
@@ -59,11 +59,11 @@ export interface SaveGame {
   quests: readonly QuestProgress[]
   courierBoard?: CourierBoard
   npcJobs?: CourierBoard
-  statistics?: import('./statistics').StatisticsSnapshot
+  statistics?: import('./character/statistics').StatisticsSnapshot
   notes?: NotesSnapshot
   intimidatedDays?: Readonly<Record<string, number>>
   adviceDays?: Readonly<Record<string, number>>
-  perks?: import('../../domain/character/perks').PerksSnapshot
+  perks?: import('../../domain/character/perks/perks').PerksSnapshot
   awakePhases?: number
   travel: {
     storySeen?: boolean
@@ -86,7 +86,6 @@ export interface SaveStorage {
 export interface OptionsController {
   getDifficulty(): string
   changeDifficulty(id: string): void
-  save(): void
   load(): void
   restart(): void
   exit(): void

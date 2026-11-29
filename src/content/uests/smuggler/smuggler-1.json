@@ -1,0 +1,85 @@
+{
+  "id": "smuggler-1",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-mechanic"
+    }
+  ],
+  "name": "After dark: a quiet delivery",
+  "offeredBy": "citizen-mechanic",
+  "offerText": "The flats need heating repairs. I have a discreet pickup for you.",
+  "description": "The flats near the warehouse need heating repairs, but Dusan cannot obtain the parts officially. A quartermaster has arranged a discreet delivery. Dusan is known to the militia, so he needs you to collect the sealed Parts parcel beside the Neighborhood warehouse at night and bring it to the factory ground floor in the morning or afternoon.",
+  "reward": {
+    "money": 8,
+    "items": [
+      {
+        "itemId": "flashlight",
+        "quantity": 1
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "targets": [
+          {
+              "kind":  "container",
+              "id":  "smuggler-living-crate"
+          }
+      ],
+      "description": "At night only, collect the sealed Parts parcel from the crate beside the Neighborhood warehouse. Avoid patrols.",
+      "trigger": {
+        "kind": "loot",
+        "containerId": "smuggler-living-crate"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "phases": [
+        "night"
+      ]
+    },
+    {
+      "id": "deliver",
+      "targets": [
+          {
+              "kind":  "npc",
+              "id":  "citizen-mechanic"
+          }
+      ],
+      "description": "Bring the Parts parcel to Dusan Markovic on the factory ground floor in the morning or afternoon.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "smuggler-1-deliver"
+      },
+      "requiredItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ],
+      "removeItems": [
+        {
+          "itemId": "smuggler-parcel",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "deliveryKind": "smuggler",
+  "deliveryItemId": "smuggler-parcel",
+  "_codex": {
+    "narrativeIntent": "Dusan uses a minor after-dark pickup to test whether the player can be trusted.",
+    "implementationNotes": [
+      "Preserve existing loot target and recipient."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

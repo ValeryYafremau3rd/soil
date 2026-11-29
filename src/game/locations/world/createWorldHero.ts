@@ -1,9 +1,9 @@
 import type Phaser from 'phaser'
 import type { GameServices } from '../../../app/contracts/game'
-import type { TravelLocation } from '../../../app/contracts/travel'
-import { HERO_SETTINGS } from '../../../content/hero'
-import { WORLD_LAYERS } from '../../../content/world'
-import { perkChargeDamage } from '../../../domain/character/perks'
+import type { TravelLocation } from '../../../app/contracts/world/travel'
+import { HERO_SETTINGS } from '../../../content/runtime/actors/hero'
+import { WORLD_LAYERS } from '../../../content/runtime/rules/world'
+import { perkChargeDamage } from '../../../domain/character/perks/perks'
 import { movementEnergyCost } from '../../../domain/movement/energy'
 import { Hero } from '../../entities/Hero'
 import { LocationCombatController } from './LocationCombatController'
@@ -15,7 +15,7 @@ interface HeroSetup {
   groundY: number
   width: number
   services: Pick<GameServices, 'travel' | 'difficulty' | 'skillEffects' | 'inventory'
-    | 'statistics' | 'status' | 'character' | 'perks'>
+    | 'statistics' | 'status' | 'character' | 'perks' | 'audio'>
   combat: Pick<LocationCombatController, 'attack' | 'damageHero'>
 }
 
@@ -36,10 +36,24 @@ export function createWorldHero({ scene, location, groundY, width, services, com
     groundY,
     (multiplier, charge) => combat.attack('shot', multiplier, undefined, charge),
     (multiplier, charge) => combat.attack('melee', multiplier, undefined, charge),
-    combat.damageHero,
+    /**
+     * Apply landing damage and play the existing impact sound.
+     * @param {number} amount - Positive fall damage resolved on landing.
+     * @returns {void} Updates health, damage feedback and impact audio.
+     */
+    amount => {
+      combat.damageHero(amount)
+      services.audio.cue('meleeHit')
+    },
     services.difficulty.hero.fallDamage,
     () => services.skillEffects.movement,
     services.inventory.canShoot,
+    /**
+     * Charge actual movement and count only accepted jump takeoffs.
+     * @param {number} distance - Horizontal distance actually moved, in world pixels.
+     * @param {boolean} jumped - Whether a grounded jump passed the movement guards.
+     * @returns {void} Updates energy and jump statistics without playing takeoff audio.
+     */
     (
       distance,
       jumped
@@ -57,7 +71,12 @@ export function createWorldHero({ scene, location, groundY, width, services, com
       })
     },
     charge => perkChargeDamage(services.perks.getSnapshot(), services.perks.definitions, charge),
-    distance => services.statistics.record('distance', distance)
+    distance => services.statistics.record('distance', distance),
+    /**
+     * Play the short movement burst when the hero lands, including harmless landings.
+     * @returns {void} Routes the landing cue through the existing audio service.
+     */
+    () => services.audio.cue('jump')
   )
 
   /**

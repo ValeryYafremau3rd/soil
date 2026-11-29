@@ -1,10 +1,10 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { DayTimeController } from '../../app/contracts/daytime'
-import type { PerksController } from '../../app/contracts/perks'
+import type { DayTimeController } from '../../app/contracts/world/daytime'
+import type { PerksController } from '../../app/contracts/character/perks'
 import type { Character } from '../../domain/skills/character'
-import { menuKeyboard } from '../components/menuKeyboard'
-import { PerksMenu } from './PerksMenu'
+import { menuKeyboard } from '../components/controls/menuKeyboard'
+import { PerksMenu } from './perks/PerksMenu'
 
 const tabs = ['Character', 'Effects', 'Perks'] as const
 

@@ -1,6 +1,6 @@
-.options-menu { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
-.options-menu p { color: #b7c5d6; line-height: 1.5; }
-.options-menu .ui-button { min-height: 48px; }
+.options-menu { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.options-menu p { color: #b7c5d6; line-height: 1.5; margin: 4px 0; }
+.options-menu .ui-button { min-height: 40px; }
 .ui-modal.dossier-modal.options-dialog {
   width: min(480px, calc(100vw - 24px));
   height: auto;
@@ -29,4 +29,10 @@
 .options-dialog select:focus-visible {
   outline: 2px solid var(--paper-red);
   outline-offset: 2px;
+}
+.options-menu a.ui-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }

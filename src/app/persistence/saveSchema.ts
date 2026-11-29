@@ -1,8 +1,8 @@
-import { FRACTIONAL_STATISTICS, STATISTICS } from '../contracts/statistics.ts'
+import { FRACTIONAL_STATISTICS, STATISTICS } from '../contracts/character/statistics.ts'
 import { WEATHER_TYPES } from '../../domain/character/weather.ts'
 import { array, boolean, choice, number, object, optional, record, text } from '../content/schema.ts'
-import { DAY_PHASES } from '../contracts/daytime.ts'
-import { storyStateSchema } from '../content/schemas/story.ts'
+import { DAY_PHASES } from '../contracts/world/daytime.ts'
+import { storyStateSchema } from '../content/schemas/gameplay/story.ts'
 const integer = number(0, true, Number.MAX_SAFE_INTEGER)
 const stacks = array(object({ itemId: text, quantity: number(1, true, Number.MAX_SAFE_INTEGER) }))
 const questParameters = object({ sourceId: text, destinationId: text, itemId: optional(text) })

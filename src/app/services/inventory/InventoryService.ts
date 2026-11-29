@@ -1,7 +1,7 @@
 import { InventoryItemActions } from './InventoryItemActions.ts'
 import { InventoryRequirementChecks } from './InventoryRequirementChecks.ts'
-import { InventoryContainerActions } from './InventoryContainerActions.ts'
-import { equipReceived, receiveItem } from '../../../domain/inventory/equipment.ts'
+import { InventoryContainerActions } from './transfers/InventoryContainerActions.ts'
+import { equipReceived, receiveItem } from '../../../domain/inventory/equipment/equipment.ts'
 import type { Equipment, InventoryItemDefinition, ItemRarity, ItemSkills } from '../../../domain/inventory/items'
 import {
   activeBonusItems,
@@ -10,31 +10,42 @@ import {
   itemRequirementStates,
   unmetItemRequirements
 } from '../../../domain/inventory/items.ts'
-import { attachKeyItems } from '../../../domain/inventory/keys.ts'
-import type { ContainerContents, ContainerSeed, ItemStack } from '../../../domain/inventory/loot'
-import { inventoryCapacity, seedContainer, transferItem } from '../../../domain/inventory/loot.ts'
-import { scrapChance } from '../../../domain/inventory/scrap.ts'
-import { quantityOf, withoutItems } from '../../../domain/inventory/stacks.ts'
-import { hasFreeBarterPrice, tradePrice } from '../../../domain/inventory/trade.ts'
-import type { InventoryController, InventorySnapshot } from '../../contracts/inventory'
+import { attachKeyItems } from '../../../domain/inventory/actions/keys.ts'
+import type { ContainerContents, ContainerSeed, ItemStack } from '../../../domain/inventory/storage/loot'
+import { inventoryCapacity, seedContainer, transferItem } from '../../../domain/inventory/storage/loot.ts'
+import { scrapChance } from '../../../domain/inventory/actions/scrap.ts'
+import { quantityOf, withoutItems } from '../../../domain/inventory/storage/stacks.ts'
+import { hasFreeBarterPrice, tradePrice } from '../../../domain/inventory/trading/trade.ts'
+import type { InventoryController, InventorySnapshot } from '../../contracts/inventory/inventory'
 import type { SavedInventory } from '../../contracts/save'
-import type { StatusController } from '../../contracts/status'
+import type { StatusController } from '../../contracts/character/status'
 import { InventoryLedger } from './InventoryLedger.ts'
-import { InventoryPersistence } from './InventoryPersistence.ts'
-import { InventoryStock } from './InventoryStock.ts'
-import { InventoryStoreActions } from './InventoryStoreActions.ts'
-import { InventoryPickupActions } from './InventoryPickupActions.ts'
+import { InventoryPersistence } from './persistence/InventoryPersistence.ts'
+import { InventoryStock } from './persistence/InventoryStock.ts'
+import { InventoryStoreActions } from './transfers/InventoryStoreActions.ts'
+import { InventoryPickupActions } from './transfers/InventoryPickupActions.ts'
 import { InventoryWeapons } from './InventoryWeapons.ts'
 import { ObservableStore } from '../core/ObservableStore.ts'
 import { StatusService } from '../character/StatusService.ts'
 import { legendarySkill } from '../../../domain/skills/effects.ts'
-import { occupiedSlots } from '../../../domain/inventory/slotUsage.ts'
+import { occupiedSlots } from '../../../domain/inventory/storage/slotUsage.ts'
 
 /**
  * Owns inventory service state and behavior.
  */
 export class InventoryService extends ObservableStore<InventorySnapshot> implements InventoryController {
   private slotlessMoney = false
+  private readonly consumptionListeners = new Set<(itemId: string) => void>()
+
+  /**
+   * Observe accepted recovery-item use before removal, independently of inventory transfers.
+   * @param {(itemId: string) => void} listener - Receives the item identifier before it is spent.
+   * @returns {() => void} Unsubscribes the listener.
+   */
+  subscribeConsumption = (listener: (itemId: string) => void): (() => void) => {
+    this.consumptionListeners.add(listener)
+    return () => { this.consumptionListeners.delete(listener) }
+  }
   private visibleSnapshot?: InventorySnapshot
 
   /**
@@ -180,7 +191,7 @@ export class InventoryService extends ObservableStore<InventorySnapshot> impleme
     containers: readonly ContainerSeed[],
     random: () => number = Math.random,
     startingItems: readonly ItemStack[] = [],
-    status: Pick<StatusController, 'recover'> & Partial<Pick<StatusController, 'getItemRecovery' | 'itemConsumed' | 'canConsumeAtMaximum'>> = new StatusService(),
+    status: Pick<StatusController, 'recover'> & Partial<Pick<StatusController, 'restoreResources' | 'startRecovery' | 'getItemRecovery' | 'itemConsumed' | 'canConsumeAtMaximum'>> = new StatusService(),
     tradeModifiers: () => {
       buyPrice: number
       sellPrice: number
@@ -332,6 +343,7 @@ export class InventoryService extends ObservableStore<InventorySnapshot> impleme
       getCapacity: () => inventoryCapacity(this.snapshot.equipment, this.definitions),
       onStatistic: (...args) => this.onStatistic(...args),
       onScrapped,
+      onConsumed: itemId => this.consumptionListeners.forEach(listener => listener(itemId)),
     })
   }
 
@@ -603,7 +615,7 @@ export class InventoryService extends ObservableStore<InventorySnapshot> impleme
    * Perform on statistic for InventoryService.
    * @returns {void} Completes the operation without returning a value.
    */
-  onStatistic: import('../../contracts/statistics').StatisticsController['record'] = () => { }
+  onStatistic: import('../../contracts/character/statistics').StatisticsController['record'] = () => { }
 
   /**
    * Perform spend money for InventoryService.

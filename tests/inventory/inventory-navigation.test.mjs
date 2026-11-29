@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { moveInventorySelection } from '../../src/ui/inventory/navigation.ts'
+import { moveInventorySelection } from '../../src/ui/inventory/grid/navigation.ts'
 
 test('horizontal navigation crosses the shared boundary in both rows', () => {
   for (const row of [0, 1]) {

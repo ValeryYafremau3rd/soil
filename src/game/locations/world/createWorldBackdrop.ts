@@ -1,6 +1,6 @@
 import type Phaser from 'phaser'
-import type { TravelLocation } from '../../../app/contracts/travel'
-import { GAME_SETTINGS, WORLD_LAYERS } from '../../../content/world'
+import type { TravelLocation } from '../../../app/contracts/world/travel'
+import { GAME_SETTINGS, WORLD_LAYERS } from '../../../content/runtime/rules/world'
 
 /**
  * Configure authored background parallax and camera limits without moving the ground plane.

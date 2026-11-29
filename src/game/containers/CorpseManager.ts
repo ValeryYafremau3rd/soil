@@ -1,12 +1,13 @@
 import type Phaser from 'phaser'
-import type { InventoryController } from '../../app/contracts/inventory'
-import type { PatrolDefinition } from '../../content/types'
+import type { InventoryController } from '../../app/contracts/inventory/inventory'
+import type { PatrolDefinition } from '../../content/runtime/types'
 import { rollCorpseLoot } from '../../domain/combat/patrolCombat'
 import type { Hero } from '../entities/Hero'
 import type { InputActions } from '../input/KeyboardMouseInput'
 import { InteractiveObject } from '../interactive/InteractiveObject'
 import { updateInteractiveObjects } from '../interactive/updateInteractiveObjects'
-import { WORLD_LAYERS } from '../../content/world'
+import { WORLD_LAYERS } from '../../content/runtime/rules/world'
+import type { QuestMarkerAnchor } from '../quests/markerTypes'
 
 /**
  * World and service capabilities needed to create and interact with corpse loot.
@@ -65,6 +66,19 @@ class CorpseLoot extends InteractiveObject {
 
 /** Corpses last until the next time shift or the end of the location visit. */
 export class CorpseManager {
+  /**
+   * Snapshot corpse loot sources so required quest items can be marked before pickup.
+   * @returns {QuestMarkerAnchor[]} Current corpse positions and interior visibility.
+   */
+  get questAnchors(): QuestMarkerAnchor[] {
+    return this.objects.map(({ object, context }) => ({
+      ...context, id: object.id, x: object.sprite.x, y: object.sprite.getBounds().top,
+      target: { kind: 'container', id: object.id },
+      prompt: object.questPrompt,
+      visible: object.sprite.visible,
+    }))
+  }
+
   private readonly scene: Phaser.Scene
   private readonly locationId: string
   private readonly inventory: InventoryController

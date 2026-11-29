@@ -1,22 +1,20 @@
 import type Phaser from 'phaser'
-import type { DialogueController } from '../../app/contracts/dialogue'
-import type { TravelLocation } from '../../app/contracts/travel'
-import { BUILDINGS, buildingSprites } from '../../content/buildings'
-import { NPCS } from '../../content/npcs'
+import type { DialogueController } from '../../app/contracts/interaction/dialogue'
+import type { TravelLocation } from '../../app/contracts/world/travel'
+import { BUILDINGS, buildingSprites } from '../../content/runtime/world/buildings'
+import { NPCS } from '../../content/runtime/actors/npcs'
 import { ConfiguredBuilding } from '../buildings/ConfiguredBuilding'
 import { DialogueNpc } from '../entities/DialogueNpc'
 import { Npc } from '../entities/Npc'
-import { preloadSprites } from '../rendering/prepareSprites'
-import { interiorNpcScale } from '../rendering/interiorNpcScale'
-import { LOCATIONS } from '../../content/locations'
-import type { DayPhase } from '../../app/contracts/daytime'
-import { resolveNpcPlacements } from '../../app/content/resolveNpcPlacements'
-import { ROOMS } from '../../content/rooms'
-import { HERO_SETTINGS } from '../../content/hero'
-import { GAME_SETTINGS, MINIMUM_INTERIOR_HEIGHT } from '../../content/world'
-import type { StoryController } from '../../app/contracts/story'
-import { getNpcQuestHint } from '../../domain/dialogue/questHints'
-import type { QuestHintQueries } from '../../domain/dialogue/questHints'
+import { preloadSprites } from '../rendering/animations/prepareSprites'
+import { interiorNpcScale } from '../rendering/actors/interiorNpcScale'
+import { LOCATIONS } from '../../content/runtime/world/locations'
+import type { DayPhase } from '../../app/contracts/world/daytime'
+import { resolveNpcPlacements } from '../../app/content/population/resolveNpcPlacements'
+import { ROOMS } from '../../content/runtime/world/rooms'
+import { HERO_SETTINGS } from '../../content/runtime/actors/hero'
+import { GAME_SETTINGS, MINIMUM_INTERIOR_HEIGHT } from '../../content/runtime/rules/world'
+import type { StoryController } from '../../app/contracts/world/story'
 
 /**
  * Queue location entities assets for loading.
@@ -41,7 +39,6 @@ export function preloadLocationEntities(
  * @param {number} groundY - The ground y supplied to this operation.
  * @param {DialogueController} dialogue - The dialogue supplied to this operation.
  * @param {"morning" | "afternoon" | "evening" | "night"} phase - The phase supplied to this operation.
- * @param {QuestHintQueries | undefined} quests - New offers and actionable quest-stage queries.
  * @param {object | undefined} story - Persistent NPC absence and narrative reply gates.
  * @returns {DialogueNpc[]} The result described by the TypeScript return signature.
  */
@@ -51,7 +48,6 @@ export function createLocationNpcs(
   groundY: number,
   dialogue: DialogueController,
   phase: DayPhase,
-  quests?: QuestHintQueries,
   story?: Pick<StoryController, 'isNpcAbsent' | 'canChoose'>,
 ) {
   return resolveNpcPlacements(NPCS, LOCATIONS, location.id, phase)
@@ -86,8 +82,7 @@ export function createLocationNpcs(
       x,
       y,
       dialogue,
-      { ...placement, npcId: placement.type },
-      () => getNpcQuestHint(placement.type, definition.dialogue, quests, story?.canChoose)
+      { ...placement, npcId: placement.type }
     )
     npc.setContext()
 
@@ -102,7 +97,6 @@ export function createLocationNpcs(
  * @param {number} groundY - The ground y supplied to this operation.
  * @param {DialogueController} dialogue - The dialogue supplied to this operation.
  * @param {"morning" | "afternoon" | "evening" | "night"} phase - The phase supplied to this operation.
- * @param {QuestHintQueries | undefined} quests - New offers and actionable quest-stage queries.
  * @param {object | undefined} story - Persistent NPC absence and narrative reply gates.
  * @returns {{ buildings: ConfiguredBuilding[]; npcs: DialogueNpc[]; }} The result described by the TypeScript return signature.
  */
@@ -112,7 +106,6 @@ export function createLocationEntities(
   groundY: number,
   dialogue: DialogueController,
   phase: DayPhase,
-  quests?: QuestHintQueries,
   story?: Pick<StoryController, 'isNpcAbsent' | 'canChoose'>,
 ) {
   return {
@@ -127,6 +120,6 @@ export function createLocationEntities(
         placement.entranceX,
         groundY
       )),
-    npcs: createLocationNpcs(scene, location, groundY, dialogue, phase, quests, story),
+    npcs: createLocationNpcs(scene, location, groundY, dialogue, phase, story),
   }
 }

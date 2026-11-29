@@ -1,8 +1,8 @@
 import { spendShot } from '../../../domain/combat/shooting.ts'
 import type { InventoryItemDefinition } from '../../../domain/inventory/items'
 import { itemWeaponKind } from '../../../domain/inventory/items.ts'
-import type { ItemStack } from '../../../domain/inventory/loot'
-import type { InventorySnapshot } from '../../contracts/inventory'
+import type { ItemStack } from '../../../domain/inventory/storage/loot'
+import type { InventorySnapshot } from '../../contracts/inventory/inventory'
 import { EventChannel } from '../core/EventChannel.ts'
 /**
  * Narrow inventory capabilities required by combat input and weapon use.

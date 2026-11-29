@@ -81,9 +81,9 @@
         "morning": 0,
         "afternoon": 0,
         "evening": 0,
-        "night": 1
+        "night": 2
       },
-      "chance": 0.1,
+      "chance": 0.3,
       "chanceGroup": "night-human-patrol"
     },
     {
@@ -94,7 +94,7 @@
         "evening": 0,
         "night": 1
       },
-      "chance": 0.1,
+      "chance": 0.3,
       "chanceGroup": "night-human-patrol"
     }
   ]

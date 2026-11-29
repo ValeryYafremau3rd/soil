@@ -1,0 +1,131 @@
+{
+  "id": "find-work",
+  "name": "Useful Citizens",
+  "stages": [
+    {
+      "id": "ask-clerk",
+      "description": "Complete First Steps, then ask Pavel where to find authorized work.",
+      "trigger": {
+        "npcId": "citizen-clerk",
+        "choiceId": "find-work-ask",
+        "kind": "dialogue"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ]
+    },
+    {
+      "id": "work-citizen-mechanic",
+      "description": "Accept a job from Dusan Markovic.",
+      "parallelGroup": "employers",
+      "trigger": {
+        "kind": "questAccepted",
+        "npcId": "citizen-mechanic"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-mechanic"
+        }
+      ]
+    },
+    {
+      "id": "work-bartender",
+      "description": "Accept a job from Viktor Petrov.",
+      "parallelGroup": "employers",
+      "trigger": {
+        "kind": "questAccepted",
+        "npcId": "bartender"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "bartender"
+        }
+      ]
+    },
+    {
+      "id": "work-cashier",
+      "description": "Accept a job from Zofia Nowak.",
+      "parallelGroup": "employers",
+      "trigger": {
+        "kind": "questAccepted",
+        "npcId": "cashier"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ]
+    },
+    {
+      "id": "work-citizen-nurse",
+      "description": "Accept a job from Nadia Morozova.",
+      "parallelGroup": "employers",
+      "trigger": {
+        "kind": "questAccepted",
+        "npcId": "citizen-nurse"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-nurse"
+        }
+      ]
+    },
+    {
+      "id": "visit-apartment",
+      "description": "Accept work from all four contacts.",
+      "parallelGroup": "employers",
+      "trigger": {
+        "kind": "questAccepted",
+        "npcId": "citizen-nurse"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-nurse"
+        }
+      ]
+    },
+    {
+      "id": "return-clerk",
+      "description": "Return to Pavel Sokolov after accepting work from all four contacts.",
+      "trigger": {
+        "npcId": "citizen-clerk",
+        "choiceId": "find-work-report",
+        "kind": "dialogue"
+      },
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ]
+    }
+  ],
+  "description": "Pavel expects residents to contribute to the district before they can expect further assistance. After First Steps, ask him for approved work contacts. Accept a job from Dusan, Viktor, Zofia and Nadia, then report back to Pavel.",
+  "autoStart": true,
+  "reward": {
+    "items": [
+      {
+        "quantity": 1,
+        "itemId": "psychology-barter"
+      }
+    ]
+  },
+  "_codex": {
+    "narrativeIntent": "Pavel introduces four employers whose practical problems will become three separate investigations.",
+    "implementationNotes": [
+      "Keep all four employer acceptance objectives; introduce Irina through Dusan and factory work.",
+      "Do not reveal connections between factory, hospital and government yet."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}

@@ -105,7 +105,7 @@
     "dialogueImplementation": "NPC file is a sprite/schedule configuration, not a dialogue tree. Extend dialogue system using quest stage choiceIds from linked quests; do not overwrite animation/schedule fields. Use conditional options by quest state and flags.",
     "scheduleOverrides": [],
     "dialogueBeats": [
-      "Maintain official government account of disease and quarantine.",
+      "Maintain the official government account of the illness and quarantine.",
       "Offer informer work; negotiate exit permit only after prologue-last-night.",
       "Government permission must be costly but never the only route."
     ]

@@ -1,11 +1,11 @@
 import { legendarySkill } from '../../../domain/skills/effects.ts'
-import type { LockpickingController, LockPuzzle } from '../../contracts/lockpicking'
-import type { DayTimeController } from '../../contracts/daytime'
+import type { LockpickingController, LockPuzzle } from '../../contracts/interaction/lockpicking'
+import type { DayTimeController } from '../../contracts/world/daytime'
 import type { LockpickingConfig, LockNumbers } from '../../../domain/buildings/lockpicking'
 import { doorLocked, lockDuration, matchesLock, rollLockTarget } from '../../../domain/buildings/lockpicking.ts'
 import type { ItemRarity } from '../../../domain/inventory/items'
 import { ObservableStore } from '../core/ObservableStore.ts'
-import type { MessageController } from '../../contracts/messages'
+import type { MessageController } from '../../contracts/presentation/messages'
 
 /**
  * Owns lockpicking service state and behavior.
@@ -19,6 +19,7 @@ export class LockpickingService extends ObservableStore<{
   private readonly now: () => number
   private readonly random: () => number
   private readonly unlocked = new Set<string>()
+  private hasPickedLock: boolean
   private onUnlocked?: () => void
   private readonly supply: {
     has(): boolean
@@ -46,6 +47,7 @@ export class LockpickingService extends ObservableStore<{
    * @param {(text: string, presentation?: MessagePresentation | undefined) => void} notify - Callback for presenting an operation message.
    * @param {(id: string) => boolean} hasDoorKey - The has door key supplied to this operation.
    * @param {() => void} onPicked - The on picked supplied to this operation.
+   * @param {boolean} hasPickedLock - Whether saved progress already includes a successful pick.
    * @returns {LockpickingService} The initialized instance.
    */
   constructor(
@@ -61,9 +63,11 @@ export class LockpickingService extends ObservableStore<{
     random = Math.random,
     notify: MessageController['show'] = () => { },
     hasDoorKey: (id: string) => boolean = () => false,
-    onPicked: () => void = () => { }
+    onPicked: () => void = () => { },
+    hasPickedLock = false
   ) {
     super({ puzzle: null })
+    this.hasPickedLock = hasPickedLock
     this.notify = notify
     this.onPicked = onPicked
     this.hasDoorKey = hasDoorKey
@@ -97,6 +101,7 @@ export class LockpickingService extends ObservableStore<{
     this.unlocked.clear()
 
     for (const id of unlocked) this.unlocked.add(id)
+    if (unlocked.length > 0) this.hasPickedLock = true
   }
 
   /**
@@ -189,7 +194,9 @@ export class LockpickingService extends ObservableStore<{
       this.publish({
         puzzle: {
           doorId: id, name, target, numbers,
-          deadline: this.now() + lockDuration(this.skill(), this.config), failed: false
+          deadline: this.hasPickedLock
+            ? this.now() + lockDuration(this.skill(), this.config) : null,
+          failed: false
         }
       })
     }
@@ -236,6 +243,7 @@ export class LockpickingService extends ObservableStore<{
     }
 
     const onUnlocked = this.onUnlocked
+    this.hasPickedLock = true
     this.onUnlocked = undefined
     if (onUnlocked) onUnlocked()
     else this.unlocked.add(this.key(puzzle.doorId))
@@ -252,7 +260,7 @@ export class LockpickingService extends ObservableStore<{
    */
   tick = (): void => {
     const puzzle = this.snapshot.puzzle
-    if (puzzle && this.now() >= puzzle.deadline) this.close()
+    if (puzzle && puzzle.deadline !== null && this.now() >= puzzle.deadline) this.close()
   }
 
   /**

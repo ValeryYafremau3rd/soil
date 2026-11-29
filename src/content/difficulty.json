@@ -4,11 +4,11 @@
     {
       "id": "easy", "name": "Easy", "description": "Stronger attacks, gentler patrols, and more recovery.",
       "modifiers": {
-        "heroDamage": 1.5, "patrolDamage": 0.5, "patrolHealth": 0.8,
+        "heroDamage": 1.25, "patrolDamage": 0.75, "patrolHealth": 0.8,
         "fallDamage": 0.5, "safeFallHeight": 1.25,
         "restRecovery": 1.5, "sleepRecovery": 1.5, "itemRecovery": 1.25,
         "energyCost": 0.6, "sanityCost": 1,
-        "startingHealth": 1, "startingEnergy": 1, "startingSanity": 1, "maximumStats": 1,
+        "startingHealth": 1.1, "startingEnergy": 1.1, "startingSanity": 1.1, "maximumStats": 1.1,
         "patrolCooldown": 1.4, "patrolReaction": 1.4, "patrolSpeed": 0.6,
         "patrolDetection": 0.9, "monsterStrength": 0.9
       }
@@ -28,11 +28,11 @@
     {
       "id": "hard", "name": "Hard", "description": "Tougher patrols, harsher falls, and scarce recovery.",
       "modifiers": {
-        "heroDamage": 0.8, "patrolDamage": 1.5, "patrolHealth": 1.2,
+        "heroDamage": 0.75, "patrolDamage": 1.25, "patrolHealth": 1.2,
         "fallDamage": 1.5, "safeFallHeight": 0.85,
         "restRecovery": 0.6, "sleepRecovery": 0.6, "itemRecovery": 0.75,
         "energyCost": 1.6, "sanityCost": 2,
-        "startingHealth": 1, "startingEnergy": 1, "startingSanity": 1, "maximumStats": 1,
+        "startingHealth": 0.9, "startingEnergy": 0.9, "startingSanity": 0.9, "maximumStats": 0.9,
         "patrolCooldown": 0.8, "patrolReaction": 0.7, "patrolSpeed": 1,
         "patrolDetection": 1.1, "monsterStrength": 1.1
       }

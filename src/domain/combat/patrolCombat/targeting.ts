@@ -30,20 +30,28 @@ export function rollCorpseLoot(
  * @param {number} distance - The distance supplied to this operation.
  * @param {boolean} provoked - The provoked supplied to this operation.
  * @param {number} heightDifference - The height difference supplied to this operation.
+ * @param {boolean} monsterTarget - Whether the target is a monster; defaults to false.
+ * @param {boolean} patrolPass - Whether the hero carries a pass blocking unprovoked shots.
  * @returns {PatrolAttack | undefined} The result described by the TypeScript return signature.
  */
 export function patrolAttackKind(
   settings: Pick<PatrolCombatSettings, 'meleeRange' | 'levelTolerance' | 'ranged'>,
   distance: number,
   provoked: boolean,
-  heightDifference = 0
+  heightDifference = 0,
+  monsterTarget = false,
+  patrolPass = false
 ): PatrolAttack | undefined {
   const range = Math.abs(distance)
   const height = Math.abs(heightDifference)
-  if (settings.ranged && (provoked || settings.ranged.requiresProvocation === false)
-    && range <= settings.ranged.range && height <= settings.ranged.heightTolerance) return 'shot'
+  const canShoot = monsterTarget || provoked
+    || !patrolPass && settings.ranged?.requiresProvocation === false
+  const inShootingRange = settings.ranged && range <= settings.ranged.range
+    && height <= settings.ranged.heightTolerance
+  if (canShoot && inShootingRange) return 'shot'
 
-  return range <= settings.meleeRange && height <= settings.levelTolerance ? 'melee' : undefined
+  const inMeleeRange = range <= settings.meleeRange && height <= settings.levelTolerance
+  return inMeleeRange ? 'melee' : undefined
 }
 
 /**
@@ -67,7 +75,9 @@ export function detectsHero(
   inCombat = false,
   monster = false
 ): boolean {
-  return (monster || night && !target.patrolPass || inCombat) && target.available && Math.hypot(patrol.x - target.x, patrol.y - target.y) <= radius
+  const canDetect = (monster || night || inCombat) && target.available
+  const inDetectionRange = Math.hypot(patrol.x - target.x, patrol.y - target.y) <= radius
+  return canDetect && inDetectionRange
 }
 
 /**
@@ -90,12 +100,18 @@ export function closestPatrol<T extends PatrolTarget>(
   let nearest = Infinity
 
   for (const target of targets) {
-    if (!target.visible || target.health <= 0 || Math.abs(target.y - origin.y) > levelTolerance) continue
+    const unavailableTarget = !target.visible || target.health <= 0
+      || Math.abs(target.y - origin.y) > levelTolerance
+    if (unavailableTarget) continue
 
     const distance = (target.x - origin.x) ** 2 + (target.y - origin.y) ** 2
     if (attack === 'melee') {
-      const a = origin.bounds, b = target.bounds
-      if (Math.abs(target.x - origin.x) > meleeRange || a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom) continue
+      const a = origin.bounds
+      const b = target.bounds
+      const outsideMeleeRange = Math.abs(target.x - origin.x) > meleeRange
+      const boundsSeparated = a.right < b.left || a.left > b.right
+        || a.bottom < b.top || a.top > b.bottom
+      if (outsideMeleeRange || boundsSeparated) continue
     }
 
     if (distance < nearest) {

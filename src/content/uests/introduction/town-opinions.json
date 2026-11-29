@@ -1,0 +1,163 @@
+{
+  "id": "town-opinions",
+  "startTargets": [
+    {
+      "kind": "npc",
+      "id": "citizen-clerk"
+    }
+  ],
+  "name": "Voices of the District",
+  "description": "Pavel wants an assessment of public sentiment about the quarantine, shortages and confidence in the administration. Speak to seven residents and report their opinions to him. He is interested in names and exact wording; consider what such a report might mean for the people who spoke openly.",
+  "offeredBy": "citizen-clerk",
+  "prerequisites": [
+    "find-work",
+    "first-steps"
+  ],
+  "stages": [
+    {
+      "id": "talk-bartender",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "bartender"
+        }
+      ],
+      "description": "Ask Viktor Petrov about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "bartender",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-cashier",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "cashier"
+        }
+      ],
+      "description": "Ask Zofia Nowak about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "cashier",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-citizen-caretaker",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-caretaker"
+        }
+      ],
+      "description": "Ask Elena Jovanovic about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-caretaker",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-citizen-mechanic",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-mechanic"
+        }
+      ],
+      "description": "Ask Dusan Markovic about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-mechanic",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-citizen-nurse",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-nurse"
+        }
+      ],
+      "description": "Ask Nadia Morozova about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-nurse",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-stranger",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "stranger"
+        }
+      ],
+      "description": "Ask Milena Vukovic about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "stranger",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "talk-worker",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "worker"
+        }
+      ],
+      "description": "Ask Irina Kovalenko about the town.",
+      "parallelGroup": "opinions",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "worker",
+        "choiceId": "town-opinion"
+      }
+    },
+    {
+      "id": "return-clerk",
+      "targets": [
+        {
+          "kind": "npc",
+          "id": "citizen-clerk"
+        }
+      ],
+      "description": "Report the townspeople’s opinions to Pavel Sokolov. Pavel asks whether anyone questioned the quarantine rules.",
+      "trigger": {
+        "kind": "dialogue",
+        "npcId": "citizen-clerk",
+        "choiceId": "town-opinions-report"
+      }
+    }
+  ],
+  "reward": {
+    "items": [
+      {
+        "itemId": "red-star",
+        "quantity": 1
+      }
+    ]
+  },
+  "_codex": {
+    "narrativeIntent": "Each resident describes the quarantine through personal experience and bias; Pavel uses the interviews to gauge public loyalty.",
+    "implementationNotes": [
+      "Maintain all seven existing dialogue choice IDs.",
+      "On completion set story flag prologue_investigations_unlocked and offer three independent branch openings."
+    ],
+    "decisions": [],
+    "crossQuestHooks": [],
+    "compatibility": "_codex is design metadata, not an executable trigger. Keep all original IDs, trigger shapes, rewards, and existing save compatibility. Add runtime support only after implementing the documented systems."
+  }
+}
