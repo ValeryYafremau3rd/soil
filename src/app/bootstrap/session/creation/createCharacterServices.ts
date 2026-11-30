@@ -77,6 +77,7 @@ export function createCharacterServices({
     perks.clearTimedEffects()
     onWake()
   }, loading)
+  rest.setSurvivalMode(saved?.survivalMode ?? false)
   const sleepState = {
     ...DAYTIME_CONFIG.sleepDeprivation,
     awakePhases: saved?.awakePhases ?? 0,

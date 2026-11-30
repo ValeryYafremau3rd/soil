@@ -23,7 +23,8 @@
   "npc": {
     "type": "stranger",
     "x": 210,
-    "scale": 1
+    "scale": 1,
+    "facing": "right"
   },
   "order": 2
 }

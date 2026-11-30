@@ -37,6 +37,7 @@ export interface TravelLocation {
     x: number
   }
   npc?: {
+    facing?: 'left' | 'right'
     type: string
     x: number
     enabled?: boolean

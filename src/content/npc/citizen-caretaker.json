@@ -71,22 +71,26 @@
   "schedule": {
     "morning": {
       "locationId": "living-district",
-      "x": 800
+      "x": 800,
+      "facing": "right"
     },
     "afternoon": {
       "locationId": "factory",
-      "x": 800
+      "x": 800,
+      "facing": "right"
     },
     "evening": {
       "locationId": "center",
-      "x": 800
+      "x": 800,
+      "facing": "right"
     },
     "night": {
       "locationId": "living-district",
       "buildingId": "apartments",
       "scale": 0.8,
       "roomId": "apartment-42",
-      "x": 306
+      "x": 306,
+      "facing": "left"
     }
   },
   "_codex": {

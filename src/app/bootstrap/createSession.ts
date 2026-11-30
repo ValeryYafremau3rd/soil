@@ -110,7 +110,7 @@ export function createSession(
     new StoryInteractions(storyConfig, quests, dialogue, messages.show))
   // Keep writing behind the sleep callback; consumers receive only OptionsController actions.
   const sessionOptions = createSessionOptions({
-    options, references, saved,
+    options, references, saved, rest,
     getCharacter: () => character,
     getDifficulty: () => difficulty,
     selectDifficulty: id => { difficulty = difficultyRules(id) },

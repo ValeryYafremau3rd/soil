@@ -36,11 +36,11 @@ test('a missing phase or schedule uses the original location placement', () => {
   delete npcs.bartender
   delete npcs.stranger.schedule.afternoon
   assert.deepEqual(resolveNpcPlacements(npcs, locations, 'living-district', 'afternoon'),
-    [{ type: 'stranger', x: 210, scale: 1 }])
+    [{ type: 'stranger', x: 210, scale: 1, facing: 'right' }])
   assert.deepEqual(resolveNpcPlacements(npcs, locations, 'center', 'afternoon'), [])
   delete npcs.worker.schedule
   assert.deepEqual(resolveNpcPlacements(npcs, locations, 'factory', 'night'),
-    [{ type: 'worker', x: 1196, scale: 1 }])
+    [{ type: 'worker', x: 1196, scale: 1, facing: 'right' }])
 })
 
 test('a disabled phase hides its NPC and disabling the home placement disables its schedule', () => {
@@ -58,7 +58,8 @@ test('multiple NPCs can share a district; phase scale overrides the home placeme
   locations[0].npc.scale = 1.4
   npcs.worker.schedule.morning = { locationId: 'living-district', x: 720, scale: 0.8 }
   assert.deepEqual(resolveNpcPlacements(npcs, locations, 'living-district', 'morning'), [
-    { type: 'stranger', x: 210, scale: 1.4 }, { type: 'worker', x: 720, scale: 0.8 },
+    { type: 'stranger', x: 210, scale: 1.4, facing: 'right' },
+    { type: 'worker', x: 720, scale: 0.8, facing: 'right' },
   ])
   delete locations[0].npc
   assert.ok(resolveNpcPlacements(npcs, locations, 'living-district', 'morning').some(npc => npc.type === 'stranger'))

@@ -23,7 +23,8 @@
   "npc": {
     "type": "worker",
     "x": 1196,
-    "scale": 1
+    "scale": 1,
+    "facing": "right"
   },
   "order": 1
 }

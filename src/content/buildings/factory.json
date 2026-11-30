@@ -55,18 +55,6 @@
                                      "left":  40,
                                      "right":  1955,
                                      "ceiling":  180
-                                 },
-                                 {
-                                     "y":  203,
-                                     "left":  45,
-                                     "right":  660,
-                                     "ceiling":  70
-                                 },
-                                 {
-                                     "y":  203,
-                                     "left":  1330,
-                                     "right":  1850,
-                                     "ceiling":  70
                                  }
                              ]
               },
@@ -75,22 +63,6 @@
                       180,
                       994
                   ],
-    "stairs":  [
-                   {
-                       "toFloor":  1,
-                       "toX":  155,
-                       "fromFloor":  0,
-                       "fromX":  155,
-                       "landingX":  155
-                   },
-                   {
-                       "toFloor":  2,
-                       "toX":  1610,
-                       "fromFloor":  0,
-                       "fromX":  1485,
-                       "landingX":  1548
-                   }
-               ],
     "stairX":  155,
     "stairLandingX":  155,
     "interactionRadius":  38,

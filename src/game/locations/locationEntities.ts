@@ -78,7 +78,9 @@ export function createLocationNpcs(
 
     const npc = new DialogueNpc(
       scene,
-      { ...definition, scale },
+      // Authored civilian sheets face right; preserve legacy flipX when facing is omitted.
+      { ...definition, scale,
+        flipX: placement.facing ? placement.facing === 'left' : definition.flipX },
       x,
       y,
       dialogue,

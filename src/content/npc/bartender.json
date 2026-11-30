@@ -73,26 +73,30 @@
       "locationId": "center",
       "buildingId": "center-bar",
       "scale": 0.8,
-      "x": 280
+      "x": 280,
+      "facing": "right"
     },
     "afternoon": {
       "locationId": "center",
       "buildingId": "center-bar",
       "scale": 0.8,
-      "x": 280
+      "x": 280,
+      "facing": "right"
     },
     "evening": {
       "locationId": "center",
       "buildingId": "center-bar",
       "scale": 0.8,
-      "x": 280
+      "x": 280,
+      "facing": "right"
     },
     "night": {
       "locationId": "living-district",
       "buildingId": "apartments",
       "scale": 0.8,
       "roomId": "apartment-51",
-      "x": 187
+      "x": 187,
+      "facing": "right"
     }
   },
   "_codex": {

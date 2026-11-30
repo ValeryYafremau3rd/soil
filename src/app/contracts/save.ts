@@ -53,6 +53,7 @@ export interface SaveGame {
   savedAt: string
   classId: string
   difficultyId: string
+  survivalMode?: boolean
   daytime: DayTimeSnapshot
   status: StatusSnapshot
   inventory: SavedInventory
@@ -84,6 +85,15 @@ export interface SaveStorage {
  * Typed options actions and queries exposed across application layers.
  */
 export interface OptionsController {
+  /** @returns {boolean} Whether resting resource recovery is disabled. */
+  getSurvivalMode(): boolean
+  /**
+   * Apply reload-requiring gameplay settings together.
+   * @param {string} id - Authored difficulty identifier.
+   * @param {boolean} survivalMode - Whether resting resource recovery is disabled.
+   * @returns {void} Reloads once while preserving current progress.
+   */
+  changeGameplaySettings(id: string, survivalMode: boolean): void
   getDifficulty(): string
   changeDifficulty(id: string): void
   load(): void

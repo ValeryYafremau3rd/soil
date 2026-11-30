@@ -66,22 +66,26 @@
   "schedule": {
     "morning": {
       "locationId": "factory",
-      "x": 1196
+      "x": 1196,
+      "facing": "right"
     },
     "afternoon": {
       "locationId": "factory",
-      "x": 1020
+      "x": 1020,
+      "facing": "right"
     },
     "evening": {
       "locationId": "center",
-      "x": 1000
+      "x": 1000,
+      "facing": "right"
     },
     "night": {
       "locationId": "living-district",
       "buildingId": "apartments",
       "scale": 0.8,
       "roomId": "apartment-31",
-      "x": 187
+      "x": 187,
+      "facing": "right"
     }
   },
   "frameSize": {

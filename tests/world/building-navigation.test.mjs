@@ -78,7 +78,7 @@ test('factory crops isolate the full-width exterior and interior in the replacem
     assert.ok(floor.y <= inner.height)
     assert.ok(floor.right <= inner.width)
   }
-  assert.equal(stairRoute(FACTORY.stairs, 2, 1, 1610, 38), undefined)
+  assert.equal(stairRoute(FACTORY.stairs ?? [], 2, 1, 1610, 38), undefined)
 })
 
 test('factory exit, stair landings, and indoor interactions stay within the recalculated floors', () => {
@@ -89,7 +89,7 @@ test('factory exit, stair landings, and indoor interactions stay within the reca
   const left = instance.entranceX - FACTORY.entranceX * scale
   assert.ok(FACTORY.entranceX > FACTORY.inner.floors[0].left)
   assert.ok(FACTORY.entranceX < FACTORY.inner.floors[0].right)
-  for (const stair of FACTORY.stairs) {
+  for (const stair of FACTORY.stairs ?? []) {
     const from = FACTORY.inner.floors[stair.fromFloor], to = FACTORY.inner.floors[stair.toFloor]
     assert.ok(from.left < stair.fromX && stair.fromX < from.right)
     assert.ok(to.left < stair.toX && stair.toX < to.right)
@@ -108,16 +108,12 @@ test('factory floor clearance preserves the outdoor hero scale', () => {
   assert.ok(minimumClearance >= data.hero.settings.frameHeight * data.hero.settings.scale + data.settings.interaction.interiorHeadroom)
 })
 
-test('factory ladder and right stairs reach separate catwalks and return to the ground', () => {
-  assert.equal(stairRoute(FACTORY.stairs, 0, 1, 155, 38)?.targetFloor, 1)
-  assert.equal(stairRoute(FACTORY.stairs, 1, -1, 155, 38)?.targetFloor, 0)
-  assert.equal(stairRoute(FACTORY.stairs, 1, 1, 155, 38), undefined)
-  assert.equal(stairRoute(FACTORY.stairs, 0, 1, 1485, 38)?.targetFloor, 2)
-  assert.equal(stairRoute(FACTORY.stairs, 2, -1, 1610, 38)?.toX, 1485)
-  assert.equal(stairRoute(FACTORY.stairs, 2, -1, 155, 38), undefined)
-  assert.equal(stairRoute(FACTORY.stairs, 0, 1, 800, 38), undefined)
-  assert.equal(stairRoute(FACTORY.stairs, 0, 0, 100, 38), undefined)
-  assert.equal(stairRoute(FACTORY.stairs, 2, 1, 1610, 38), undefined)
+test('factory keeps only the ground floor with no routes to upper catwalks', () => {
+  assert.equal(FACTORY.inner.floors.length, 1)
+  for (const x of [155, 1485, 1610]) {
+    assert.equal(stairRoute(FACTORY.stairs ?? [], 0, 1, x, 38), undefined)
+    assert.equal(stairRoute(FACTORY.stairs ?? [], 0, -1, x, 38), undefined)
+  }
 })
 
 test('factory door and stair configuration rejects unreachable doors, floors, and invalid endpoints', () => {
@@ -125,10 +121,12 @@ test('factory door and stair configuration rejects unreachable doors, floors, an
     building => { building.entrances = [994, 994] },
     building => { building.entrances = [180] },
     building => { building.entrances.push(9999) },
-    building => { building.stairs.find(stair => stair.toFloor === 2).toFloor = 99 },
-    building => { building.stairs.find(stair => stair.toFloor === 2).toX = 100 },
-    building => { building.stairs.find(stair => stair.toFloor === 2).fromFloor = 2 },
-    building => { building.stairs.pop() },
+    building => { building.stairs = [{
+      fromFloor: 0, toFloor: 99, fromX: 155, toX: 155, landingX: 155,
+    }] },
+    building => { building.stairs = [{
+      fromFloor: 0, toFloor: 0, fromX: 155, toX: 155, landingX: 155,
+    }] },
   ]) {
     const { data, sources } = catalogue()
     mutate(data.buildings.factory)

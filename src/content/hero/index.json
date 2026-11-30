@@ -27,8 +27,8 @@
     "maxDeltaMs": 50,
     "jumpHeight": 60,
     "energyCosts": {
-      "jump": 1,
-      "perPixel": 0.005
+      "jump": 0.5,
+      "perPixel": 0.0025
     },
     "frameWidth": 192,
     "frameHeight": 140,

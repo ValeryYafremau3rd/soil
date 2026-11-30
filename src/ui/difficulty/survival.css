@@ -1,0 +1,17 @@
+.difficulty-selection .survival-toggle,
+.options-dialog .survival-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.survival-toggle input {
+  accent-color: var(--paper-red);
+}
+
+.survival-toggle small {
+  color: var(--paper-muted);
+  line-height: 1.5;
+}

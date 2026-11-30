@@ -41,19 +41,16 @@ function LockpickingPuzzle({ lockpicking, puzzle }: {
   const duration = Math.max(1, (puzzle.deadline ?? started) - started)
   const sum = puzzle.numbers.reduce((total, value) => total + value, 0)
 
-  return <Modal title={config.title} onClose={lockpicking.close} className="lock-modal">
+  return <Modal title={config.title} onClose={lockpicking.close}
+    className="dossier-modal lock-modal">
     <div className="lock-workbench" onKeyDown={onKeyDown}>
       <header className="lock-heading">
-        <span className="lock-eyebrow">Lockpicking / {puzzle.name}</span>
-        <h3>Find the combination</h3>
+        <h3>{puzzle.name}</h3>
         <p>{config.instructions}</p>
-        <button className="lock-close" type="button" aria-label="Close lockpicking"
-          onClick={lockpicking.close}>×</button>
       </header>
       <div className="lock-mechanism">
         <div className="lock-shackle" aria-hidden="true" />
         <div className="lock-body">
-          <span className="lock-engraving" aria-hidden="true">SECURITY · SERIES III</span>
           <div className="lock-target">Target sum <strong>{puzzle.target}</strong></div>
           <div className="lock-dial-bank" role="group" aria-label="Combination wheels">
             {puzzle.numbers.map((value, index) => <LockNumberWheel key={index}
@@ -65,8 +62,6 @@ function LockpickingPuzzle({ lockpicking, puzzle }: {
             <span>Current sum <strong>{sum}</strong></span>
             <span>{sum === puzzle.target ? 'Aligned — try the lock' : 'Turn to align'}</span>
           </div>
-          <i className="lock-rivet lock-rivet--left" aria-hidden="true" />
-          <i className="lock-rivet lock-rivet--right" aria-hidden="true" />
         </div>
       </div>
       {puzzle.deadline !== null && <>
@@ -75,7 +70,8 @@ function LockpickingPuzzle({ lockpicking, puzzle }: {
         <progress className="lock-timer" aria-label="Lockpicking time remaining"
           value={remaining} max={duration} />
       </>}
-      <button className="lock-submit" type="button" onClick={lockpicking.submit}>{config.submitLabel}</button>
+      <button className="ui-button lock-submit" type="button"
+        onClick={lockpicking.submit}>{config.submitLabel}</button>
       <p className="lock-controls">{config.controls}</p>
     </div>
   </Modal>

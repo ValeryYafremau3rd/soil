@@ -29,6 +29,8 @@ export interface SessionOptions {
 
 /** Snapshot readers required to capture a coherent save on demand. */
 interface SaveSetup {
+  rest: Pick<import('../../../services/world/RestService').RestService,
+    'getSurvivalMode' | 'setSurvivalMode'>
   story: import('../../../contracts/world/story').StoryController
   options: SessionOptions
   references: ReturnType<typeof createSaveReferences>
@@ -58,7 +60,7 @@ interface SaveSetup {
 export function createSessionOptions({
   options, references, saved, getCharacter, getDifficulty, selectDifficulty, getAwakePhases,
   status, travel, daytime, inventory, quests, statistics, perks, notes,
-  dialogue, lockpicking, messages, story,
+  dialogue, lockpicking, messages, story, rest,
 }: SaveSetup): OptionsService {
   return new OptionsService(
     options.storage ?? gameSaveStorage,
@@ -75,6 +77,7 @@ export function createSessionOptions({
         savedAt: new Date().toISOString(),
         classId: character.classId,
         difficultyId: difficulty.id,
+        survivalMode: rest.getSurvivalMode(),
         daytime: daytime.getSnapshot(),
         status: status.getSnapshot(),
         inventory: inventory.saveState(),
@@ -105,6 +108,7 @@ export function createSessionOptions({
       ids: DIFFICULTIES.presets.map(preset => preset.id),
       getId: () => getDifficulty().id,
       select: selectDifficulty,
-    }
+    },
+    { get: rest.getSurvivalMode, select: rest.setSurvivalMode }
   )
 }

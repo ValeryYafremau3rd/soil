@@ -1,4 +1,4 @@
-import { array, boolean, number, object, optional, text } from '../../schema.ts'
+import { array, boolean, choice, number, object, optional, text } from '../../schema.ts'
 import { integer, positive } from '../common.ts'
 export const locationsSchema = array(
   object({
@@ -25,7 +25,10 @@ export const locationsSchema = array(
       enabled: optional(boolean),
       scale: optional(positive)
     })),
-    npc: optional(object({ type: text, x: number(), enabled: optional(boolean), scale: optional(positive) })),
+    npc: optional(object({
+      type: text, x: number(), enabled: optional(boolean), scale: optional(positive),
+      facing: optional(choice('left', 'right')),
+    })),
   }),
   true
 )

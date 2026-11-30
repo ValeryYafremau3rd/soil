@@ -44,6 +44,7 @@ export class LocationWorld {
   private readonly busStop: BusStop
   private npcs: readonly DialogueNpc[]
   private readonly daytimeTint: Phaser.GameObjects.Rectangle
+  private readonly interiorShade: Phaser.GameObjects.Rectangle
   private readonly containers: ContainerManager
   private readonly taskboards: TaskboardManager
   private readonly boundaryTravel: BoundaryTravel
@@ -116,6 +117,9 @@ export class LocationWorld {
     this.boundaryTravel = new BoundaryTravel(services.travel)
     const { width, groundY, height } = createWorldBackdrop(scene, location)
     this.width = width
+    const shade = GAME_SETTINGS.interiorShade
+    this.interiorShade = scene.add.rectangle(0, 0, width, height, shade.color, shade.alpha)
+      .setOrigin(0).setDepth(WORLD_LAYERS.interiorShade).setVisible(false)
     this.groundY = groundY
     const entities = createLocationEntities(
       scene,
@@ -347,8 +351,11 @@ export class LocationWorld {
     }
 
     this.busStop.sprite.setVisible(!this.buildings.isInside)
-    // Keep outdoor lighting behind the occupied interior instead of darkening the street.
-    this.daytimeTint.setDepth(this.buildings.isInside ? WORLD_LAYERS.interiorShade : WORLD_LAYERS.daytimeTint)
+    this.interiorShade.setVisible(this.buildings.isInside)
+    // Apply daytime color before the black exterior shade, below the occupied interior.
+    this.daytimeTint.setDepth(
+      this.buildings.isInside ? WORLD_LAYERS.outdoors : WORLD_LAYERS.daytimeTint
+    )
 
     for (const npc of this.npcs) npc.setContext(this.buildings.activeId, this.buildings.activeRoomId)
 

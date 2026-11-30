@@ -6,6 +6,7 @@ import type { NpcDefinition } from '../../../content/runtime/types'
  * NPC placement after schedule and location defaults have been applied.
  */
 export interface ResolvedNpcPlacement {
+  facing?: 'left' | 'right'
   type: string
   x: number
   scale: number
@@ -37,9 +38,11 @@ export function resolveNpcPlacements(
     if (scheduled) {
       const home = homes[0]?.npc
       if (home?.enabled === false || scheduled.enabled === false || scheduled.locationId !== locationId) return []
+      const facing = scheduled.facing ?? home?.facing
 
       return [{
         type, x: scheduled.x, scale: scheduled.scale ?? home?.scale ?? 1,
+        ...(facing ? { facing } : {}),
         ...(scheduled.buildingId ? { buildingId: scheduled.buildingId } : {}),
         ...(scheduled.roomId ? { roomId: scheduled.roomId } : {}),
         ...(scheduled.floor !== undefined ? { floor: scheduled.floor } : {}),
@@ -47,6 +50,9 @@ export function resolveNpcPlacements(
     }
 
     return homes.filter(location => location.id === locationId && location.npc?.enabled !== false)
-      .map(location => ({ type, x: location.npc!.x, scale: location.npc!.scale ?? 1 }))
+      .map(location => ({
+        type, x: location.npc!.x, scale: location.npc!.scale ?? 1,
+        ...(location.npc!.facing ? { facing: location.npc!.facing } : {}),
+      }))
   })
 }

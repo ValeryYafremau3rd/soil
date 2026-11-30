@@ -4,7 +4,26 @@ import { DayTimeService } from '../../../src/app/services/world/DayTimeService.t
 import { RestService } from '../../../src/app/services/world/RestService.ts'
 import { StatusService } from '../../../src/app/services/character/StatusService.ts'
 
-test('sleep restores percentages of each vital limit for every selected tick', () => {
+test('normal mode restores configured recovery and survival mode can be disabled again', () => {
+  const status = new StatusService([
+    { id: 'health', value: 20, max: 200 },
+    { id: 'energy', value: 0, max: 80 },
+    { id: 'sanity', value: 10, max: 150 },
+  ])
+  const rest = new RestService(new DayTimeService(1, 'night'), status)
+  assert.equal(rest.getSurvivalMode(), false)
+  assert.deepEqual(rest.getRecovery('sleep'), { health: 20, energy: 40, sanity: 15 })
+  rest.open('rest', 'Bench'); rest.confirm()
+  assert.equal(status.getSnapshot().energy, 15)
+  rest.setSurvivalMode(true)
+  rest.open('sleep', 'Bed'); rest.confirm(4)
+  assert.deepEqual(status.getSnapshot(), { health: 20, energy: 15, sanity: 10 })
+  rest.setSurvivalMode(false)
+  rest.open('sleep', 'Bed'); rest.confirm(2)
+  assert.deepEqual(status.getSnapshot(), { health: 60, energy: 80, sanity: 40 })
+})
+
+test('survival sleep restores no resources for any selected duration or vital limit', () => {
   for (const phases of [1, 2, 3, 4]) {
     const status = new StatusService([
       { id: 'health', value: 20, max: 200 },
@@ -12,13 +31,14 @@ test('sleep restores percentages of each vital limit for every selected tick', (
       { id: 'sanity', value: 10, max: 150 },
     ])
     const rest = new RestService(new DayTimeService(1, 'night'), status)
-    assert.deepEqual(rest.getRecovery('sleep'), { health: 20, energy: 40, sanity: 15 })
+    rest.setSurvivalMode(true)
+    assert.deepEqual(rest.getRecovery('sleep'), { health: 0, energy: 0, sanity: 0 })
     rest.open('sleep', 'Bed'); rest.confirm(phases)
     assert.deepEqual(status.getSnapshot(), {
-      health: 20 + 20 * phases, energy: Math.min(80, 40 * phases), sanity: 10 + 15 * phases,
+      health: 20, energy: 0, sanity: 10,
     })
     rest.confirm(phases)
-    assert.equal(status.getSnapshot().health, 20 + 20 * phases)
+    assert.equal(status.getSnapshot().health, 20)
   }
 })
 

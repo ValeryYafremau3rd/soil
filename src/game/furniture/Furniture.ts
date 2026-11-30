@@ -57,7 +57,10 @@ export class Furniture extends InteractiveObject {
   override canInteractWith(hero: Hero): boolean {
     if (this.definition.action === 'none') return false
 
-    if (hero.hiddenObjectId) return this.sprite.visible && hero.hiddenObjectId === this.placement.id
+    if (hero.hiddenObjectId) {
+      return this.sprite.visible
+        && hero.hiddenObjectId === this.placement.id
+    }
 
     return super.canInteractWith(hero)
   }

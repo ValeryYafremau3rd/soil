@@ -14,6 +14,29 @@ export class OptionsService implements OptionsController {
   private readonly notify: (text: string) => void
   private position: PlayerPosition | null = null
   private loadedPosition: PlayerPosition | null
+  private readonly survival?: { get: () => boolean; select: (enabled: boolean) => void }
+
+  /** @returns {boolean} Current survival selection; legacy sessions default to disabled. */
+  getSurvivalMode = (): boolean => this.survival?.get() ?? false
+
+  /**
+   * Apply difficulty and survival changes through a single session reload.
+   * @param {string} id - Valid authored difficulty identifier.
+   * @param {boolean} survivalMode - Whether resting recovery is disabled.
+   * @returns {void} Preserves progress and leaves the stored checkpoint untouched.
+   */
+  changeGameplaySettings = (id: string, survivalMode: boolean): void => {
+    if (!this.difficulty?.ids.includes(id) || !this.survival) return
+    if (id === this.getDifficulty() && survivalMode === this.getSurvivalMode()) return
+
+    if (!this.position) {
+      this.difficulty.select(id)
+      this.survival.select(survivalMode)
+      return
+    }
+    const save = this.capture(this.position)
+    if (save) this.onLoad(this.validate({ ...save, difficultyId: id, survivalMode }))
+  }
   private readonly difficulty?: {
     ids: readonly string[]
     getId: () => string
@@ -56,6 +79,7 @@ export class OptionsService implements OptionsController {
    * @param {PlayerPosition | null} loadedPosition - The loaded position supplied to this operation.
    * @param {() => void} onExit - The on exit supplied to this operation.
    * @param {object} difficulty - Optional authored choices and pending setup accessors.
+   * @param {object} survival - Optional survival selection readers and pending setup action.
    * @returns {OptionsService} The initialized instance.
    */
   constructor(
@@ -71,9 +95,11 @@ export class OptionsService implements OptionsController {
       ids: readonly string[]
       getId: () => string
       select: (id: string) => void
-    }
+    },
+    survival?: { get: () => boolean; select: (enabled: boolean) => void }
   ) {
     this.storage = storage
+    this.survival = survival
     this.difficulty = difficulty
     this.capture = capture
     this.validate = validate

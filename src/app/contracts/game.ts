@@ -38,7 +38,7 @@ export interface GameServices {
   readonly character: Character | null
   readonly difficulty: DifficultyRules
   status: StatusController
-  chooseClass(classId: string, difficultyId?: string): void
+  chooseClass(classId: string, difficultyId?: string, survivalMode?: boolean): void
   rest: RestController
   daytime: DayTimeController
   travel: TravelController

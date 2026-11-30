@@ -1,0 +1,54 @@
+.lock-wheel { min-width: 0; flex: 1; max-width: 67px; }
+.lock-wheel .lock-wheel__turn {
+  display: block;
+  width: 100%;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #302b20;
+  font-size: 18px;
+  cursor: pointer;
+}
+.lock-wheel .lock-wheel__turn:hover { background: #514b3922; }
+.lock-wheel__window {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 108px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #61583f;
+  border-radius: 1px;
+  background: #dfd4b6;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.lock-wheel__reel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #746a52;
+}
+.lock-wheel__reel > * {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  font: bold 25px/34px 'Courier New', monospace;
+}
+.lock-wheel__reel strong {
+  border-block: 1px solid #61583f;
+  box-sizing: border-box;
+  color: #302b20;
+  background: #eee0bd;
+  font-size: 32px;
+}
+.lock-wheel.is-selected .lock-wheel__window {
+  border-color: #873e30;
+}
+.lock-wheel__window:focus-visible {
+  outline: 2px solid #873e30;
+  outline-offset: 2px;
+}

@@ -74,22 +74,26 @@
       "buildingId": "center-shop",
       "scale": 0.8,
       "floor": 0,
-      "x": 700
+      "x": 700,
+      "facing": "left"
     },
     "afternoon": {
       "locationId": "factory",
-      "x": 1500
+      "x": 1500,
+      "facing": "left"
     },
     "evening": {
       "locationId": "living-district",
-      "x": 1000
+      "x": 1000,
+      "facing": "right"
     },
     "night": {
       "locationId": "living-district",
       "buildingId": "apartments",
       "scale": 0.8,
       "roomId": "apartment-32",
-      "x": 306
+      "x": 306,
+      "facing": "left"
     }
   },
   "_codex": {

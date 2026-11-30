@@ -172,11 +172,15 @@ function GameSession({ onRestart, onLoad, saved, showStartMenu, backgroundProgre
       : character && !ended && <LocationLoading loading={services.loading}
         daytime={services.daytime} startup={!worldReady} />}
     {!startMenuOpen && !character && !pendingClass && <ClassSelection onSelect={setPendingClass} />}
-    {!character && pendingClass && <DifficultySelection initialId={services.options.getDifficulty()} classId={pendingClass} onBack={() => setPendingClass(null)} onSelect={difficultyId => {
-      services.chooseClass(pendingClass, difficultyId)
-      setCharacter(services.character)
-      setPendingClass(null)
-    }} />}
+    {!character && pendingClass && <DifficultySelection
+      initialId={services.options.getDifficulty()}
+      initialSurvivalMode={services.options.getSurvivalMode()}
+      classId={pendingClass} onBack={() => setPendingClass(null)}
+      onSelect={(difficultyId, survivalMode) => {
+        services.chooseClass(pendingClass, difficultyId, survivalMode)
+        setCharacter(services.character)
+        setPendingClass(null)
+      }} />}
     {dead && deathReady && <DeathScreen onNewGame={services.options.restart} onLastSave={services.options.load} messages={services.messages} />}
     {character && !dead && !ended && <>
       <GameMessages messages={services.messages} />

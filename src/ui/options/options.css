@@ -9,6 +9,8 @@
 }
 .options-dialog::backdrop { background: #0d101a99; }
 .options-dialog .ui-panel { overflow: auto; }
+.reload-settings-dialog .ui-panel { height: auto; }
+.ui-modal.dossier-modal.reload-settings-dialog { height: fit-content; }
 .options-dialog label {
   display: flex;
   align-items: center;

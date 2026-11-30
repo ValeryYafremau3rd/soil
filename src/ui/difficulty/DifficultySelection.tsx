@@ -12,22 +12,26 @@ import { resolveSkillEffects } from '../../domain/skills/effects'
 import { scaleRecovery } from '../../domain/character/difficulty'
 import { attributeVitals } from '../../domain/skills/vitals'
 import { conditionedCharacter } from '../../domain/skills/condition'
+import { SurvivalToggle } from './SurvivalToggle'
 import '../components/controls/components.css'
 import '../components/modal/dossier.css'
 import './difficulty.css'
 
 /**
- * Perform difficulty selection.
- * @param {{ classId: string onSelect: (difficultyId: string) => void onBack: () => void }} options - The options supplied to this operation.
- * @returns {Element} The result described by the TypeScript return signature.
+ * Preview the new character's difficulty and survival rules before starting play.
+ * @param {object} options - Class, initial settings, selection callback and back action.
+ * @returns {Element} Creation form that submits difficulty and survival mode together.
  */
-export function DifficultySelection({ classId, onSelect, onBack, initialId }: {
+export function DifficultySelection({ classId, onSelect, onBack, initialId,
+  initialSurvivalMode = false }: {
+  initialSurvivalMode?: boolean
   initialId?: string
   classId: string
-  onSelect: (difficultyId: string) => void
+  onSelect: (difficultyId: string, survivalMode: boolean) => void
   onBack: () => void
 }) {
   const [difficultyId, setDifficultyId] = useState(initialId ?? DIFFICULTIES.defaultId)
+  const [survivalMode, setSurvivalMode] = useState(initialSurvivalMode)
   const ref = useModalDialog()
   const submitted = useRef(false)
   const rules = difficultyRules(difficultyId)
@@ -82,7 +86,7 @@ export function DifficultySelection({ classId, onSelect, onBack, initialId }: {
       if (submitted.current) return
 
       submitted.current = true
-      onSelect(difficultyId)
+      onSelect(difficultyId, survivalMode)
     }}>
       <header><h1 id="difficulty-title">Choose difficulty</h1><p>{className} · Select the challenge for your new character.</p></header>
       <fieldset>
@@ -95,11 +99,16 @@ export function DifficultySelection({ classId, onSelect, onBack, initialId }: {
           </label>)}
         </div>
       </fieldset>
+      <SurvivalToggle checked={survivalMode} onChange={setSurvivalMode} />
       <div className="difficulty-preview" aria-live="polite">
         <p>Starting: {stats.map(stat => `${stat.value} ${VITAL_LABELS[stat.id]}`).join(' · ')}</p>
         <p>Maximum: {stats.map(stat => `${stat.max} ${VITAL_LABELS[stat.id]}`).join(' · ')}</p>
         <p>Melee {Math.round(rules.hero.meleeDamage * effects.meleeDamage)} · Shooting {Math.round(rules.hero.shotDamage * effects.rangedDamage)}</p>
-        <p>Rest +{scaleRecovery(rules.recovery.rest, effects.recovery).health} Health · Sleep +{scaleRecovery(rules.recovery.sleep, effects.recovery).health} Health</p>
+        {survivalMode ? <p>Rest and sleep restore no resources.</p> : <p>
+          Rest +{scaleRecovery(rules.recovery.rest, effects.recovery).energy} Energy ·
+          Sleep +{scaleRecovery(rules.recovery.sleep, effects.recovery).health}% Health
+          per period
+        </p>}
       </div>
       <footer><Button variant="secondary" onClick={onBack}>Back to classes</Button><Button type="submit">Start game</Button></footer>
     </form>

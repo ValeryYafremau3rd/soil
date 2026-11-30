@@ -101,6 +101,7 @@ export const npcFields = {
   death: optional(walkAnimation),
   schedule: optional(object(Object.fromEntries(DAY_PHASES.map(phase => [phase, optional(object({
     locationId: text, x: number(0), scale: optional(positive), enabled: optional(boolean),
+    facing: optional(choice('left', 'right')),
     buildingId: optional(text), roomId: optional(text), floor: optional(integer),
   }))])))),
 }

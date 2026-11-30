@@ -333,6 +333,7 @@ export interface PatrolConfiguration {
  * NPC placement selected for a district and daytime phase.
  */
 export interface NpcSchedulePosition {
+  facing?: 'left' | 'right'
   locationId: string
   x: number
   buildingId?: string

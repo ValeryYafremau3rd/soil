@@ -18,6 +18,16 @@ import { roomContainerPlacements } from '../../src/app/content/assembly/location
 import { validateSave } from '../../src/app/persistence/validateSave.ts'
 import { GAME_VERSION, SaveCompatibilityError } from '../../src/app/version.ts'
 
+test('survival selection round-trips and legacy saves allow the missing field', () => {
+  const { save, references } = setup()
+  for (const survivalMode of [true, false]) {
+    assert.equal(validateSave({ ...save, survivalMode }, references).survivalMode, survivalMode)
+  }
+  delete save.survivalMode
+  assert.equal(validateSave(save, references).survivalMode, undefined)
+  assert.throws(() => validateSave({ ...save, survivalMode: 'true' }, references), /survivalMode/)
+})
+
 test('retired strap quest progress is removed without changing rewards or other progress', () => {
   for (const stageIndex of [0, 1, 2, 3]) {
     const { save, references } = setup()

@@ -5,7 +5,7 @@ import { StatusService } from '../../../src/app/services/character/StatusService
 import { drainStatusWithTime } from '../../../src/app/services/character/drainStatusWithTime.ts'
 import { content } from '../../helpers/content.mjs'
 
-test('each elapsed phase charges five percent of current limits, including rollover', () => {
+test('elapsed phases charge 2.5% Energy and 5% Sanity, including rollover', () => {
   const time = new DayTimeService(1, 'evening')
   const status = new StatusService([
     { id: 'health', value: 100, max: 100 },
@@ -15,15 +15,15 @@ test('each elapsed phase charges five percent of current limits, including rollo
   const stop = drainStatusWithTime(time, status, content().daytime.statCostsPerPhase)
   assert.equal(status.getSnapshot().energy, 200, 'subscribing charges nothing')
   time.advance()
-  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 190, sanity: 142.5 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 195, sanity: 142.5 })
   time.nextMorning()
   assert.equal(time.getSnapshot().day, 2)
-  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 180, sanity: 135 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 190, sanity: 135 })
   time.nextMorning()
-  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 140, sanity: 105 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 170, sanity: 105 })
   stop()
   time.advance()
-  assert.equal(status.getSnapshot().energy, 140, 'unsubscribing stops charges')
+  assert.equal(status.getSnapshot().energy, 170, 'unsubscribing stops charges')
 })
 
 test('phase costs use updated limits and rest exempts only Energy', () => {

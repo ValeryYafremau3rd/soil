@@ -67,6 +67,7 @@ export class LootContainer extends Container {
   get platforms() {
     const platform = CONTAINER_TYPES[this.placement.type].platform
 
-    return this.sprite.visible && platform ? worldSurfaces(this.placement.id, this.sprite.getBounds(), [platform]) : []
+    return this.sprite.visible && platform
+      ? worldSurfaces(this.placement.id, this.sprite.getBounds(), [platform]) : []
   }
 }

@@ -1,7 +1,8 @@
-﻿import { useCallback } from 'react'
+import { useCallback } from 'react'
 import type { Ref } from 'react'
 import { rotateLockDigit } from './lockWheelInput'
 import { useLockWheel } from './useLockWheel'
+import './lockWheel.css'
 
 /** One accessible wheel controlled entirely by the lockpicking service. */
 interface LockNumberWheelProps {

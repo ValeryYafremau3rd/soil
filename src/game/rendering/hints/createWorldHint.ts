@@ -133,6 +133,24 @@ export function isSelectedHint(hint: Phaser.GameObjects.Text): boolean {
 }
 
 /**
+ * Select the visible action under a world-space mouse position.
+ * @param {Phaser.Scene} scene - Scene owning the nearby interaction options.
+ * @param {number} x - Pointer horizontal position in world pixels.
+ * @param {number} y - Pointer vertical position in world pixels.
+ * @returns {boolean} Whether a visible activation option was selected.
+ */
+export function selectWorldHintAt(scene: Phaser.Scene, x: number, y: number): boolean {
+  const state = selections.get(scene)
+  const hint = state?.hints.find(option => option.active && option.visible
+    && option.text.startsWith('Enter') && option.getBounds().contains(x, y))
+  if (!state || !hint) return false
+
+  state.selected = hint
+  state.direction = 0
+  return true
+}
+
+/**
  * Queue selection until all nearby prompts have reported their current-frame visibility.
  * @param {Scene} scene - Phaser scene that owns rendering and resources.
  * @param {number} direction - Negative selects the previous action; positive selects the next.

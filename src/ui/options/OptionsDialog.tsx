@@ -3,7 +3,7 @@ import type { OptionsController } from '../../app/contracts/save'
 import { useModalDialog } from '../../platform/ui/hooks/useModalDialog'
 import { Button } from '../components/controls/Button'
 import { menuKeyboard } from '../components/controls/menuKeyboard'
-import { DifficultyControl } from './DifficultyControl'
+import { GameplaySettingsControl } from './gameplay/GameplaySettingsControl'
 import { SoundToggle } from './SoundToggle'
 import '../components/controls/components.css'
 import '../components/modal/dossier.css'
@@ -12,7 +12,7 @@ import './options.css'
 /**
  * Present paper-styled settings above the parent menu with focus capture and restoration.
  * @param {object} props - Audio, session settings and the close action.
- * @returns {ReactElement} Modal sound and difficulty controls.
+ * @returns {ReactElement} Modal sound, difficulty and survival controls.
  */
 export function OptionsDialog({ audio, options, onClose }: {
   audio: AudioController
@@ -38,7 +38,7 @@ export function OptionsDialog({ audio, options, onClose }: {
         event.preventDefault()
         close()
       }
-      menuKeyboard(event, { items: 'button, select' })
+      menuKeyboard(event, { items: 'button, select, input' })
     }}>
     <section className="ui-panel">
       <header className="ui-modal__header">
@@ -48,7 +48,7 @@ export function OptionsDialog({ audio, options, onClose }: {
       </header>
       <div className="options-menu">
         <SoundToggle audio={audio} />
-        <DifficultyControl options={options} />
+        <GameplaySettingsControl options={options} />
         <Button onClick={close}>Back</Button>
       </div>
     </section>

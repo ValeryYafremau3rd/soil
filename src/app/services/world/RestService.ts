@@ -48,6 +48,17 @@ export class RestService extends ObservableStore<RestSnapshot> implements RestCo
   private readonly loading?: LoadingController
   private pending = false
   private restBlocked = false
+  private survivalMode = false
+
+  /** @returns {boolean} Whether rest and sleep resource recovery is disabled. */
+  getSurvivalMode = (): boolean => this.survivalMode
+
+  /**
+   * Select recovery rules without changing resources or time.
+   * @param {boolean} enabled - Whether survival mode disables recovery.
+   * @returns {void} Updates subsequent previews and confirmed actions.
+   */
+  setSurvivalMode = (enabled: boolean): void => { this.survivalMode = enabled }
 
   /**
    * Initialize the RestService instance and its collaborators.
@@ -88,6 +99,8 @@ export class RestService extends ObservableStore<RestSnapshot> implements RestCo
    * @returns {Partial<Record<Vital, number>>} The result described by the TypeScript return signature.
    */
   private baseRecovery = (kind: RestKind): Recovery => {
+    if (this.survivalMode) return { health: 0, energy: 0, sanity: 0 }
+
     const recovery = this.recovery[kind]
     if (kind === 'sleep' && typeof recovery !== 'number') {
       const limits = this.status.getLimits?.() ?? { health: 100, energy: 100, sanity: 100 }

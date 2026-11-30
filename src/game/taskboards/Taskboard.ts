@@ -78,6 +78,7 @@ export class Taskboard extends InteractiveObject {
   get platforms() {
     const platform = TASKBOARD_TYPES[this.placement.type].platform
 
-    return this.sprite.visible && platform ? worldSurfaces(this.placement.id, this.sprite.getBounds(), [platform]) : []
+    return this.sprite.visible && platform
+      ? worldSurfaces(this.placement.id, this.sprite.getBounds(), [platform]) : []
   }
 }

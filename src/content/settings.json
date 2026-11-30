@@ -37,7 +37,7 @@
   "roomShade": { "color": 527380, "alpha": 0.72 },
   "roomExitRadius": 16,
   "interiorShade": {
-    "color": 527380,
+    "color": 0,
     "alpha": 0.65
   },
   "scene": {

@@ -19,9 +19,10 @@ const definitions = [
   { id: 'tool', rarity: 'uncommon' }, { id: 'gem', rarity: 'rare' },
 ]
 
-test('rest restores 15 energy, sleep restores 50; cancel and repeat do nothing', () => {
+test('survival rest and sleep restore no resources; cancel and repeat do nothing', () => {
   const status = new StatusService(halfVitals()), time = new DayTimeService()
   const rest = new RestService(time, status, content().ui.rest.energyRecovery)
+  rest.setSurvivalMode(true)
   rest.open('rest', 'Bench')
   rest.close()
   rest.confirm()
@@ -29,12 +30,12 @@ test('rest restores 15 energy, sleep restores 50; cancel and repeat do nothing',
   rest.open('rest', 'Bench')
   rest.confirm()
   assert.equal(status.getSnapshot().health, 50)
-  assert.equal(status.getSnapshot().energy, 65)
+  assert.equal(status.getSnapshot().energy, 50)
   rest.confirm()
-  assert.equal(status.getSnapshot().energy, 65)
+  assert.equal(status.getSnapshot().energy, 50)
   rest.open('sleep', 'Bed')
   rest.confirm()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 100, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 50, sanity: 50 })
   assert.deepEqual((({ day, phase }) => ({ day, phase }))(time.getSnapshot()), { day: 2, phase: 'morning' })
 })
 

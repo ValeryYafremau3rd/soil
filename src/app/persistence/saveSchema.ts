@@ -16,6 +16,7 @@ export const saveSchema = object({
   savedAt: text,
   classId: text,
   difficultyId: text,
+  survivalMode: optional(boolean),
   daytime: object({
     day: number(1, true, Number.MAX_SAFE_INTEGER),
     phase: choice(...DAY_PHASES),

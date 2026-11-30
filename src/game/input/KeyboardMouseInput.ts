@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import { GAME_SETTINGS } from '../../content/runtime/rules/world'
+import { selectWorldHintAt } from '../rendering/hints/createWorldHint'
 
 /**
  * Mapped gameplay inputs consumed by the game independently of physical keys.
@@ -33,6 +34,7 @@ export class KeyboardMouseInput {
   }
   private readonly arrows?: Record<'left' | 'right' | 'up' | 'down', Phaser.Input.Keyboard.Key>
   private enabled = true
+  private interactionClicked = false
 
   /**
    * Initialize the KeyboardMouseInput instance and its collaborators.
@@ -75,7 +77,33 @@ export class KeyboardMouseInput {
       }
     }
 
+    scene.input.on('pointerdown', this.onPointerDown, this)
+    scene.input.on('pointermove', this.onPointerMove, this)
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroy, this)
+  }
+
+  /**
+   * Queue one activation when the left mouse button hits a nearby action option.
+   * @param {Phaser.Input.Pointer} pointer - Pointer in canvas coordinates.
+   * @returns {void} Leaves execution to the regular gameplay interaction update.
+   */
+  private onPointerDown(pointer: Phaser.Input.Pointer): void {
+    if (!this.enabled || pointer.button !== 0) return
+
+    const point = this.scene.cameras.main.getWorldPoint(pointer.x, pointer.y)
+    this.interactionClicked = selectWorldHintAt(this.scene, point.x, point.y)
+  }
+
+  /**
+   * Highlight the nearby option under the mouse without activating it.
+   * @param {Phaser.Input.Pointer} pointer - Moving pointer in canvas coordinates.
+   * @returns {void} Updates the shared keyboard and mouse option selection.
+   */
+  private onPointerMove(pointer: Phaser.Input.Pointer): void {
+    if (!this.enabled) return
+
+    const point = this.scene.cameras.main.getWorldPoint(pointer.x, pointer.y)
+    selectWorldHintAt(this.scene, point.x, point.y)
   }
 
   /**
@@ -93,11 +121,13 @@ export class KeyboardMouseInput {
       shootPressed: this.keys ? Phaser.Input.Keyboard.JustDown(this.keys.shoot) : false,
       fightHeld: this.keys?.fight.isDown ?? false,
       shootHeld: this.keys?.shoot.isDown ?? false,
-      interactPressed: this.keys ? Phaser.Input.Keyboard.JustDown(this.keys.interact) : false,
+      interactPressed: (this.keys ? Phaser.Input.Keyboard.JustDown(this.keys.interact) : false)
+        || this.interactionClicked,
       stairsDirection: this.keys
         ? Number(Phaser.Input.Keyboard.JustDown(this.keys.up)) - Number(Phaser.Input.Keyboard.JustDown(this.keys.down)) : 0,
     }
 
+    this.interactionClicked = false
     return actions
   }
 
@@ -107,6 +137,7 @@ export class KeyboardMouseInput {
    * @returns {void} Completes the operation without returning a value.
    */
   setEnabled(enabled: boolean): void {
+    if (!enabled) this.interactionClicked = false
     if (this.enabled === enabled) return
 
     this.enabled = enabled
@@ -125,6 +156,8 @@ export class KeyboardMouseInput {
    * @returns {void} Completes the operation without returning a value.
    */
   private destroy(): void {
+    this.scene.input.off('pointerdown', this.onPointerDown, this)
+    this.scene.input.off('pointermove', this.onPointerMove, this)
     if (this.keys) {
       for (const key of new Set([...Object.values(this.keys), ...Object.values(this.arrows ?? {})])) this.scene.input.keyboard?.removeKey(key, true)
     }

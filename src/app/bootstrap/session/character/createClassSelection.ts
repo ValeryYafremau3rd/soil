@@ -48,7 +48,7 @@ export function createClassSelection({
   difficultyId, saved, rest, daytime, status, inventory, perks, dialogue,
   sleepState, definitions,
 }: ClassSelectionSetup): GameServices['chooseClass'] {
-  return (id, selectedDifficulty = difficultyId): void => {
+  return (id, selectedDifficulty = difficultyId, survivalMode = rest.getSurvivalMode()): void => {
     if (getCharacter()) return
 
     const definition = CLASSES.find(entry => entry.id === id)
@@ -57,6 +57,7 @@ export function createClassSelection({
     const difficulty = difficultyRules(selectedDifficulty)
     setDifficulty(difficulty)
     rest.configure(difficulty.recovery)
+    rest.setSurvivalMode(survivalMode)
     drainStatusWithTime(
       daytime,
       status,
