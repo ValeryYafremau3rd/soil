@@ -51,7 +51,7 @@
         },
         {
           "id": "nurse-tablet-offer",
-          "text": "[Medicine] Nadia asked me to bring you a Virostat tablet.",
+          "text": "[Medicine] Nadia asked me to bring you a white tablet.",
           "questId": "nurse-tablet-deliveries",
           "next": "tablet-response"
         },
@@ -175,13 +175,6 @@
           "id": "people-menu",
           "text": "Can you tell me about a specific person?",
           "next": "people-menu"
-        },
-        {
-          "id": "smuggler-weapons",
-          "text": "[Barter] Show me your weapons and ammunition.",
-          "barter": true,
-          "barterId": "merchant:dusan-weapons",
-          "requiresQuest": "smuggler-4"
         }
       ]
     },
@@ -201,7 +194,7 @@
       ]
     },
     "about": {
-      "text": "Mechanic at the factory. Morning and afternoon, that's where you'll find me, patching up machines with scraps. Evenings I'm usually at the bar in Market Square. Nights, I'm supposed to be in apartment 12 in Neighborhood. Supposed to be. And if anyone asks, that's exactly where I am. I make a little moonshine on the side. Better than swallowing whatever the state hands out.",
+      "text": "Mechanic at the factory. Morning and afternoon, that's where you'll find me, patching up machines with scraps. Evenings I'm usually at the bar in Center. Nights, I'm supposed to be in apartment 12 in Living District. Supposed to be. And if anyone asks, that's exactly where I am. I make a little moonshine on the side. Better than swallowing whatever the state hands out.",
       "choices": [
         {
           "id": "back",
@@ -216,7 +209,7 @@
       ]
     },
     "smuggler-1-instructions": {
-      "text": "The flats near the warehouse need heating repairs. A quartermaster owes me a favor. Tonight he'll leave a sealed parcel of parts in a crate beside the Neighborhood warehouse. The militia knows my face. Bring it to the factory ground floor, morning or afternoon. If something's moving out there, leave it. No machine is worth dying for.",
+      "text": "Mechanic by day, smuggler when the wages run out. I trade in parts the administration won't release. A quartermaster is leaving a sealed parcel in a crate beside the Living District barracks tonight. Illegal business stays out of daylight, and the militia knows my face. Bring it to the factory ground floor in the morning or afternoon. Irina needs those heating parts.",
       "choices": [
         {
           "id": "back",
@@ -231,7 +224,7 @@
       ]
     },
     "smuggler-1-thanks": {
-      "text": "Good. Irina might finally get that heating working. Take this for your trouble. The flashlight's one I repaired myself; better than the factory issue. Come to me for tools, supplies or lockpicks. There's something else bothering me about the warehouse stock.",
+      "text": "Good. Irina might get those radiators working. Take your pay and this flashlight; repaired it myself. Twenty years of honest work, and now keeping people warm makes me a criminal. Look at the markings on these parts. Recent manufacture, despite the supposed shortage. I ought to ask my contact where they came from.",
       "choices": [
         {
           "id": "back",
@@ -241,7 +234,7 @@
       ]
     },
     "smuggler-2-instructions": {
-      "text": "Officially we're getting supplies. Our shelves say otherwise. A contact is leaving a sealed transport ledger in a crate near the shop in Market Square tonight. Bring it back unopened; there may be names inside. I thought someone was pocketing the difference. Now I'm not so sure.",
+      "text": "Those heating parts got me thinking. If new stock is reaching the quartermaster, why are our shelves empty? My contact can get a sealed transport ledger into the crate near the shop in Center tonight. Bring it back unopened. There may be names inside. Neither of us wants the militia reading them.",
       "choices": [
         {
           "id": "back",
@@ -256,7 +249,7 @@
       ]
     },
     "smuggler-2-thanks": {
-      "text": "Seal's intact. Good. Take what we agreed on. Those picks are made from spring steel, not easy to come by. If locks give you trouble, I've got pliers and a precision screwdriver, provided you know how to use them. Next job's in the warehouse.",
+      "text": "Seal's intact. Good. Take your pay and these spring-steel picks. We're risking prison for a handful of parts while somebody moves whole truckloads. Viktor says even soldiers complain about shortages. I'll have to compare these equipment numbers with our manuals. Some of them look very odd.",
       "choices": [
         {
           "id": "back",
@@ -266,7 +259,7 @@
       ]
     },
     "smuggler-3-instructions": {
-      "text": "That ledger lists equipment our factory has no use for. There's a precision core in an unlocked crate in the ground-floor warehouse tonight. I need to examine it. The entrance will be locked; bring picks. I sell pliers and precision screwdrivers if you know how to use them. They're watching me. Don't stay until dawn.",
+      "text": "Those ledger numbers don't belong to our production equipment. I need a precision core to understand what they're moving. There's one in an unlocked crate on the warehouse ground floor tonight. The entrance is locked; bring picks. I sell pliers and precision screwdrivers if you know how to use them. They're watching me.",
       "choices": [
         {
           "id": "back",
@@ -281,7 +274,7 @@
       ]
     },
     "smuggler-3-thanks": {
-      "text": "Look at these connections. Nothing like our machinery. I'll need time. Take what we agreed on, and this Triquetra pendant. My mother thought it kept misfortune away. These are my spare keys, building and apartment twelve, Neighborhood. If you need somewhere to hide, you're welcome. One last job, if you're willing.",
+      "text": "These connections aren't like anything we repair. Listen, I've seen something moving between the factory buildings at night. Thought it was a man until it stood up. Viktor believes me; Irina doesn't. I need to ask Viktor what his soldiers have been saying. Take your pay, my mother's pendant and my spare keys to apartment twelve. You've earned a place to hide.",
       "choices": [
         {
           "id": "back",
@@ -291,7 +284,7 @@
       ]
     },
     "smuggler-4-instructions": {
-      "text": "There's a pistol in a locked cache I know about in apartment 11, ground floor, Neighborhood. Wait until nobody is home, then pick the door and open the safe. Take the service pistol; it's yours. The rounds are yours too, if you want them. Only the pistol counts for this job. If you already took it from that safe, it counts even if you equipped it, stored it or no longer carry it. I have tools if you need them. After that, ask me for one crate delivery or apartment tip a day. Finish one before the next. Keep that pistol out of sight.",
+      "text": "That core and the things I've seen make me think the soldiers are frightened too. I don't want another courier disappearing. There's a pistol cache in apartment 11, ground floor, Living District. Go at night, pick the door and safe, take the service pistol and all five rounds. If you've already emptied it, we're square. Afterward, ask me for one crate delivery or apartment tip a day; finish one before the next.",
       "choices": [
         {
           "id": "back",
@@ -524,7 +517,7 @@
       ]
     },
     "ask-about-answer-3": {
-      "text": "Food's scarce, fuel's worse, and the factory barely gets what it needs. But military trucks roll through with sealed crates, night after night. I've seen ammunition boxes and heavy lamps among the loads. What sort of illness needs bullets and floodlights? You tell me.",
+      "text": "Food's scarce, fuel's worse, and the factory barely gets what it needs. But military trucks roll through with sealed crates, night after night. I've seen ammunition boxes and heavy lamps among the loads. What sort of virus needs bullets and floodlights? You tell me.",
       "choices": [
         {
           "id": "ask-more",
@@ -554,7 +547,7 @@
       ]
     },
     "ask-about-answer-5": {
-      "text": "You want to know why the soldiers carry weapons at night? Because they know what's out there. I've seen one of those things take a hit and keep moving. The government calls it the illness, hands out tablets, and sends anyone who talks to the madhouse. Maybe the pills are meant to keep us quiet. Maybe they're testing something on us. I can't prove that part. But I know the creatures are real. Don't repeat that with my name attached.",
+      "text": "You want to know why the soldiers carry weapons at night? Because they know what's out there. I've seen one of those things take a hit and keep moving. The government calls it sickness, hands out tablets, and sends anyone who talks to the madhouse. Maybe the pills are meant to keep us quiet. Maybe they're testing something on us. I can't prove that part. But I know the creatures are real. Don't repeat that with my name attached.",
       "choices": [
         {
           "id": "ask-more",
@@ -659,7 +652,7 @@
       ]
     },
     "people-about-viktor-petrov": {
-      "text": "Viktor's an old friend. Lets me sit at the bar when I can't stand my own thoughts. He still swallows those Virostat tablets. I give him hell for it; he pours me another drink.",
+      "text": "Viktor's an old friend. Lets me sit at the bar when I can't stand my own thoughts. He still swallows those white tablets. I give him hell for it; he pours me another drink.",
       "choices": [
         {
           "id": "ask-another-person",
@@ -719,7 +712,7 @@
       ]
     },
     "story-factory-workshop-ledger": {
-      "text": "These ledger markings match the slip. The main door is restricted, but the maintenance passage is still open. Keep my name out of it if you can.",
+      "text": "The slip and the ledger agree. And after examining that core, I doubt this is ordinary maintenance. The main door is restricted, but the service passage is still open. Look at the reinforced doors inside. I want to know whether they're keeping people out or something in.",
       "choices": [
         {
           "id": "back",
@@ -729,7 +722,7 @@
       ]
     },
     "story-factory-workshop-inspect": {
-      "text": "Use the service route to enter the restricted workshop and inspect reinforced doors.",
+      "text": "Reinforced doors. That's what we need to examine through the service route. I've repaired enough factory doors to know that ordinary machinery doesn't need this sort of protection. Tell Irina what you find, but keep my name out of it if you can.",
       "choices": [
         {
           "id": "back",
@@ -739,7 +732,7 @@
       ]
     },
     "story-factory-missing-worker-dusan": {
-      "text": "That slip is for the sealed workshop. The ledger you brought uses the same routing code. A service passage avoids the main door.",
+      "text": "That maintenance slip carries the same routing code as the ledger you recovered. I thought we were tracing stolen stock. Now a man's missing. The code points to the sealed workshop; there's a service passage around the main door. Don't tell the militia I recognized it.",
       "choices": [
         {
           "id": "back",
@@ -771,19 +764,6 @@
         }
       ],
       "stockTable": "merchant-worker-basic"
-    },
-    {
-      "id": "merchant:dusan-weapons",
-      "name": "Dusan - Weapons",
-      "locationId": "factory",
-      "requiresQuest": "smuggler-4",
-      "items": [
-        {
-          "itemId": "pistol-ammunition",
-          "quantity": 5
-        }
-      ],
-      "stockTable": "merchant-dusan-weapons"
     }
   ]
 }

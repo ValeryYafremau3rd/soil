@@ -35,6 +35,7 @@
     "referenceHeight": 184
   },
   "scale": 1,
+  "interiorScale": 0.9,
   "depth": 6.5,
   "interactionRadius": 65,
   "movement": {

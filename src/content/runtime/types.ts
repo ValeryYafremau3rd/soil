@@ -247,6 +247,8 @@ export interface NpcDefinition {
  * NPC definition extended with patrol movement, combat and corpse drops.
  */
 export interface PatrolDefinition extends NpcDefinition {
+  /** Preferred indoor scale, reduced when necessary to fit room headroom. */
+  interiorScale: number
   corpseLoot?: readonly import('../../domain/combat/patrolCombat').CorpseDrop[]
   kind?: 'human' | 'monster'
   run: {

@@ -678,6 +678,10 @@ At night outdoors, living patrols detect an exposed hero inside the circle defin
 
 Patrol crops use `anchorX`/`anchorY` for a consistent torso and foot position inside `frameSize`. The renderer places every crop on an equally sized canvas so walking, idle and facing changes do not shift the character. Optional per-frame `scale` corrects size differences between rows of the source sheet. Crop anchors are relative to that crop, before its scale is applied.
 
+Patrol types must configure `interiorScale`; indoor monsters use it, capped by available
+room headroom. Human patrols use hero-relative indoor sizing. Octopuses use 0.75 both
+indoors and outdoors.
+
 `movement.speed` is world pixels per second. Walk and pause duration ranges use milliseconds. Adjust the type's `scale` for every officer, or a district file's `scale` for that district. `backgroundThreshold` removes dark atlas backdrop pixels connected to each frame's edge. `backgroundMinGreenRed` distinguishes the cool backdrop from the warmer black uniform, preserving dark clothing. Optional `keepLargestComponent` removes isolated backdrop specks around each cropped character.
 
 The filename in `patrols/locations/` is the district ID. `counts` supplies legacy per-location counts for all four phases; these are zero while additive `outdoorSpawns` owns the population. `bounds.left/right` are fractions of location width, clamped inside world edges. Omit a district file or set `enabled: false` for no patrols. Populations are resolved on arrival for the current day and phase. Patrols hide outside their occupied context and continue moving and attacking while menus are open.

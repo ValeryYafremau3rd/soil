@@ -7,12 +7,12 @@
     }
   ],
   "name": "Through the Night",
-  "description": "Zofia trusts you with a night delivery now that you have a courier pass. Collect one bandage from the wooden crate labeled Smuggler crate just to the right of the Market Square shop at night only. Deliver it to Nadia Morozova the following morning only, then return to Zofia that same morning, before afternoon begins. If late, restart with Zofia. The pass authorizes courier work, not departure from the district.",
+  "description": "Nadia needs a fresh bandage for a morning dressing change, but the shop has exhausted its medical allocation. A replenishment is due with the night freight, after closing. Collect one bandage at night only from the wooden crate labeled Smuggler crate just to the right of the Market Square shop. Deliver it to Nadia Morozova the following morning only, then return to Zofia that same morning before afternoon so she can account for the direct delivery on her stock return. If late, restart with Zofia. The courier pass authorizes this work, not departure from the district.",
   "prerequisites": [
     "cashier-4"
   ],
   "offeredBy": "cashier",
-  "offerText": "I have a night courier assignment, if you are prepared.",
+  "offerText": "Can you collect a bandage from the night freight for Nadia's morning dressing change?",
   "retryStage": 1,
   "stages": [
     {

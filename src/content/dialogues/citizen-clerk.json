@@ -71,7 +71,7 @@
         },
         {
           "id": "first-steps-ask",
-          "text": "I'm stuck in town because of the blockade, there's a curfew, and I have nowhere to sleep. Can you arrange a place for me to stay?",
+          "text": "Where am I supposed to stay?",
           "next": "first-steps-help",
           "questId": "first-steps"
         },
@@ -190,7 +190,7 @@
       ]
     },
     "apartment-evidence-instructions": {
-      "text": "Your interviews have raised concerns about certain residents' reliability. I need evidence, not rumors. Search Milena Vukovic's apartment 11, Nadia Morozova's apartment 22, Zofia Nowak's apartment 41 and Elena Jovanovic's apartment 42 in the Neighborhood. Use a lockpick if a door is locked, and look for suspicious correspondence. If you find evidence, bring it straight to me. Discretion will be rewarded.",
+      "text": "Your interviews have raised concerns about certain residents' reliability. I need evidence, not rumors. Search Milena Vukovic's apartment 11, Nadia Morozova's apartment 22, Zofia Nowak's apartment 41 and Elena Jovanovic's apartment 42 in the Living District. Use a lockpick if a door is locked, and look for suspicious correspondence. If you find evidence, bring it straight to me. Discretion will be rewarded.",
       "choices": [
         {
           "id": "back",
@@ -205,7 +205,7 @@
       ]
     },
     "apartment-evidence-reward": {
-      "text": "Copies of the supply registers, sent beyond the checkpoint without authorization? Yes, this is precisely the sort of correspondence I meant. Leave the letter with me. Take what we agreed on. You have been useful; keep this matter out of ordinary conversation.",
+      "text": "Copies of supply registers sent beyond the checkpoint without authorization. That is evidence, not street gossip. Leave the letter with me. Take your payment. You may consider these restrictions excessive, but uncontrolled information can undermine containment. Keep this inquiry confidential.",
       "choices": [
         {
           "id": "back",
@@ -235,7 +235,7 @@
       ]
     },
     "about": {
-      "text": "I was assigned here by the capital to oversee administrative matters. Supply registers, correspondence, reports on public order. Nothing particularly interesting. In the morning I can be found at the shop in Market Square; in the afternoon, near the Factory; in the evening, in the Neighborhood. After curfew I am at apartment 32 in the Neighborhood. Official business should be conducted during working hours.",
+      "text": "I was assigned here by the capital to oversee administrative matters. Supply registers, correspondence, reports on public order. Nothing particularly interesting. In the morning I can be found at the shop in the Center; in the afternoon, near the Factory; in the evening, in the Living District. After curfew I am at apartment 32 in the Living District. Official business should be conducted during working hours.",
       "choices": [
         {
           "id": "back",
@@ -305,7 +305,7 @@
       ]
     },
     "find-work-reward": {
-      "text": "Your employment contacts are established. Good. Keep this trading handbook; printed copies are not readily available. Follow the approved procedures and keep your work recorded. In time, I may be able to arrange authorization for your departure.",
+      "text": "Your employment contacts are established. Keep this trading handbook. Printed copies are scarce. Work brings you into contact with people I rarely hear from directly. I need an accurate picture of public sentiment, not another optimistic report.",
       "choices": [
         {
           "next": "greeting",
@@ -330,7 +330,7 @@
       ]
     },
     "first-steps-reward": {
-      "text": "Your orientation is complete. I've authorized an initial issue from the bread and cigarette allocations. There will be no replacement without approval. Once you've secured work, return to me. I have another assignment.",
+      "text": "Your orientation is complete. I've authorized bread and cigarettes from the initial allocation. A district under containment cannot afford idle citizens. Establish employment contacts and return to me; reliable workers are useful for more than deliveries.",
       "choices": [
         {
           "id": "back",
@@ -350,7 +350,7 @@
       ]
     },
     "town-opinions-reward": {
-      "text": "I see. Some residents confuse temporary hardship with administrative failure. Their remarks will be recorded appropriately. Take this military badge, a token of recognition. There is no need to discuss your assignment with the residents.",
+      "text": "Interesting. Some residents mistake hardship for administrative failure. Others may have legitimate concerns. I will record their remarks appropriately. Take this red star as recognition of your service. Discretion matters; an unverified accusation is of little use to me.",
       "choices": [
         {
           "id": "back",
@@ -693,7 +693,7 @@
       ]
     },
     "story-official-seal-clerk": {
-      "text": "Emergency redistribution is authorized under the emergency health order. Transport details are restricted to protect treatment sites and public safety.",
+      "text": "Emergency redistribution is authorized under the viral containment order. The transport code is not an ordinary civilian allocation. You may see empty shelves and conclude that we are incompetent. I have to consider what happens if treatment sites and their supply routes become public.",
       "choices": [
         {
           "id": "back",
@@ -703,7 +703,7 @@
       ]
     },
     "story-government-exit-request": {
-      "text": "Departure needs separate authorization. A courier work pass is not enough. Ask me to arrange an exit, then choose whether to accept my confidential assignment. If we agree, complete the handoff at the military checkpoint on the eastern side of Market Square to receive a departure permit. If hunting a creature for an old key is your plan, remember that I may be able to arrange a legal departure instead.",
+      "text": "You've seen enough to understand why ordinary travel is prohibited. I cannot authorize departure simply because you wish to leave. A courier pass is not an exit permit. If you accept a confidential assignment, complete the handoff at the military checkpoint on the eastern side of Center. I may then arrange a legal departure.",
       "choices": [
         {
           "id": "government-exit-request",
@@ -755,7 +755,7 @@
       ]
     },
     "story-last-night-evidence": {
-      "text": "Three records point to tonight’s factory convoy: maintenance access, patient transfers and the transport seal. Observe the restricted entrance after dark. We still do not know what is being moved. If you cooperate, I may be able to help you leave through the checkpoint instead of confronting the creature for a gate key.",
+      "text": "Maintenance access, patient transfers and the transport seal all point to tonight's factory convoy. You've assembled a more useful account than most official reports. Observe the restricted entrance after dark. We still do not know what is being moved. Cooperation may allow me to arrange your departure without confronting the creature for a key.",
       "choices": [
         {
           "id": "back",
@@ -785,7 +785,7 @@
       ]
     },
     "decision-government_exit_bargain-accept": {
-      "text": "Go to the military checkpoint on the eastern side of Market Square and complete the confidential handoff. The officer will issue a departure permit; leave one inventory slot free for it. Then present that permit at the departure checkpoint. A courier work pass cannot replace the permit.",
+      "text": "Go to the military checkpoint on the eastern side of Center and complete the confidential handoff. The officer will issue a departure permit; leave one inventory slot free for it. Then present that permit at the departure checkpoint. A courier work pass cannot replace the permit.",
       "choices": [
         {
           "id": "back",

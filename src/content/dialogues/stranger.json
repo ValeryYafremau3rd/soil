@@ -170,7 +170,7 @@
       ]
     },
     "about": {
-      "text": "I was studying away from home when everything happened. I came back for my parents. Father had vanished, and Mother was taken to the hospital for what they called severe neurological symptoms of the illness. Nobody will tell me where Father went or let me speak to her. I'm still learning what's happened here. In the morning I'm on the streets of Neighborhood; in the afternoon, Market Square; in the evening, Neighborhood again. At night I stay in apartment 11 in Neighborhood.",
+      "text": "I was studying away from home when everything happened. I came back for my parents. Father had vanished, and Mother was taken to the hospital for what they called severe virus-related damage. Nobody will tell me where Father went or let me speak to her. I'm still learning what's happened here. In the morning I'm on the streets of Living District; in the afternoon, Center; in the evening, Living District again. At night I stay in apartment 11 in Living District.",
       "choices": [
         {
           "id": "back",
@@ -225,7 +225,7 @@
       ]
     },
     "lost-suitcase": {
-      "text": "I lost my suitcase near the bus stop in Neighborhood. There's a family photograph inside. One of the few I have from before Father vanished. Please bring me the photo if you find it. Keep everything else.",
+      "text": "I lost my suitcase near the bus stop in Living District. There's a family photograph inside. One of the few I have from before Father vanished. Please bring me the photo if you find it. Keep everything else.",
       "choices": [
         {
           "id": "accept-photo-quest",
@@ -251,7 +251,7 @@
       ]
     },
     "photo-thanks": {
-      "text": "That's us. Father never liked being photographed, but look at him smiling. Thank you. Do you follow athletics? I have a magazine from university. It's hard to find copies here. I'd like you to have it.",
+      "text": "That's us. Father hated photographs, but look at him smiling. We used to argue about my studies and coming home late. I'd give anything for another silly argument. Take this athletics magazine from university. I can't bear to throw away the things that remind me of ordinary life.",
       "choices": [
         {
           "id": "goodbye",
@@ -297,7 +297,7 @@
       ]
     },
     "mother-thanks": {
-      "text": "Her handwriting... She never told me she was frightened. Thank you. Take this money, and the novel I brought home from university. I've read it twice already. Mother worked at the factory. Perhaps Irina knows what happened to her things.",
+      "text": "Her handwriting... She never told me she was frightened. Everyone said she was ill, but I'm not sure she believed it herself. Take this money and my novel. I can't concentrate on reading anymore. I'll go through the letter again; perhaps her factory work explains something.",
       "choices": [
         {
           "id": "mother-factory",
@@ -333,7 +333,7 @@
       ]
     },
     "mother-factory": {
-      "text": "Mother worked at the factory before they took her to the hospital. Maybe some of her papers are still there. Would you ask Irina Kovalenko what happened to the old workers' belongings? I'm afraid they'll throw away the one thing that explains what happened.",
+      "text": "Mother's letter keeps bringing me back to the factory. Irina knew her. Could you ask Irina Kovalenko whether any of Mother's belongings are still there? I don't want the last thing she wrote to disappear into a rubbish bin.",
       "choices": [
         {
           "id": "accept-mother-journal",
@@ -644,7 +644,7 @@
       ]
     },
     "story-hospital-no-visitors-journal": {
-      "text": "The journal dates match the transfers. Mother wrote about shifts and patients, but she did not know where they were being sent.",
+      "text": "The journal dates match the transfers. Mother wrote about shifts and patients, but she didn't know where they were sent. I used to think she would come home when she recovered. Now I'm afraid recovery has nothing to do with it. We need Nadia's help with the authorization code.",
       "choices": [
         {
           "id": "back",
@@ -664,7 +664,7 @@
       ]
     },
     "story-hospital-register-milena": {
-      "text": "My mother’s date is among those entries. There was no receiving signature on her letter either. That is all I can confirm.",
+      "text": "That's Mother's date. No receiving signature, just like her letter. I wanted to believe she was recovering somewhere. Now I can't even tell which ward to ask for. We need to compare dates with anything else she left behind.",
       "choices": [
         {
           "id": "back",
@@ -674,7 +674,7 @@
       ]
     },
     "decision-patient_records_fate-copy": {
-      "text": "We can compare the dates without naming the staff. These entries are evidence of transfers, not proof of what happened afterward.",
+      "text": "Keep copies, then. I want answers, but I don't want Nadia or another family punished for helping us. These dates prove transfers, not what happened afterward. We can keep looking without naming the staff.",
       "choices": [
         {
           "id": "back",
@@ -684,7 +684,7 @@
       ]
     },
     "decision-patient_records_fate-expose": {
-      "text": "I will ask the administration in public. If they take me away, Nadia has a copy of the dates.",
+      "text": "I'll ask the administration in public. I'm tired of being told to wait. If they take me away, Nadia has a copy of the dates. I wish I knew whether Mother would think I was brave or foolish.",
       "choices": [
         {
           "id": "back",
@@ -694,7 +694,7 @@
       ]
     },
     "decision-patient_records_fate-pavel": {
-      "text": "Then the administration will have the originals. I thought we were trying to find my mother, not give them our only account.",
+      "text": "Then they'll have the originals. I thought we were trying to find Mother, not give the administration our only account. I hope you're right about this. I don't know how many chances we'll have left.",
       "choices": [
         {
           "id": "back",

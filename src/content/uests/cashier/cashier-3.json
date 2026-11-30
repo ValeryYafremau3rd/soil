@@ -7,9 +7,9 @@
     }
   ],
   "name": "One day: supplies for Dusan",
-  "description": "Dusan needs batteries that are becoming difficult to obtain through the factory. Zofia wants one set delivered to him. Complete the delivery and return to her within one day (four phases). If late, restart with Zofia and buy replacements if needed.",
+  "description": "Dusan needs batteries for his inspection lamp where the factory lighting has failed. His stores request is still unfilled, so Zofia has reserved one set from shop stock. She needs delivery confirmed for her next daily stock return. Deliver the batteries to Dusan Markovic and return within one day (four phases), including your return. If late, restart with Zofia and buy replacements if needed.",
   "offeredBy": "cashier",
-  "offerText": "Dusan needs batteries. I need you back within a day.",
+  "offerText": "Dusan needs batteries for his inspection lamp. Can you deliver them within a day?",
   "prerequisites": [
     "cashier-2"
   ],

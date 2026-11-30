@@ -7,9 +7,9 @@
     }
   ],
   "name": "One day: two deliveries",
-  "description": "Zofia needs two deliveries completed before she can rely on you for more demanding courier work. Deliver one roll of duct tape to Pavel Sokolov and one water bottle to Irina Kovalenko, in either order. Return within one day (four phases), including the return trip. If late, restart with Zofia and buy replacements if needed.",
+  "description": "Pavel needs duct tape to repair the torn covers of the allocation registers while replacement stationery is delayed. Irina has ordered sealed water for a worker staying with repairs where the drinking-water tap is out of service. Zofia needs both orders confirmed for her next daily stock return. Deliver one roll of duct tape to Pavel Sokolov and one water bottle to Irina Kovalenko, in either order, then return within one day (four phases), including your return. If late, restart with Zofia and buy replacements if needed.",
   "offeredBy": "cashier",
-  "offerText": "Two deliveries this time. Can you manage both within a day?",
+  "offerText": "Two orders need settling before my next stock return. Can you take them?",
   "prerequisites": [
     "cashier-3"
   ],

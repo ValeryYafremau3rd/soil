@@ -198,7 +198,7 @@
       ]
     },
     "scrap-thanks": {
-      "text": "Good metal. We can use this today. Take your pay. And these work gloves are from our stores. Decent material; we haven't had replacements in months. Keep them.",
+      "text": "Good metal. Take your pay and these work gloves. A factory that once supplied half the region now depends on rubbish bins. I keep telling the workers things will improve. Perhaps I should ask Pavel about our overdue shipment again.",
       "choices": [
         {
           "id": "back",
@@ -223,7 +223,7 @@
       ]
     },
     "about": {
-      "text": "I organize shifts and repairs at the factory. In the morning and afternoon, you'll find me outside the factory; in the evening, I'm in Market Square. At night, I stay in apartment 31 in Neighborhood. I've heard things moving in the street after curfew—heavy steps, sometimes a sound like metal being dragged. I don't look out. The authorities say to keep our windows shut, and on that point I'm happy to listen.",
+      "text": "I organize shifts and repairs at the factory. In the morning and afternoon, you'll find me outside the factory; in the evening, I'm in Center. At night, I stay in apartment 31 in Living District. I've heard things moving in the street after curfew—heavy steps, sometimes a sound like metal being dragged. I don't look out. The authorities say to keep our windows shut, and on that point I'm happy to listen.",
       "choices": [
         {
           "id": "back",
@@ -313,7 +313,7 @@
       ]
     },
     "supplies-request": {
-      "text": "The shipment was due days ago. I've rearranged the work plan three times, and soon there won't be any work left to rearrange. Pavel Sokolov handles the paperwork. Could you ask him what's happened to our supplies? He may give you a clearer answer than he's given me.",
+      "text": "We're salvaging scrap while the shipment sits somewhere on paper. I've rearranged the work plan three times. Pavel handles the allocations. Could you ask him where the supplies are? I need an answer I can give the workers without feeling ashamed.",
       "choices": [
         {
           "id": "accept-supplies",
@@ -349,7 +349,7 @@
       ]
     },
     "supplies-empty": {
-      "text": "Empty? I've promised those materials to people who can barely feed their families. I'll raise it officially, for all the good that does. Take this spare work jacket. Good cloth, and our stores won't be getting more anytime soon. Thank you.",
+      "text": "Empty? All of them? I defended Pavel when Dusan accused the administration of withholding supplies. Perhaps there's been a mistake. I hope so. Take this work jacket; at least I know where it came from. I'll keep copies of the delivery records myself. Something isn't right.",
       "choices": [
         {
           "id": "back",
@@ -440,7 +440,7 @@
       ]
     },
     "ask-about-answer-1": {
-      "text": "The morning crew comes in looking as if they haven't slept for a week. They talk about dragging sounds, a strange cry, and footsteps that stop beneath their windows. One man swears he heard his dead brother calling him from the street. The doctors say the illness can cause hallucinations. Perhaps it can. But I heard something heavy pass my own building last night, and my neighbor heard it too. We kept the lights off until morning.",
+      "text": "The morning crew comes in looking as if they haven't slept for a week. They talk about dragging sounds, a strange cry, and footsteps that stop beneath their windows. One man swears he heard his dead brother calling him from the street. The doctors say the infection can cause hallucinations. Perhaps it can. But I heard something heavy pass my own building last night, and my neighbor heard it too. We kept the lights off until morning.",
       "choices": [
         {
           "id": "ask-more",
@@ -665,7 +665,7 @@
       ]
     },
     "story-factory-workshop-report": {
-      "text": "Tell Irina about the military equipment without exposing Dusan.",
+      "text": "Military equipment in our workshop? I used to think Dusan was exaggerating. Now I don't know what to tell the workers. We must decide what to report without putting him in unnecessary danger.",
       "choices": [
         {
           "id": "back",
@@ -675,7 +675,7 @@
       ]
     },
     "story-factory-missing-worker-start": {
-      "text": "He never returned from the night shift. Check his locker for the maintenance slip. Please do not tell people he is dead; I do not know that.",
+      "text": "After those empty crates, I started looking more carefully at our records. A worker never returned from his night shift. Dusan has been asking about unusual shipments too. Check the man's locker for a maintenance slip. Please don't tell anyone he's dead. We don't know that.",
       "choices": [
         {
           "id": "back",
@@ -685,7 +685,7 @@
       ]
     },
     "story-factory-missing-worker-locker": {
-      "text": "Inspect the worker’s locker in the factory changing area; record the maintenance slip.",
+      "text": "His locker is still here. Nobody has had the heart to empty it. Look for the maintenance slip in the changing area; it may tell us where he was assigned.",
       "choices": [
         {
           "id": "back",
@@ -695,7 +695,7 @@
       ]
     },
     "story-factory-missing-worker-report": {
-      "text": "Then we have a destination, not an answer. We should follow the maintenance trail quietly.",
+      "text": "So we have a destination, not an answer. His family deserves better than another stamped notice. I don't want to believe the missing supplies and his disappearance are connected, but we should compare that slip with Dusan's ledger. Quietly, please.",
       "choices": [
         {
           "id": "back",
@@ -705,7 +705,7 @@
       ]
     },
     "story-last-night-factory": {
-      "text": "Reach the restricted factory area during the convoy operation.",
+      "text": "The convoy is coming tonight. After everything we've found in the workshop, I can't pretend it's an ordinary delivery. Reach the restricted factory area after dark, but please don't take chances just to satisfy my curiosity.",
       "choices": [
         {
           "id": "back",
@@ -715,7 +715,7 @@
       ]
     },
     "story-last-night-incident": {
-      "text": "Survive the military operation and discover a route beyond the district.",
+      "text": "Whatever happens tonight, get out alive. We've spent so long trying to understand what's happening here that I nearly forgot why: people need a way to live beyond this place.",
       "choices": [
         {
           "id": "back",

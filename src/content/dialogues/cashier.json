@@ -215,7 +215,7 @@
       ]
     },
     "about": {
-      "text": "I run the shop in Market Square and coordinate deliveries with Pavel Sokolov, the capital's representative. He's a capable man, whatever people say. I'm at the shop morning, afternoon, and evening. At night I go straight home to apartment 41 in Neighborhood. I lock my door, take my tablets, and sleep. That's what sensible people do.",
+      "text": "I run the shop in Center and coordinate deliveries with Pavel Sokolov, the capital's representative. He's a capable man, whatever people say. I'm at the shop morning, afternoon, and evening. At night I go straight home to apartment 41 in Living District. I lock my door, take my tablets, and sleep. That's what sensible people do.",
       "choices": [
         {
           "id": "back",
@@ -230,7 +230,7 @@
       ]
     },
     "cashier-1-cashier-1-accept": {
-      "text": "One beer bottle for Viktor Petrov. The goods are in your care now. Deliver it and return to me for payment. And don't let Viktor talk you into one of his ridiculous theories.",
+      "text": "Pavel authorizes paid deliveries for people who can't leave their posts. I can't abandon the counter, and every missing item comes out of my records. Take one beer bottle to Viktor Petrov and return for payment. Let's see whether you're someone I can rely on.",
       "choices": [
         {
           "id": "back",
@@ -245,7 +245,7 @@
       ]
     },
     "cashier-1-cashier-1-return": {
-      "text": "Viktor signed? Good. Take your wages. There's a leather belt from the shop stock, too. Proper leather is difficult to get now. It'll keep your things secure. Ask me about the next delivery.",
+      "text": "Viktor received it? Good. Your wages and a leather belt from our stock. People complain about rationing, but without records the strongest would take everything. I'll check the outstanding orders; Nadia has been waiting for supplies again.",
       "choices": [
         {
           "id": "back",
@@ -260,7 +260,7 @@
       ]
     },
     "cashier-2-cashier-2-accept": {
-      "text": "Take one bandage to Nadia Morozova, then return for payment. Medical supplies are limited, so please don't misplace it. The capital has enough demands on its resources.",
+      "text": "Nadia needs a bandage. I can release one, but I can't leave the shop unattended. Take it to her and return for payment. Imagine needing permission for a single dressing. Still, someone has to keep track of what little we have.",
       "choices": [
         {
           "id": "back",
@@ -275,7 +275,7 @@
       ]
     },
     "cashier-2-cashier-2-return": {
-      "text": "Good work. Take your wages. I've put aside a cap for you; the material is quite decent. You can take regular courier assignments now. I need people I can depend on.",
+      "text": "Good work. Take your wages and this cap. Nadia works harder than people realize. I used to keep emergency supplies under the counter; now even a missing bandage means questions. You're dependable enough for regular courier work. I also need someone to handle time-sensitive orders.",
       "choices": [
         {
           "id": "back",
@@ -290,7 +290,7 @@
       ]
     },
     "cashier-3-cashier-3-accept": {
-      "text": "One set of batteries for Dusan Markovic. Deliver them and return for payment within one day—including the return trip. If he starts complaining about the government, remind him the factory still runs on supplies the government provides.",
+      "text": "Dusan needs a set of batteries. He complains about the administration, but his repairs keep people warm, so I won't hold that against him. Deliver them and return within one day, including the return trip. I need to know you can meet a deadline.",
       "choices": [
         {
           "id": "back",
@@ -305,7 +305,7 @@
       ]
     },
     "cashier-3-cashier-3-return": {
-      "text": "On time. Good. Take your wages. I've kept a sturdy bag aside for you. We hardly get these anymore, and you'll soon be carrying several parcels at once.",
+      "text": "On time. Take your wages and this sturdy canvas bag. You'll be carrying more than one order soon. Some allocations appear in my books before the goods arrive. If anything goes missing, it's my signature they look for. I ought to ask Pavel about that.",
       "choices": [
         {
           "id": "back",
@@ -320,7 +320,7 @@
       ]
     },
     "cashier-4-cashier-4-accept": {
-      "text": "Two deliveries: one roll of duct tape to Pavel Sokolov and one water bottle to Irina Kovalenko. Return within one day—including your return. Both recipients understand the value of honest work.",
+      "text": "Two orders this time: one roll of duct tape for Pavel Sokolov and one bottle of water for Irina Kovalenko. Either order is fine, but return within one day, including the return trip. Pavel keeps the allocation records; Irina keeps the factory running. Both need reliable service.",
       "choices": [
         {
           "id": "back",
@@ -335,7 +335,7 @@
       ]
     },
     "cashier-4-cashier-4-return": {
-      "text": "Both deliveries accounted for. Your wages are ready. I've also arranged a night courier pass. Show it to the patrols and they'll treat you as an authorized courier. It won't protect you from anything else outside. Don't give me reason to regret this.",
+      "text": "Both accounted for. Your wages are ready, and I've arranged a night courier pass. I've worked behind a counter all my life, yet lately I dread inspections. Some special shipments arrive after curfew, and I need someone reliable to handle them. Show the pass to patrols; it won't protect you from everything outside.",
       "choices": [
         {
           "id": "back",
@@ -350,7 +350,7 @@
       ]
     },
     "cashier-5-cashier-5-accept": {
-      "text": "There's a bandage in the wooden crate labeled Smuggler crate just to the right of the shop in Market Square. Collect it at night, deliver it to Nadia Morozova the next morning, and return before afternoon. Keep your night pass with you and follow the patrols' instructions without argument.",
+      "text": "The special shipment is a bandage for Nadia. Collect it from the courier crate near the shop in Center at night, deliver it next morning and return before afternoon. Why a dressing needs military authorization is beyond me. Pavel says it's in order. Keep your night pass with you and obey the patrols.",
       "choices": [
         {
           "id": "back",
@@ -365,7 +365,7 @@
       ]
     },
     "cashier-5-cashier-5-return": {
-      "text": "Everything recorded. Take your wages. Try these boots; genuine leather, and we haven't had another shipment in weeks. You'll find more night deliveries on the taskboards. Authorized work is one thing. Wandering after dark is another.",
+      "text": "You made it back. Good. Take your wages and these leather boots. That authorization stamp bothers me; I've seen it on shipments missing from my civilian inventory. I still believe the administration is protecting us, but I wish they'd explain the cost. Keep that between us. More authorized night jobs are on the taskboards.",
       "choices": [
         {
           "id": "back",
@@ -560,7 +560,7 @@
       ]
     },
     "ask-about-answer-2": {
-      "text": "Every few days someone claims to hear screams, engines, or gunfire after curfew. I hear none of it. I'm home with my windows shut, like we're instructed. The doctors say the illness can cause hallucinations, and people who refuse their tablets make themselves worse. What else am I supposed to believe—Viktor's drunken stories? Nadia says some patients still report symptoms after taking their medicine. Then she should speak to the Health Department, not encourage the rest of us to doubt our treatment.",
+      "text": "Every few days someone claims to hear screams, engines, or gunfire after curfew. I hear none of it. I'm home with my windows shut, like we're instructed. The doctors say infection can cause hallucinations, and people who refuse their tablets make themselves worse. What else am I supposed to believe—Viktor's drunken stories? Nadia says some patients still report symptoms after taking their medicine. Then she should speak to the Health Department, not encourage the rest of us to doubt our treatment.",
       "choices": [
         {
           "id": "ask-more",

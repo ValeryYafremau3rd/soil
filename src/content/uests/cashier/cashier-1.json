@@ -7,9 +7,9 @@
     }
   ],
   "name": "First job: beer for Viktor",
-  "description": "Zofia is testing whether you can be trusted with the shop’s limited stock. Take one beer bottle to Viktor Petrov at the bar, then return to Zofia to confirm delivery and collect your wages.",
+  "description": "Viktor ordered beer before the last supply truck arrived, but the shop received too little to fill his order. Zofia has finally reserved one bottle against it. She cannot leave the shop unattended: take the bottle to Viktor Petrov at the bar, then return to confirm delivery and collect your wages.",
   "offeredBy": "cashier",
-  "offerText": "I need someone reliable to deliver goods from the shop.",
+  "offerText": "Can you take Viktor the beer bottle reserved against his overdue order?",
   "stages": [
     {
       "id": "cashier-1-collect",

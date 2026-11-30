@@ -143,7 +143,7 @@ export function spawnPatrolPopulation({
         GAME_SETTINGS.interaction.interiorHeadroom
       )
       : Math.min(
-        0.9,
+        definition.interiorScale,
         (space.clearance - GAME_SETTINGS.interaction.interiorHeadroom) / definition.displayHeight
       )
     spawn(

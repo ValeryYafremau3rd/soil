@@ -7,9 +7,9 @@
     }
   ],
   "name": "A courier in the making",
-  "description": "Medical supplies are scarce, and Nadia has patients waiting. Zofia has entrusted you with one bandage for the district nurse. Deliver it to Nadia Morozova and return to Zofia for payment.",
+  "description": "Nadia has used her last clean dressing on an injured patient and cannot leave her other patients to queue at the shop. Zofia has reserved one bandage from the limited medical allocation. Deliver it to Nadia Morozova, then return to Zofia to confirm receipt and collect your wages.",
   "offeredBy": "cashier",
-  "offerText": "The nurse is waiting for medical supplies. Can you make another delivery?",
+  "offerText": "Nadia cannot leave her patients. Will you take her a clean bandage?",
   "prerequisites": [
     "cashier-1"
   ],

@@ -7,7 +7,7 @@
   ],
   "nodes": {
     "tablet-response": {
-      "text": "Thank you, dear. Tell Nadia I haven't forgotten a single dose. It's a comfort knowing someone still remembers to come by.",
+      "text": "Thank you, dear. Tell Nadia I haven't missed a dose. Some neighbors say the tablets are useless, but what would happen if everyone decided for themselves? I remember when people trusted their doctors. It's a comfort knowing someone still comes by.",
       "choices": [
         {
           "id": "back",
@@ -32,7 +32,7 @@
       ]
     },
     "courier-delivery-thanks": {
-      "text": "Thank you, dear. Take what we agreed on. You've saved my old legs a trip.",
+      "text": "Thank you, dear. Take what we agreed on. My legs aren't what they were. People used to help each other without a pass or a form. At least you're doing honest work.",
       "choices": [
         {
           "id": "back",
@@ -52,7 +52,7 @@
       ]
     },
     "find-item-payment": {
-      "text": "That's just what they needed. Take your pay, dear.",
+      "text": "That's just what they needed. Take your pay, dear. I wish more people spent their time helping neighbors instead of spreading frightening stories.",
       "choices": [
         {
           "id": "back",
@@ -66,7 +66,7 @@
       "choices": [
         {
           "id": "nurse-tablet-deliver",
-          "text": "[Medicine] Nadia sent me with a Virostat tablet for you.",
+          "text": "[Medicine] Nadia sent me with a white tablet for you.",
           "questId": "nurse-tablet-deliveries",
           "next": "tablet-response"
         },

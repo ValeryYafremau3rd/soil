@@ -9,6 +9,7 @@ export const patrolsSchema = object({
     attack: walkAnimation,
     death: walkAnimation,
     kind: optional(choice('human', 'monster')),
+    interiorScale: positive,
     corpseLoot: optional(array(
       object({ itemId: text, min: integer, max: integer, chance: optional(number(0, false, 1)) }),
       true

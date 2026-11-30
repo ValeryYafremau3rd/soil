@@ -7,7 +7,7 @@
   ],
   "nodes": {
     "greeting": {
-      "text": "Nadia Morozova. District nurse. I make rounds in the warehouse and distribute the capital's medicine. I used to remember every patient's name. Now there are so many. Are you hurt?",
+      "text": "Nadia Morozova. District nurse. I make rounds in the barracks and distribute the capital's medicine. I used to remember every patient's name. Now there are so many. Are you hurt?",
       "choices": [
         {
           "id": "hospital-register-report",
@@ -139,7 +139,7 @@
       ]
     },
     "advice": {
-      "text": "Keep bandages and medicine close. Treat wounds before they get worse. As for the Virostat tablets, follow the instructions. I wish I could tell you more about them.",
+      "text": "Keep bandages and medicine close. Treat wounds before they get worse. As for the white tablets, follow the instructions. I wish I could tell you more about them.",
       "choices": [
         {
           "id": "back",
@@ -154,7 +154,7 @@
       ]
     },
     "about": {
-      "text": "I trained to treat people, not count tablets, but now half my day is spent signing for shipments from the capital. I make rounds in the warehouse in the morning and afternoon, visit Market Square in the evening, and go home to apartment 22 in Neighborhood at night. The patients still need me, even when the paperwork says they're fine.",
+      "text": "I trained to treat people, not count tablets, but now half my day is spent signing for shipments from the capital. I make rounds in the barracks in the morning and afternoon, visit Center in the evening, and go home to apartment 22 in Living District at night. The patients still need me, even when the paperwork says they're fine.",
       "choices": [
         {
           "id": "back",
@@ -169,7 +169,7 @@
       ]
     },
     "cashier-2-cashier-2-deliver-0": {
-      "text": "A bandage. Thank you. I'll record the delivery. We have more patients than supplies, so even one helps.",
+      "text": "Thank you. My patient's dressing needs changing, and I've used the last clean one. Tell Zofia it arrived. We used to keep a whole cupboard of dressings. Now I have to decide which patient can wait.",
       "choices": [
         {
           "id": "back",
@@ -184,7 +184,7 @@
       ]
     },
     "cashier-5-cashier-5-deliver": {
-      "text": "You brought it this morning, just as requested. Thank you. I'll sign for the bandage. Please don't take unnecessary risks on the night routes.",
+      "text": "In time for the morning dressing change. Thank you. I'll sign for it. Strange that a single bandage needs a night shipment and a military stamp. I'll keep the paperwork. Please return to Zofia while it's light.",
       "choices": [
         {
           "id": "back",
@@ -239,7 +239,7 @@
       ]
     },
     "tablet-request": {
-      "text": "Elena Jovanovic and Dusan Markovic are due their Virostat tablets. Would you take one to each? I can't leave my patients. The instructions say they reduce symptoms of the illness. Please tell me how those two are feeling, not just whether they swallowed them.",
+      "text": "Elena Jovanovic and Dusan Markovic are due their white tablets. Would you take one to each? I can't leave my patients. The instructions say they protect against the virus. Please tell me how those two are feeling, not just whether they swallowed them.",
       "choices": [
         {
           "id": "accept-tablets",
@@ -260,7 +260,7 @@
       ]
     },
     "tablet-accepted": {
-      "text": "Two Virostat tablets: one for Elena, one for Dusan. Either order is fine. Dusan may refuse; don't force him. Come back and tell me what happened, especially if either of them mentions strange symptoms.",
+      "text": "Two white tablets: one for Elena, one for Dusan. Either order is fine. Dusan may refuse; don't force him. Come back and tell me what happened, especially if either of them mentions strange symptoms.",
       "choices": [
         {
           "id": "back",
@@ -275,7 +275,7 @@
       ]
     },
     "tablet-reward": {
-      "text": "Elena took hers and Dusan refused? I thought he might. Thank you for trying. Keep this spare tablet for symptoms, as instructed. And take my medical magazine. I've read it until the pages came loose. We don't get many new copies here.",
+      "text": "Elena took hers and Dusan refused? I thought he might. Both complain about noises after dark, despite their different treatment habits. That proves little, but I ought to compare their records. Take this spare tablet and my medical magazine. We haven't had a new issue in months.",
       "choices": [
         {
           "id": "back",
@@ -314,7 +314,7 @@
         },
         {
           "id": "ask-about-2",
-          "text": "[Medicine] Do the Virostat tablets actually stop the visions?",
+          "text": "[Medicine] Do the white tablets actually stop the visions?",
           "trustRequirement": 2,
           "skillRequirement": {
             "skill": "medicine",
@@ -375,7 +375,7 @@
       ]
     },
     "ask-about-answer-2": {
-      "text": "The Virostat tablets arrive in sealed packets from the capital. I'm told they reduce symptoms of the illness, but we don't receive the trial records or even a full ingredient list. I've kept notes: some patients improve, some don't, and a few who never miss a dose still see things. That doesn't prove the medicine is useless. It does mean I need better answers. Zofia signs for the medical deliveries at the shop; I sign when they reach the warehouse. Between those signatures there are questions neither of us can answer.",
+      "text": "The white tablets arrive in sealed packets from the capital. I'm told they reduce the virus's effects, but we don't receive the trial records or even a full ingredient list. I've kept notes: some patients improve, some don't, and a few who never miss a dose still see things. That doesn't prove the medicine is useless. It does mean I need better answers. Zofia signs for the medical deliveries at the shop; I sign when they reach the barracks. Between those signatures there are questions neither of us can answer.",
       "choices": [
         {
           "id": "ask-more",
@@ -585,7 +585,7 @@
       ]
     },
     "story-hospital-no-visitors-nadia": {
-      "text": "The bandage shipment carries that same authorization. Officially these are transfers for specialist treatment. I have not seen a receiving ward.",
+      "text": "That authorization code is on Zofia's bandage shipment too. Why would patient transfers and ordinary dressings require the same military approval? Viktor has mentioned injured soldiers; I dismissed it as bar gossip. I still can't tell you where the patients went. But I can no longer promise their families they're safe.",
       "choices": [
         {
           "id": "back",
@@ -595,7 +595,7 @@
       ]
     },
     "story-hospital-register-start": {
-      "text": "The tablets and transfer dates do not balance. Read the register here in the hospital before we accuse anyone.",
+      "text": "The tablet deliveries made me reconsider some of my records. And Milena's search for her mother troubles me. Some transfer dates don't match our treatment records. Let's check the hospital register before accusing anyone.",
       "choices": [
         {
           "id": "back",
@@ -605,7 +605,7 @@
       ]
     },
     "story-hospital-register-inspect": {
-      "text": "Review the hospital patient register and note missing transfer entries.",
+      "text": "Look at the transfer entries. A receiving signature should tell us who took responsibility for each patient. Note the missing entries; I need facts, not another rumor.",
       "choices": [
         {
           "id": "back",
@@ -615,7 +615,7 @@
       ]
     },
     "story-hospital-register-report": {
-      "text": "The missing signatures are real. They could mean rushed transfers, or records deliberately withheld. We need the journal and the stamped bandage delivery to compare them.",
+      "text": "No receiving signatures. I've been telling families that records can be delayed. I wanted to believe it. We still can't prove where anyone went. Milena's mother's journal may help us compare dates, and I should look at the stamped bandage shipment when we have it.",
       "choices": [
         {
           "id": "back",

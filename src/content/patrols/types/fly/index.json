@@ -33,6 +33,7 @@
     "height": 210
   },
   "scale": 0.72,
+  "interiorScale": 0.9,
   "depth": 6.5,
   "interactionRadius": 65,
   "movement": {

@@ -210,7 +210,7 @@
       ]
     },
     "about": {
-      "text": "Been pouring drinks long enough to know when a man wants to talk and when he wants to forget. Soldiers come in for both. Morning, afternoon, evening: I'm at the bar in Market Square. At night, I'm in apartment 51 in Neighborhood. Door locked, curtains shut. Usually.",
+      "text": "Been pouring drinks long enough to know when a man wants to talk and when he wants to forget. Soldiers come in for both. Morning, afternoon, evening: I'm at the bar in Center. At night, I'm in apartment 51 in Living District. Door locked, curtains shut. Usually.",
       "choices": [
         {
           "id": "back",
@@ -306,7 +306,7 @@
       ]
     },
     "supplies-thanks": {
-      "text": "Food and a bottle. Almost feels like a proper bar again. Take what we agreed on. That frying pan is solid iron; don't let anyone talk you into trading it for scrap. Say, I once knew a guard who carried a key to the old service gate.",
+      "text": "Food and a bottle. Almost a proper bar again. Take what we agreed on, and that solid iron frying pan. Half my regulars are gone; the rest drink on credit. Soldiers never seem short of money, though. Makes you wonder where the supplies go. I once knew a guard who carried a key to the old service gate.",
       "choices": [
         {
           "id": "escape-guard-key",
@@ -360,7 +360,7 @@
       ]
     },
     "shortages-offer": {
-      "text": "Look at those shelves. Soon I'll be serving boiled water. Ask Zofia when the food and drink deliveries are coming. People keep asking me when things will be normal. I've run out of answers.",
+      "text": "Look at these shelves. The soldiers seem to get regular supplies while I'm nearly serving boiled water. Ask Zofia when food and drink deliveries are coming. I'd like to hear something other than a promise.",
       "choices": [
         {
           "id": "shortages-accept",
@@ -386,7 +386,7 @@
       ]
     },
     "shortages-paid": {
-      "text": "Pavel informed the capital. Wonderful. Perhaps they'll send us a framed acknowledgment to eat. Take your pay. And that enamel mug—one of the few left without a hole in it.",
+      "text": "Pavel informed the capital? Wonderful. Perhaps they'll send us an acknowledgment to eat. Take your pay and this enamel mug. Dusan complains about missing equipment too. I'd like to see what Pavel actually writes to his superiors.",
       "choices": [
         {
           "id": "back",
@@ -396,7 +396,7 @@
       ]
     },
     "letter-offer": {
-      "text": "Pavel says he's told the capital everything. I'd like to see what 'everything' means to him. Take his letter from the postbox in Market Square at night, bring it to me, then put it back at night. I know what I'm asking. I'm tired of hearing that we're doing fine.",
+      "text": "Remember Pavel's assurances? I keep wondering what he calls a shortage in his reports. Check the postbox in Center after dark, bring me his letter, then put it back. I know what I'm asking. I'm tired of hearing we're doing fine.",
       "choices": [
         {
           "id": "letter-accept",
@@ -412,7 +412,7 @@
       ]
     },
     "letter-accepted": {
-      "text": "Take the letter from the postbox in Market Square at night. Bring it to me, then return it to the postbox at night. If you hear something calling from the far end of the street, don't go looking for its owner.",
+      "text": "The postbox in Center. After dark. Bring me Pavel's letter before returning it. If you hear something calling from the far end of the street, don't go looking for its owner.",
       "choices": [
         {
           "id": "back",
@@ -432,7 +432,7 @@
       ]
     },
     "letter-paid": {
-      "text": "Back in the box? Good. Now we know what his promises are worth. Take your pay. That bat's reinforced with wire; I kept it behind the counter. You'll have more use for it outside.",
+      "text": "Back in the box? Good. Take your pay and the reinforced bat from behind the counter. Not a word in that letter about missing people. I used to think keeping quiet would keep me out of trouble. Now I watch people disappear anyway. We ought to find out who authorizes these deliveries.",
       "choices": [
         {
           "id": "back",
@@ -736,7 +736,7 @@
       ]
     },
     "story-official-seal-viktor": {
-      "text": "So the paperwork leads back to that warehouse. That tells us who signed for supplies, not what happened to the patients.",
+      "text": "So the register and Pavel's explanation lead back to the warehouse. Between those empty factory crates, the night bandage shipment and his cheerful letter, we've got a fine picture of how this place works. But a signature tells us who authorized supplies, not what happened to the patients.",
       "choices": [
         {
           "id": "back",
