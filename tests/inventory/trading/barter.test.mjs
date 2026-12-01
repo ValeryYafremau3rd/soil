@@ -28,8 +28,9 @@ for (const id of ['bartender', 'cashier']) {
     const price = input.items.find(definition => definition.id === item.itemId).price
     assert.equal(inventory.getSnapshot().money, 30 - price)
     assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId !== 'money'), [{ ...item, quantity: 1 }])
+    const sale = inventory.getPrice(item.itemId, true)
     inventory.storeItem(item.itemId)
-    assert.equal(inventory.getSnapshot().money, 30 - price + Math.floor(price / 2))
+    assert.equal(inventory.getSnapshot().money, 30 - price + sale)
     assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId !== 'money'), [])
     const total = stacks => stacks.reduce((sum, stack) => sum + stack.quantity, 0)
     assert.equal(total(inventory.getSnapshot().containers[definition.barter.id].items), total(original))

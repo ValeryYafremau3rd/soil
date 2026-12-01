@@ -12,6 +12,7 @@ import rest from '../../ui/rest.json' with { type: 'json' }
 import lockpicking from '../../ui/lockpicking.json' with { type: 'json' }
 import travel from '../../ui/travel.json' with { type: 'json' }
 import documents from '../../ui/documents.json' with { type: 'json' }
+import creator from '../../ui/creator.json' with { type: 'json' }
 import type { ConsumableBuffDefinition } from '../../../domain/character/perks/perks'
 
 // Static imports also keep service tests independent of Vite's content discovery.
@@ -30,4 +31,5 @@ export const UI_CONFIG = {
   lockpicking,
   travel,
   documents,
+  creator,
 }

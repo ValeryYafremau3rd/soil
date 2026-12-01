@@ -50,25 +50,19 @@ test('factory uses only its replacement exterior/interior sheet without separate
 
 test('rooms are optional for buildings without room doors', () => {
   const data = content()
-  const roomContainers = new Set(data.containers.placements.filter(placement => placement.roomId).map(placement => placement.id))
-  const removed = new Set(data.quests.filter(quest => quest.stages.some(stage => stage.trigger.kind === 'loot' && roomContainers.has(stage.trigger.containerId))).map(quest => quest.id))
-  data.containers.placements = data.containers.placements.filter(placement => !placement.roomId)
-  data.quests = data.quests.filter(quest => !removed.has(quest.id))
-  for (const dialogue of Object.values(data.dialogues)) for (const node of Object.values(dialogue.nodes)) {
-    node.choices = node.choices.filter(choice => !removed.has(choice.acceptQuestId) && !removed.has(choice.questId))
-  }
-  delete data.buildings.house.rooms
-  for (const item of data.items) if (item.keys) item.keys = item.keys.filter(key => !key.doorId.includes(':'))
-  for (const location of data.locations) delete location.initialSpawn
-  for (const npc of Object.values(data.npcs)) for (const [phase, placement] of Object.entries(npc.schedule ?? {})) {
-    if (placement.roomId) delete npc.schedule[phase]
-  }
+  const definition = structuredClone(data.buildings.house)
+  delete definition.rooms
+  data.buildings['roomless-house'] = definition
+  data.locations.find(location => location.id === 'center').buildings.push({
+    id: 'roomless-house', type: 'roomless-house', entranceX: 2000,
+  })
   assert.doesNotThrow(() => validateContent(data))
+  assert.equal(data.buildings['roomless-house'].rooms, undefined)
 })
 
 test('new games start at the Factory bus stop and optional starting rooms are validated', () => {
   const data = content()
-  assert.equal(data.locations[0].id, 'factory')
+  assert.equal(data.locations.find(location => location.id === 'factory').initialSpawn, undefined)
   assert.equal(data.locations[0].initialSpawn, undefined)
   for (const [patch, pattern] of [
     [{ buildingId: 'missing' }, /initialSpawn.buildingId: unknown or disabled building/],

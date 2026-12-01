@@ -20,7 +20,7 @@ function setup(skill = 0, random = () => 0) {
 
 test('lockpicks require education or practical training and remain intact on rejection', () => {
   const pick = content().items.find(item => item.id === 'lockpick')
-  let erudition = pick.eruditionRequired - 1
+  let erudition = 0
   const messages = []
   const inventory = new InventoryService([pick], [], () => 0, [{ itemId: 'lockpick', quantity: 2 }],
     undefined, undefined, undefined, text => messages.push(text), () => erudition, false, undefined, undefined, () => ({ lockpicking: 1 }))
@@ -30,8 +30,8 @@ test('lockpicks require education or practical training and remain intact on rej
   locks.attempt('door', 'Door')
   assert.equal(locks.getSnapshot().puzzle, null)
   assert.equal(inventory.getSnapshot().items[0].quantity, 2)
-  assert.match(messages[0], new RegExp(`Requires Erudition ${pick.eruditionRequired}`))
-  erudition = pick.eruditionRequired
+  assert.match(messages[0], new RegExp(`Requires Lockpicking ${pick.skillRequirements.lockpicking}`))
+  erudition = 20
   locks.attempt('door', 'Door')
   assert.ok(locks.getSnapshot().puzzle)
   locks.close()
@@ -51,14 +51,14 @@ test('Safecracker starts with three consumable lockpicks without a skill bonus; 
   assert.equal(pliers.maxStack, undefined)
   const safecracker = classes[1]
   assert.equal(safecracker.id, 'safecracker')
-  assert.deepEqual(safecracker.startingItems, ['lockpick', 'technical-magazine-lockpicking', 'red-cigarettes', 'key-ring', 'money'])
+  assert.deepEqual(safecracker.startingItems, ['lockpick', 'pliers', 'technical-magazine-lockpicking', 'red-cigarettes', 'money'])
   const inventory = new InventoryService(items, [], () => 0,
     safecracker.startingItems.map(itemId => ({ itemId, quantity: safecracker.startingItemQuantities?.[itemId] ?? 1 })))
   assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId === 'lockpick'), [{ itemId: 'lockpick', quantity: 3 }])
   inventory.grantItems([{ itemId: 'lockpick', quantity: 1 }])
   assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId === 'lockpick').map(item => item.quantity), [3, 1])
   inventory.grantItems([{ itemId: 'lockpick', quantity: 2 }])
-  assert.throws(() => inventory.grantItems([{ itemId: 'lockpick', quantity: 1 }]), /six slots/)
+  assert.throws(() => inventory.grantItems([{ itemId: 'lockpick', quantity: 1 }]), /equipped bag capacity/)
   inventory.openInventory()
   inventory.useItem(inventory.getSnapshot().items.findIndex(item => item.itemId === 'lockpick'))
   assert.equal(inventory.getSnapshot().items.find(item => item.itemId === 'lockpick').quantity, 3, 'inventory Enter does not waste lockpicks')

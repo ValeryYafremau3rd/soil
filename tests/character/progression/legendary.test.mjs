@@ -18,7 +18,7 @@ test('every legendary skill activates at 15 and disappears below the threshold',
 })
 
 test('legendary Erudition scales eligible item buffs',()=>{
- assert.equal(itemBuffMultiplier({erudition:15}),1.5);assert.equal(itemBuffMultiplier({erudition:9}),1)
+ assert.equal(itemBuffMultiplier({erudition:15}),data.skills.legendary.itemBuffMultiplier);assert.equal(itemBuffMultiplier({erudition:9}),1)
 })
 test('athletics exempts movement and jumps from Energy costs only while legendary',()=>{
  const costs={jump:5,perPixel:0.1}
@@ -42,7 +42,7 @@ test('melee interruption is linear with charge, never at zero, guaranteed at ful
  assert.equal(interruptsAttack({martialArts:9},1,()=>0),false)
  assert.equal(interruptsAttack({martialArts:15},NaN,()=>0),false)
 })
-test('legendary Scraper keeps ordinary recovery chances and failed rolls return one bullet',()=>{
+test('legendary Scavenging keeps ordinary recovery chances and failed rolls return one bullet',()=>{
  assert.ok(Math.abs(scrapChance(15)-0.64)<1e-12)
  assert.ok(Math.abs(scrapChance(9)-0.40)<1e-12)
  assert.equal(scrapChance(1000),0.9)
@@ -84,7 +84,7 @@ test('Erudition rounds each positive item bonus down before combining bonuses an
  assert.equal(scaleItemBuff(1,1),1)
  const definitions={a:{id:'a',category:'Book',bonus:{skill:'stealth',amount:3}},b:{id:'b',category:'Book',bonus:{skill:'stealth',amount:3}}}
  const boosted=resolveEffectiveCharacter(hero(),[stack('a'),stack('b')],definitions,full,full,emptyPerks(),[],[])
- assert.equal(boosted.skills.stealth-resolve(hero()).skills.stealth,8)
+ assert.equal(boosted.skills.stealth-resolve(hero()).skills.stealth,6)
  const ordinary=resolveEffectiveCharacter(hero(2,2),[stack('a'),stack('b')],definitions,full,full,emptyPerks(),[],[])
  assert.equal(ordinary.skills.stealth-resolve(hero(2,2)).skills.stealth,6)
 })

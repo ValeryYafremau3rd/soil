@@ -12,7 +12,7 @@ test('mother journal follows the letter, Kovalenko gives directions, and rooftop
   const roof = data.containers.placements.find(c => c.id === 'factory-roof-safe')
   const inventory = new InventoryService(data.items,
     buildContainerSeeds({ ...data.containers, placements: [roof] }, data.items), () => 0, [])
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   const dialogue = new DialogueService(() => {}, {
     canChoose: (npc, choice) => quests.canAdvanceDialogue(choice.questId, npc, choice.id),
     choose: (npc, choice) => quests.advanceDialogue(choice.questId, npc, choice.id),
@@ -34,7 +34,7 @@ test('mother journal follows the letter, Kovalenko gives directions, and rooftop
   assert.equal(quests.advanceDialogue(id, 'stranger', 'ask-mother-belongings'), false)
   dialogue.openDialogue('Irina', data.dialogues.worker, 'worker')
   dialogue.chooseReply('ask-mother-belongings')
-  assert.match(dialogue.getSnapshot().conversation.text, /soldiers have blocked the door/)
+  assert.match(dialogue.getSnapshot().conversation.text, /soldiers have closed the roof access/)
   assert.equal(quests.isCompleted(id), false)
   assert.equal(quests.advanceDialogue(id, 'worker', 'ask-mother-belongings'), false)
   inventory.openContainer(roof.id)
@@ -55,7 +55,7 @@ test('mother journal follows the letter, Kovalenko gives directions, and rooftop
 test('a journal found early still requires Kovalenko before the quest completes', () => {
   const data = content(), id = 'milena-mother-journal'
   const inventory = new InventoryService(data.items, [], () => 0, [{ itemId: id, quantity: 1 }])
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   const letter = data.quests.find(q => q.id === 'milena-mother-letter')
   quests.restoreState([
     { questId: letter.id, stageIndex: letter.stages.length },

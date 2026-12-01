@@ -45,48 +45,21 @@ test('container placement ownership is inherited and authored values are preserv
 
 test('a location can omit containers and manual loot needs no random table', () => {
   const files = contentFiles()
-  delete files['./locations/factory.json'].containers
-  delete files['./locations/center.json'].containers
-  files['./locations/living-district.json'].containers = [{
-    id: 'manual-box', type: 'crate', x: 620, space: 'outside', items: [{ itemId: 'bandage', quantity: 3 }],
-  }]
-  const removed = new Set()
-  for (const [path, quest] of Object.entries(files)) {
-    if (path.startsWith('./uests/') && quest.stages.some(stage => stage.trigger.kind === 'loot')) {
-      removed.add(quest.id)
-      delete files[path]
-    }
-  }
-  let removedDependent = true
-  while (removedDependent) {
-    removedDependent = false
-    for (const [path, quest] of Object.entries(files)) if (path.startsWith('./uests/') && quest.prerequisites?.some(id => removed.has(id))) {
-      removed.add(quest.id); delete files[path]; removedDependent = true
-    }
-  }
-  const remainingOfferers = new Set(Object.entries(files)
-    .filter(([path]) => path.startsWith('./uests/')).map(([, quest]) => quest.offeredBy))
-  for (const [path, quest] of Object.entries(files)) if (path.startsWith('./uests/')) {
-    quest.stages = quest.stages.filter(stage => stage.trigger.kind !== 'questAccepted' || remainingOfferers.has(stage.trigger.npcId))
-  }
-  for (const [path, dialogue] of Object.entries(files)) if (path.startsWith('./dialogues/')) {
-    for (const node of Object.values(dialogue.nodes)) node.choices = node.choices.filter(choice => !removed.has(choice.acceptQuestId) && !removed.has(choice.questId))
-  }
-  const story = files['./story.json']
-  story.completedFlags = Object.fromEntries(Object.entries(story.completedFlags)
-    .filter(([id]) => !removed.has(id)))
-  story.decisions = story.decisions.filter(decision => !removed.has(decision.questId))
-  story.interactions = story.interactions.filter(object => !removed.has(object.questId))
-  const facts = new Set([...Object.values(story.completedFlags),
-    ...story.decisions.map(decision => decision.id), 'official_exit_ready', 'prologue_complete', 'ending_route'])
-  for (const [path, dialogue] of Object.entries(files)) if (path.startsWith('./dialogues/')) {
-    for (const node of Object.values(dialogue.nodes)) node.choices = node.choices.filter(choice =>
-      Object.keys(choice.storyConditions ?? {}).every(id => facts.has(id)))
-  }
+  const location = { ...structuredClone(files['./locations/factory.json']),
+    id: 'manual', order: 3, connections: {}, buildings: [], furniture: [], taskboards: [] }
+  delete location.npc
+  delete location.containers
+  files['./locations/manual.json'] = location
+  const empty = assembleContent(files)
+  validateContent(empty.data, empty.sources)
+  assert.equal(empty.data.containers.placements.some(piece => piece.locationId === 'manual'), false)
+  location.containers = [{ id: 'manual-box', type: 'crate', x: 620,
+    space: 'outside', items: [{ itemId: 'bandage', quantity: 3 }] }]
   const { data, sources } = assembleContent(files)
   validateContent(data, sources)
-  assert.equal(data.containers.placements.length, 1)
-  assert.deepEqual(data.containers.placements[0].items, [{ itemId: 'bandage', quantity: 3 }])
+  const piece = data.containers.placements.find(piece => piece.id === 'manual-box')
+  assert.deepEqual(piece.items, [{ itemId: 'bandage', quantity: 3 }])
+  assert.equal(piece.lootTable, undefined)
 })
 
 test('location, placement, definition and loot errors identify their authored file', () => {

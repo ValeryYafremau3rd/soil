@@ -35,7 +35,7 @@ test('money stacks at 100, stored money cannot pay, and deposits survive refresh
 })
 
 test('spending the final money frees a purchase slot and failed capacity checks spend nothing', () => {
-  const inventory = setup([...fillers(5), stack('money', 4)])
+  const inventory = setup([...fillers(5), stack('money', content().items.find(item => item.id === 'rope').price + 1)])
   inventory.openContainer('shop')
   const before = inventory.getSnapshot()
   inventory.takeItem('rope')

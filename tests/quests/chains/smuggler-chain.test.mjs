@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { equip } from '../../helpers/inventory.mjs'
 import assert from 'node:assert/strict'
 import { content } from '../../helpers/content.mjs'
 import { validateContent } from '../../../src/app/content/validateContent.ts'
@@ -25,7 +26,7 @@ test('Dusan chain enforces order, night crates, locks, combined barter and atomi
         && (!seed.questId || quests.isActive(seed.questId)) && (!seed.questIds || seed.questIds.some(id => quests.isActive(id)))
         && (!seed.requiresQuest || quests.isCompleted(seed.requiresQuest))
     }, () => 20, () => ({ lockpicking: 20 }), undefined, undefined, (id,itemId) => quests.canTakeDeliveryItem(id,itemId))
-  const quests = new QuestService(data.quests, inventory, text => messages.push(text), time, () => 0)
+  const quests = new QuestService(data.quests, inventory, text => messages.push(text), time, () => 0, undefined, undefined, () => ({ barter: 10 }))
   const locks = new LockpickingService(time, () => 20, data.skills, {
     has: () => inventory.getSnapshot().items.some(item => item.itemId === 'lockpick'),
     canUse: () => inventory.canUseItem('lockpick'), consume: () => inventory.consumeItem('lockpick'),
@@ -65,6 +66,11 @@ test('Dusan chain enforces order, night crates, locks, combined barter and atomi
     inventory.closeMenu()
     if (index === 3) {
       inventory.grantItems([{ itemId:'sun-amulet',quantity:1 }])
+      equip(inventory, 'sun-amulet')
+      inventory.grantItems([{ itemId: 'key-ring', quantity: 1 }])
+      // A nearly full money stack makes the cash reward require an additional slot.
+      inventory.spendMoney(inventory.getSnapshot().money)
+      inventory.grantItems([], 99)
       const room = inventory.getCapacity() - inventory.getSnapshot().items.length
       inventory.grantItems([{ itemId:'cloth',quantity:room }])
       const before = inventory.getSnapshot()
@@ -75,18 +81,18 @@ test('Dusan chain enforces order, night crates, locks, combined barter and atomi
     talk(); dialogue.chooseReply(`smuggler-${index}-deliver`)
     assert.ok(quests.isCompleted(`smuggler-${index}`))
     assert.equal(quests.advanceDialogue(`smuggler-${index}`,'citizen-mechanic',`smuggler-${index}-deliver`),false)
-    if (index === 1) assert.match(dialogue.getSnapshot().conversation.text,/smuggler.*warehouse/)
+    if (index === 1) assert.match(dialogue.getSnapshot().conversation.text,/markings.*parts.*contact/)
     talk(); assert.ok(hasReply('smuggler-trade'))
     assert.equal(hasReply('smuggler-locks'), false)
     dialogue.chooseReply('smuggler-trade')
     assert.equal(inventory.getSnapshot().menu.containerId,'merchant:worker-basic')
     inventory.closeMenu()
   }
-  assert.equal(inventory.getSnapshot().money,40)
+  assert.equal(inventory.getSnapshot().money,109)
   assert.ok(inventory.hasDoorKey('apartments:apartment-12'))
   assert.ok(inventory.getSnapshot().items.some(item=>item.itemId==='triquetra-pendant'))
   assert.ok(quests.getOffer('citizen-mechanic'))
-  const restored = new QuestService(data.quests,inventory)
+  const restored = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   restored.restoreState(quests.getSnapshot().progress)
   assert.ok(restored.isCompleted('smuggler-3'))
   assert.ok(restored.getOffer('citizen-mechanic'))
@@ -136,7 +142,7 @@ test('final apartment job advances on looting and keeps the pistol and five bull
   assert.equal(seed.locked, true)
   assert.equal(seed.questId, undefined)
   const inventory = new InventoryService(data.items, [seed], () => 0)
-  const quests = new QuestService(data.quests, inventory, text => messages.push(text))
+  const quests = new QuestService(data.quests, inventory, text => messages.push(text), undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   assert.equal(quests.acceptFromNpc('smuggler-4', 'citizen-mechanic'), false)
   quests.restoreState([1,2,3].map(i => ({questId:'smuggler-' + i, stageIndex:data.quests.find(q=>q.id==='smuggler-' + i).stages.length})))
   assert.equal(quests.acceptFromNpc('smuggler-4', 'citizen-mechanic'), true)

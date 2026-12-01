@@ -65,9 +65,12 @@ test('accepted persuasive and intimidating dialogue adds the specific alignment 
   const dialogue = new DialogueService(undefined, undefined, undefined, choice => {
     perks.recordAction('dialogueChosen')
     if (choice.approach) perks.recordAction(choice.approach === 'persuasion' ? 'persuaded' : 'intimidated')
-  })
-  for (const id of ['persuade-advice', 'intimidate-advice']) {
-    dialogue.openDialogue('Milos', data.dialogues.stranger, 'stranger')
+  }, { skill: () => 20, day: () => 1, pay: () => true, notify() {} })
+  for (const id of ['persuasive-choice', 'intimidate-money']) {
+    dialogue.openDialogue('Milos', { start: 'hello', nodes: { hello: { text: 'Choose', choices: [
+      { id: 'persuasive-choice', text: 'Persuade', approach: 'persuasion', close: true },
+      { id: 'intimidating-choice', text: 'Intimidate', approach: 'intimidation', close: true },
+    ] } } }, 'stranger')
     dialogue.chooseReply('invalid')
     const before = perks.getSnapshot()
     dialogue.chooseReply(id)
@@ -107,7 +110,7 @@ test('scrapping awards one point only when an item is recovered; rejected and em
     const perks = service()
     const inventory = new InventoryService(data.items, [], () => roll, [{ itemId: 'bent-nails', quantity: 1 }], undefined, undefined, undefined, undefined, () => 20, false, undefined, () => skill, () => ({}), undefined, () => perks.recordAction('itemScrapped'))
     inventory.useItem(0)
-    assert.equal(perks.getSnapshot().counts.hoarder, undefined)
+    assert.equal(perks.getSnapshot().counts.hoarder ?? 0, points)
     inventory.openInventory()
     inventory.useItem(0)
     assert.equal(perks.getSnapshot().counts.hoarder ?? 0, points)

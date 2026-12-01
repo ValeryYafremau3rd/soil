@@ -279,7 +279,7 @@
     "id": "resourceful",
     "group": "resourceful-training",
     "name": "Resourceful",
-    "description": "+1 Scraper, +1 Lockpicking.",
+    "description": "+1 Scavenging, +1 Lockpicking.",
     "itemIds": [],
     "goal": 1,
     "actionPoints": { "resourcefulFinished": 1 },

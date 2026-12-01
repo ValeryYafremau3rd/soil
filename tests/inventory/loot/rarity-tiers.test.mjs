@@ -19,9 +19,9 @@ test('all five tiers are authored, weighted, and supported by locks and rewards'
   }
   const seed = buildContainerSeeds({ ...data.containers,
     lootTables: { ...data.containers.lootTables, 'rarity-scavenge': { ...data.containers.lootTables['rarity-scavenge'], itemIds: 'all' } }, placements: [
-    { id: 'test', locationId: 'factory', type: 'locker', space: 'outside', x: 100, quality: 5, lootTable: 'rarity-scavenge' },
+    { id: 'test', locationId: 'factory', type: 'locker', space: 'outside', x: 100, quality: 5, restock: false, lootTable: 'rarity-scavenge' },
   ] }, data.items)[0]
-  for (const item of data.items.filter(item => ['epic', 'legendary'].includes(item.rarity))) assert.ok(seed.loot.weights[item.id] > 0, item.id)
+  for (const item of data.items.filter(item => ['epic', 'legendary'].includes(item.rarity) && item.randomLoot !== false)) assert.ok(seed.loot.weights[item.id] > 0, item.id)
 })
 
 test('only known carried buffs receive tier colors; sale-only valuables are gold and consumables stay neutral', () => {

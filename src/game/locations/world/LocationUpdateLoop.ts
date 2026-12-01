@@ -91,12 +91,22 @@ export class LocationUpdateLoop {
     ]
     if (blocked) {
       this.updateBlocked(delta, platforms)
+      this.updateLockpickingPose()
 
       return
     }
 
     this.access.services.status.updateRecovery(delta)
     this.updateActive(delta, platforms)
+    this.updateLockpickingPose()
+  }
+
+  /**
+   * Hold the hiding pose while a lock puzzle is open, including its opening frame.
+   * @returns {void} Applies presentation after movement has chosen its animation.
+   */
+  private updateLockpickingPose(): void {
+    if (this.access.services.lockpicking.getSnapshot().puzzle) this.access.hero.crouch()
   }
 
   /**

@@ -10,6 +10,7 @@ import { catalogue, content } from '../helpers/content.mjs'
 // Keep fallback/override fixtures independent of newly authored residents.
 function originalRoster() {
   const data = content()
+  data.locations.sort((a, b) => ['living-district', 'factory', 'center'].indexOf(a.id) - ['living-district', 'factory', 'center'].indexOf(b.id))
   data.npcs = Object.fromEntries(['stranger', 'worker', 'cashier', 'bartender'].map(id => [id, data.npcs[id]]))
   return data
 }
@@ -76,11 +77,9 @@ test('arrival resolves the new time before spawning characters', () => {
   const travel = new TravelService(locations, time)
   const expected = [['factory', 'afternoon', 1520], ['center', 'evening', 1800], ['living-district', 'night', 720]]
   for (const [destination, phase, x] of expected) {
-    const intermediate = locations.find(location => location.id !== destination && location.id !== travel.getSnapshot().currentLocationId)
-    for (const stop of [intermediate.id, destination]) {
-      travel.openTravel()
-      travel.travelTo(stop)
-    }
+    const current = locations.find(location => location.id === travel.getSnapshot().currentLocationId)
+    current.connections = { right: destination }
+    assert.equal(travel.walkToBoundary('right'), true)
     assert.equal(time.getSnapshot().phase, phase)
     const roster = resolveNpcPlacements(npcs, locations, destination, time.getSnapshot().phase)
     assert.equal(roster.find(npc => npc.type === 'worker').x, x)

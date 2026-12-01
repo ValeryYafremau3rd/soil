@@ -15,13 +15,15 @@ function inventoryFor(entry = classes[0]) {
     undefined, undefined, undefined, undefined, () => 99)
 }
 
-test('every class starts with one keyring containing apartment 21 and its building keys within six slots', () => {
+test('classes start without apartment keys and collecting a ring enables its doors', () => {
   validateClasses(classes, data.items.map(item => item.id))
   const ring = data.items.find(item => item.id === 'key-ring')
   assert.deepEqual(ring.keys.map(key => key.doorId), ['apartments:apartment-21', 'apartments'])
   for (const entry of classes) {
     const inventory = inventoryFor(entry)
     assert.ok(inventory.getSnapshot().items.length <= 6)
+    assert.equal(inventory.hasDoorKey('apartments'), false)
+    inventory.grantItems([{ itemId: 'key-ring', quantity: 1 }])
     assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId === 'key-ring'), [{ itemId: 'key-ring', quantity: 1 }])
     assert.equal(inventory.hasDoorKey('apartments'), true)
     assert.equal(inventory.hasDoorKey('apartments:apartment-21'), true)
@@ -31,9 +33,10 @@ test('every class starts with one keyring containing apartment 21 and its buildi
 
 test('using keys opens the list without consumption and exchanges retain their normal transfer behavior', () => {
   const inventory = inventoryFor()
+  inventory.grantItems([{ itemId: 'key-ring', quantity: 1 }])
   const slot = inventory.getSnapshot().items.findIndex(item => item.itemId === 'key-ring')
   inventory.useItem(slot)
-  assert.equal(inventory.getSnapshot().menu, null, 'out-of-menu use is ignored')
+  assert.deepEqual(inventory.getSnapshot().menu, { kind: 'keys', itemId: 'key-ring', quickSlot: true })
   inventory.openInventory()
   const items = inventory.getSnapshot().items
   inventory.useItem(slot)
@@ -53,6 +56,7 @@ test('using keys opens the list without consumption and exchanges retain their n
 
 test('carried keys open matching nighttime doors without lockpicks; other doors and containers stay locked', () => {
   const inventory = inventoryFor()
+  inventory.grantItems([{ itemId: 'key-ring', quantity: 1 }])
   let consumed = 0
   const time = new DayTimeService(1, 'night')
   const locks = new LockpickingService(time, () => 0, data.skills, { has: () => true, consume: () => { consumed++; return true } }, () => 0, () => 0, undefined, inventory.hasDoorKey)
@@ -69,7 +73,7 @@ test('carried keys open matching nighttime doors without lockpicks; other doors 
   locks.close()
   const saved = inventory.saveState()
   inventory.removeItems([{ itemId: 'key-ring', quantity: 1 }])
-  assert.equal(locks.isLocked('apartments'), true)
+  assert.equal(locks.isLocked('apartments'), false, 'the apartment entrance is configured unlocked')
   inventory.restoreState(saved)
   time.nextMorning()
   assert.equal(locks.attempt('apartments:apartment-21', 'Apartment 21', 'apartment-21'), true)

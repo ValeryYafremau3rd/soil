@@ -1,7 +1,7 @@
 {
   "id": "resourceful",
   "name": "Resourceful",
-  "description": "Scrap an item and pick a lock. To scrap, select a scrap item in your inventory and press Enter. To pick a lock, choose three digits whose sum matches the target number. Reward: +1 Scraper and +1 Lockpicking.",
+  "description": "Scrap an item and pick a lock. To scrap, select a scrap item in your inventory and press Enter. To pick a lock, choose three digits whose sum matches the target number. Reward: +1 Scavenging and +1 Lockpicking.",
   "autoStart": true,
   "stages": [
     {

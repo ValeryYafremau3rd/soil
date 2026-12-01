@@ -18,7 +18,7 @@ test('authored weapons grant carried bonuses and retain active-use requirements'
     const item = items.find(item => item.id === id)
     const skill = item.firearm ? 'weapons' : 'martialArts'
     const damage = item.firearm ? 'rangedDamage' : 'meleeDamage'
-    assert.ok(item.skillRequirements[skill] > 1, id)
+    assert.ok(Object.values(item.skillRequirements).some(required => required > 1), id)
     assert.ok(itemBonuses(item).length > 0, id)
     const definitions = { [id]: item }
     const below = { ...trained, baseAttributes: { ...trained.baseAttributes, strength: 1, agility: 1, intelligence: 2, willpower: 1 } }
@@ -49,19 +49,21 @@ const base = createCharacter({ id: 'test', name: 'Test', attributes: {
 }, startingItems: [] })
 
 test('attribute and skill bonuses remain active in bag slots and stop when stored', () => {
-  const gear = [...definitions, { id: 'bag', inventorySlots: 3 },
-    ...Array.from({ length: 5 }, (_, index) => ({ id: `filler${index}` }))]
+  const gear = [...definitions, { id: 'bag', equipmentSlot: 'bag', inventorySlots: 3 },
+    ...Array.from({ length: 6 }, (_, index) => ({ id: `filler${index}` }))]
   const byId = Object.fromEntries(gear.map(item => [item.id, item]))
   const service = new InventoryService(gear,
     [{ id: 'stash', name: 'Stash', locationId: 'test', items: [] }], () => 0,
-    [stack('bag'), ...Array.from({ length: 5 }, (_, index) => stack(`filler${index}`)), stack('charm'), stack('book')])
+    [stack('bag')])
+  service.openInventory(); service.useItem(0); service.closeMenu()
+  service.grantItems([...Array.from({ length: 6 }, (_, index) => stack(`filler${index}`)), stack('charm'), stack('book')])
   const equipped = () => applyCarriedBonuses(base, service.getSnapshot().items, byId)
   const expected = applyCarriedBonuses(base, [stack('charm'), stack('book')], byId)
   assert.deepEqual(service.getSnapshot().items.slice(6), [stack('charm'), stack('book')])
   assert.deepEqual(equipped(), expected)
 
   service.openContainer('stash')
-  service.storeItem('filler0', 1)
+  service.storeItem('filler0', 0)
   assert.deepEqual(equipped(), expected, 'shifting between base and bag slots preserves bonuses')
   service.storeItem('charm', 5)
   assert.deepEqual(equipped(), applyCarriedBonuses(base, [stack('book')], byId))
@@ -75,6 +77,7 @@ test('requirements block repeated use without spending items or restoring health
   let erudition = 4
   const messages = []
   const status = new StatusService()
+  status.restoreState({ health: 50, energy: 50, sanity: 50 })
   const service = new InventoryService([{ ...definitions[1], eruditionRequired: 5 }], [], () => 0,
     [stack('med', 2)], status, undefined, undefined, text => messages.push(text), () => erudition)
   service.openInventory()
@@ -82,7 +85,7 @@ test('requirements block repeated use without spending items or restoring health
   service.useItem(0)
   assert.equal(service.consumeItem('med'), false)
   assert.equal(messages.length, 3)
-  assert.equal(messages[0], 'Requires Erudition 5')
+  assert.equal(messages[0], 'Requires Erudition 5. Your Erudition is 4.')
   assert.equal(status.getSnapshot().health, 50)
   assert.equal(service.getSnapshot().items[0].quantity, 2)
   erudition = 5
@@ -121,7 +124,7 @@ test('authored tools grant passive bonuses while unmet requirements block attemp
       undefined, undefined, undefined, text => messages.push(text), () => untrained.skills.erudition)
     inventory.openInventory()
     inventory.useItem(0)
-    assert.match(messages[0], /Requires (Erudition|Scraper|Martial Arts)/)
+    assert.match(messages[0], /Requires (Erudition|Scavenging|Martial Arts|Intimidation|Athletics)/)
     assert.equal(inventory.getSnapshot().items.length, 1)
   }
 })
@@ -220,7 +223,7 @@ test('containers cannot be consumed, and using the last unit releases its invent
     () => 0, [stack('charm'), stack('food')], status)
   service.openContainer('crate')
   service.useItem(0)
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 50, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 100, sanity: 100 })
   service.useItem(1)
   assert.deepEqual(service.getSnapshot().items, [stack('charm')])
   assert.equal(service.getSnapshot().containers.crate.items[0].quantity, 1)
@@ -230,11 +233,11 @@ test('configuration rejects invalid bonuses, limits, recovery effects, and vital
   for (const patch of [
     { bonus: { attribute: 'strength', amount: 4 } }, { bonus: { attribute: 'unknown', amount: 1 } },
     { bonus: { skill: 'medicine', amount: 11 } }, { bonus: { skill: 'medicine', amount: 0 } },
-    { eruditionRequired: 0 }, { eruditionRequired: 21 }, { eruditionRequired: 1.5 },
+    { eruditionRequired: 0 }, { eruditionRequired: 31 }, { eruditionRequired: 1.5 },
     { bonus: { attribute: 'strength', skill: 'medicine', amount: 1 } },
-    { consumable: true, maxStack: 6 }, { consumable: false, maxStack: 5 },
+    { consumable: true, maxStack: 101 }, { consumable: false, maxStack: 5 },
     { consumable: true, recovery: { health: -1 } }, { consumable: false, recovery: { health: 20 } },
-    { consumable: true, recovery: {} },
+    { consumable: true, recovery: { health: 0 } },
   ]) {
     const { data, sources } = catalogue()
     const item = data.items.find(item => item.id === 'crowbar')

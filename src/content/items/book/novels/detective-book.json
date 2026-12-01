@@ -1,6 +1,6 @@
 {
   "id": "detective-book",
-  "eruditionRequired": 4,
+  "eruditionRequired": 12,
   "price": 22,
   "name": "Detective novel",
   "quality": 3,

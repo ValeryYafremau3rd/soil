@@ -24,7 +24,7 @@ export interface ItemActionAccess extends InventoryAccess {
     | 'canConsumeAtMaximum'>>
   weapons: Pick<InventoryWeapons, 'use'>
   /**
-   * Read current effective Scraper skill.
+   * Read current effective Scavenging skill.
    * @returns {number} Skill points including eligible carried bonuses.
    */
   scraper(): number

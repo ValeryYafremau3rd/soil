@@ -29,7 +29,7 @@ test('every NPC can locate the configured roster in every phase using world plac
         dialogue.chooseReply('back')
       }
       dialogue.chooseReply('back')
-      assert.equal(dialogue.getSnapshot().conversation.text, data.dialogues[npc.dialogueId].nodes[data.dialogues[npc.dialogueId].start].text)
+      assert.equal(dialogue.getSnapshot().conversation.text, data.dialogues[npc.dialogueId].openingLines[0])
       dialogue.chooseReply('goodbye')
       assert.equal(dialogue.getSnapshot().conversation, null)
     }

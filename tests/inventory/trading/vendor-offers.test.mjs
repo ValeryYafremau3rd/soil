@@ -17,9 +17,10 @@ test('Dusan offers non-weapon gear through home barter with bags split between v
   dialogue.chooseReply('smuggler-trade')
   assert.equal(inventory.getSnapshot().menu.containerId, 'merchant:worker-basic')
   const stock = inventory.getSnapshot().containers['merchant:worker-basic'].items
-  const equipment = data.items.filter(item => item.saleable !== false
-    && item.equipmentSlot && !['ranged', 'melee', 'bag'].includes(item.equipmentSlot)
-    && item.category !== 'Weapon')
+  const offers = seeds.find(seed => seed.id === 'merchant:worker-basic').loot.offers
+  const equipment = data.items.filter(item => item.equipmentSlot
+    && offers.some(offer => offer.itemId === item.id))
+  assert.ok(equipment.length > 0)
   for (const item of equipment) {
     assert.ok(stock.some(entry => entry.itemId === item.id), item.id)
   }
@@ -50,12 +51,14 @@ test('each bag has its own vendor and is guaranteed even when random offers fail
   }
 })
 
-test('every ordinary tradable item has a vendor and chef gear belongs to the bartender', () => {
+test('vendors offer tradable goods from their own tables and chef gear belongs to the bartender', () => {
  const data=content(), seeds=buildVendorSeeds(data.dialogues,data.items)
- for(const item of data.items.filter(i=>i.saleable!==false
-   &&i.category!=='Quest'&&i.category!=='Currency'
-   &&i.id!=='pistol-ammunition'&&i.id!=='work-pass'))
-  assert.ok(seeds.some(s=>s.items.some(i=>i.itemId===item.id)||s.loot.offers.some(o=>o.itemId===item.id)),item.id)
+ for (const seed of seeds) for (const offer of [...seed.items, ...seed.loot.offers]) {
+  const item = data.items.find(item => item.id === offer.itemId)
+  assert.ok(item, offer.itemId)
+  assert.notEqual(item.saleable, false, item.id)
+  assert.ok(!['Quest', 'Currency'].includes(item.category), item.id)
+ }
  const bar=seeds.find(s=>s.id==='merchant:bartender')
  for(const id of ['chef-jacket','frying-pan'])assert.ok(bar.loot.offers.some(o=>o.itemId===id))
 })

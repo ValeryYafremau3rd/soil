@@ -17,7 +17,7 @@ function setup(start = []) {
   const seeds=[...buildContainerSeeds(data.containers,data.items),...buildVendorSeeds(data.dialogues,data.items)]
   const inventory=new InventoryService(data.items,seeds,()=>0,start,undefined,undefined,undefined,undefined,()=>99,false,
     id=>{const seed=seeds.find(s=>s.id===id);return (!seed.nightOnly||time.getSnapshot().phase==='night')&&(!seed.questId||quests.isActive(seed.questId))&&(!seed.questIds||seed.questIds.some(id=>quests.isActive(id)))},undefined,undefined,undefined,undefined,(id,itemId)=>quests.canTakeDeliveryItem(id,itemId))
-  quests=new QuestService(data.quests,inventory,undefined,time,()=>0)
+  quests=new QuestService(data.quests, inventory, undefined, time, ()=>0, undefined, undefined, () => ({ barter: 10 }))
   refreshContainersEachMorning(time,inventory)
   const finished=n=>data.quests.filter(q=>/^cashier-[1-5]$/.test(q.id)&&Number(q.id.slice(-1))<=n).map(q=>({questId:q.id,stageIndex:q.stages.length}))
   const act=(id,i)=>{const t=data.quests.find(q=>q.id===id).stages[i].trigger;return quests.advanceDialogue(id,t.npcId,t.choiceId)}
@@ -39,7 +39,7 @@ test('acceptance grants regular goods automatically and pays only after deliveri
     for(let i=1;i<q.stages.length-1;i++)assert.equal(act(id,i),true)
     assert.equal(inventory.getSnapshot().money,money)
     assert.equal(act(id,q.stages.length-1),true);assert.equal(act(id,q.stages.length-1),false)
-    assert.equal(inventory.getSnapshot().money,money+q.reward.money)
+    assert.equal(inventory.getSnapshot().money,money+10)
   }
   for(const id of ['flat-cap','canvas-backpack','work-pass'])assert.ok([...inventory.getSnapshot().items,...inventory.getEquippedItems()].some(i=>i.itemId===id))
 })
@@ -78,7 +78,7 @@ for(const order of [[1,2],[2,1]])test('both delivery objectives are active, can 
   const saved=structuredClone(quests.getSnapshot());quests.restoreState(saved.progress,saved.courierBoard,saved.npcJobs)
   assert.equal(activeQuestStages(q,progress(q.id)).length,1);assert.equal(act(q.id,order[0]),false)
   assert.equal(act(q.id,order[1]),true);assert.equal(progress(q.id).stageIndex,3)
-  assert.equal(act(q.id,3),true);assert.equal(inventory.getSnapshot().money,q.reward.money)
+  assert.equal(act(q.id,3),true);assert.equal(inventory.getSnapshot().money,10)
 })
 
 test('parallel delivery timeout clears individual completions on restart without issuing goods',()=>{

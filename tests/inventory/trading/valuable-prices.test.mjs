@@ -14,7 +14,7 @@ test('all unknown items sell for one; known items use ordinary price rules', () 
 })
 
 test('UI prices and sale proceeds agree, and ordinary storage pays nothing', () => {
-  let barter = 7
+  let barter = 6
   let erudition = 3
   const item = { id: 'valuable', price: 40, eruditionRequired: 12, skillRequirements: { barter: 8 }, requirementMode: 'any' }
   const make = () => new InventoryService([item], [
@@ -43,17 +43,18 @@ test('UI prices and sale proceeds agree, and ordinary storage pays nothing', () 
   assert.equal(make().getPrice(item.id, true), 20, 'education remains the alternative appraisal route')
 })
 
-test('appraisal tiers use Barter; simple first aid and carrying bags need no specialist training', () => {
+test('sale valuables use Barter while equippable valuables retain their practical skills', () => {
   const { data, sources } = catalogue()
   for (const item of data.items) {
     if (item.category === 'Valuable' && item.saleable !== false) {
-      assert.ok(item.skillRequirements.barter >= 2, item.id)
-      assert.equal(item.requirementMode, 'any', item.id)
-      assert.ok(item.price >= 8, item.id)
+      if (!item.equipmentSlot) assert.ok(item.skillRequirements.barter >= 2, item.id)
+      else assert.ok(Object.values(item.skillRequirements).some(level => level > 0), item.id)
+      assert.equal(item.requirementMode, undefined, item.id)
+      assert.ok(item.price >= 1, item.id)
       if (!item.bonus && !item.bonuses?.length && !item.fearResistance) assert.equal(item.rarity, 'common', item.id)
     }
     if (item.category === 'Medical' && !['bandage', 'balm-tin'].includes(item.id)) assert.ok(item.skillRequirements.medicine >= 2, item.id)
-    if (item.inventorySlots) assert.equal(item.skillRequirements, undefined, item.id)
+    if (item.inventorySlots) assert.equal(item.equipmentSlot, 'bag', item.id)
   }
   validateContent(data, sources)
   for (const id of ['postcard', 'map', 'letter', 'sealed-documents', 'radio-meter']) {

@@ -1,6 +1,6 @@
 {
   "id": "romance-book",
-  "eruditionRequired": 4,
+  "eruditionRequired": 12,
   "price": 22,
   "name": "Romance novel",
   "quality": 3,

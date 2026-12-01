@@ -40,7 +40,7 @@ test('only Dusan quest stock generates firearms or ammunition; passes are never 
   }
 })
 
-test('Dusan keeps tools available and unlocks weapons only after the illegal weapon quest', () => {
+test('Dusan keeps tools available and keeps a single tools shop after the illegal weapon quest', () => {
   let completed = false
   const opened = []
   const dialogue = new DialogueService(id => opened.push(id), {
@@ -55,7 +55,8 @@ test('Dusan keeps tools available and unlocks weapons only after the illegal wea
   completed = true
   dialogue.openDialogue('Dusan', data.dialogues['citizen-mechanic'], 'citizen-mechanic')
   dialogue.chooseReply('smuggler-weapons')
-  assert.equal(opened.at(-1), 'merchant:dusan-weapons')
+  assert.equal(opened.at(-1), 'merchant:worker-basic')
+  assert.equal(opened.length, 1, 'the removed weapons reply does not open another shop')
 })
 
 test('balm buffs all five attributes without healing or stacking on reuse', () => {
@@ -88,7 +89,7 @@ test('eligible equipped melee weapons increase attack damage and unequipping rem
   assert.equal(inventory.getWeaponDamageMultiplier('melee'), 1)
 })
 
-test('water never grants Sanity, fish is removed, and duffel grants Scrapper', () => {
+test('water never grants Sanity, fish is removed, and duffel grants Scavenging', () => {
   const byId = Object.fromEntries(data.items.map(item => [item.id, item]))
   assert.equal(byId['canned-fish'], undefined)
   assert.equal(byId['water-bottle'].recovery.sanity, undefined)

@@ -55,7 +55,7 @@ test('every amulet gives 5 to 20 percent fear resistance only while equipped',()
   const {data}=catalogue()
   const definitions=Object.fromEntries(data.items.map(item=>[item.id,item]))
   const amulets=data.items.filter(item=>item.equipmentSlot==='amulet')
-  assert.equal(amulets.length,5)
+  assert.equal(amulets.length,6)
   assert.ok(amulets.every(item=>Number.isInteger(item.fearResistance)&&item.fearResistance>=5&&item.fearResistance<=20))
   for(const amulet of amulets){
     const inventory=new InventoryService(data.items,[],()=>0,[stack(amulet.id)],undefined,undefined,undefined,undefined,()=>20,false,undefined,undefined,()=>skills)

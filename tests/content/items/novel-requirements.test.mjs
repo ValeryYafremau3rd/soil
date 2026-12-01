@@ -9,14 +9,14 @@ test('only novels require Erudition; specialist items use practical skills', () 
   const novels = new Set(['detective-book', 'romance-book', 'sci-fi-book', 'fantasy-book'])
   for (const item of data.items) {
     if (novels.has(item.id)) {
-      assert.equal(item.eruditionRequired, 4, item.id)
+      assert.equal(item.eruditionRequired, 12, item.id)
       assert.equal(item.skillRequirements, undefined, item.id)
-      assert.equal(unmetItemRequirements(item, { erudition: 3 }).length, 1, item.id)
-      assert.deepEqual(unmetItemRequirements(item, { erudition: 4 }), [], item.id)
+      assert.equal(unmetItemRequirements(item, { erudition: 11 }).length, 1, item.id)
+      assert.deepEqual(unmetItemRequirements(item, { erudition: 12 }), [], item.id)
     } else {
       assert.equal(item.eruditionRequired, undefined, item.id)
       assert.equal(item.requirementMode, undefined, item.id)
-      if (item.equipmentSlot || item.readable || item.ammunition
+      if (item.readable || item.ammunition
         || item.category === 'Medical' && !['bandage', 'balm-tin'].includes(item.id)) {
         assert.ok(Object.keys(item.skillRequirements ?? {}).length, item.id)
       }

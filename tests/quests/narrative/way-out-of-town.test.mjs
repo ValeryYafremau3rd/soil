@@ -9,12 +9,12 @@ import { rollCorpseLoot } from '../../../src/domain/combat/patrolCombat.ts'
 function setup(items = []) {
   const data = content()
   const inventory = new InventoryService(data.items, [], () => 0, items)
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.startInitialQuests()
   quests.visitLocation('center')
   const stage = () => quests.getSnapshot().progress.find(entry => entry.questId === 'way-out-of-town').stageIndex
   const addCorpse = () => inventory.addTemporaryContainer({ id: 'titan-corpse', name: 'Titan corpse', locationId: 'factory',
-    items: rollCorpseLoot(data.patrols.types.titan.corpseLoot) })
+    items: rollCorpseLoot(data.patrols.types.titan.corpseLoot.filter(drop => drop.itemId === 'strange-key'), () => 0) })
   return { data, inventory, quests, stage, addCorpse }
 }
 
@@ -60,7 +60,7 @@ test('full inventory leaves the key on the corpse until a successful pickup', ()
 test('escape opening advances only on reaching Center, once, and keeps an early key', () => {
   const data = content()
   const inventory = new InventoryService(data.items, [], () => 0, [{ itemId: 'strange-key', quantity: 1 }])
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.startInitialQuests()
   const stage = () => quests.getSnapshot().progress.find(entry => entry.questId === 'way-out-of-town').stageIndex
   assert.equal(stage(), 0)
@@ -76,7 +76,7 @@ test('escape opening advances only on reaching Center, once, and keeps an early 
 test('Center changes the opening objective to finding a way out', () => {
   const data = content()
   const inventory = new InventoryService(data.items, [])
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.startInitialQuests()
   quests.visitLocation('center')
   const progress = quests.getSnapshot().progress.find(entry => entry.questId === 'way-out-of-town')

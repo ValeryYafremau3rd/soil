@@ -122,7 +122,7 @@ test('footwear in the old armor slot migrates into shoes without returning it to
 test('equipped melee and ranged weapons use authored damage multipliers of at least one',()=>{
  const data=content();const inventory=new InventoryService(data.items,[],()=>0,['knife','compact-pistol','pistol-ammunition'].map(stack),undefined,undefined,undefined,undefined,()=>20,false,undefined,undefined,()=>({weapons:10,martialArts:10}))
  inventory.openInventory();inventory.useItem(0);inventory.useItem(0);inventory.closeMenu()
- assert.equal(inventory.getWeaponDamageMultiplier('melee'),1)
+ assert.equal(inventory.getWeaponDamageMultiplier('melee'),data.items.find(item=>item.id==='knife').damageMultiplier)
  assert.equal(inventory.getWeaponDamageMultiplier('shot'),data.items.find(item=>item.id==='compact-pistol').damageMultiplier)
  assert.ok(inventory.getWeaponDamageMultiplier('shot')>=1)
  assert.equal(inventory.canShoot(),true)

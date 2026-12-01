@@ -16,9 +16,12 @@ test('reading unlocks specialist medicine permanently, including after duplicate
     { id: 'energy', value: 100, max: 100 }, { id: 'sanity', value: 100, max: 100 }])
   let inventory
   const effective = () => applyCarriedBonuses(base, inventory?.getBonusItems() ?? [], definitions)
-  inventory = new InventoryService(data.items, [], () => 0,
+  // Isolate learned-bonus persistence from the separately tested authored book thresholds.
+  const training = data.items.map(item => item.id === 'chemistry-medicine'
+    ? { ...item, skillRequirements: { medicine: required - 2 } } : item)
+  inventory = new InventoryService(training, [], () => 0,
     [{ itemId: 'medical-case', quantity: 2 }, { itemId: 'health-magazine-medicine', quantity: 1 }, { itemId: 'chemistry-medicine', quantity: 1 }],
-    status, undefined, undefined, undefined, () => 10, false, undefined, undefined, () => effective().skills)
+    status, undefined, undefined, undefined, () => 0, false, undefined, undefined, () => effective().skills)
   inventory.openInventory()
   const use = id => inventory.useItem(inventory.getSnapshot().items.findIndex(item => item.itemId === id))
   use('medical-case')
@@ -29,11 +32,12 @@ test('reading unlocks specialist medicine permanently, including after duplicate
   use('chemistry-medicine')
   assert.equal(effective().skills.medicine, required)
   use('medical-case')
-  assert.equal(status.getSnapshot().health, Math.min(100, 40 + definitions['medical-case'].recovery.health))
+  assert.equal(status.getSnapshot().health, 40, 'medical cases grant buffs without healing')
+  assert.equal(inventory.getSnapshot().items.find(item => item.itemId === 'medical-case').quantity, 1)
   inventory.grantItems([{ itemId: 'chemistry-medicine', quantity: 1 }])
   inventory.removeItems([{ itemId: 'chemistry-medicine', quantity: 1 }])
   status.takeDamage(10)
   use('medical-case')
-  assert.equal(status.getSnapshot().health, 100)
+  assert.equal(status.getSnapshot().health, 30, 'learned requirements persist without a carried book')
   assert.ok(!inventory.getSnapshot().items.some(item => item.itemId === 'medical-case'))
 })

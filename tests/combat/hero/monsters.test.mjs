@@ -23,23 +23,23 @@ test('fear aura eligibility is immediate and respects range, hidden heroes, and 
 
 test('monster fear reaches beyond detection, accrues consistently, and notice damage fires once per detection', () => {
   const fear = new MonsterFear(octopus.combat.fear)
-  const target = { x: 600, y: 0, available: true }
+  const target = { x: (octopus.combat.fear.radius + octopus.combat.detectionRadius) / 2, y: 0, available: true }
   assert.equal(detectsHero(source, target, octopus.combat.detectionRadius, true), false)
-  assert.equal(fear.update(1000, source, target, false, true), 4)
+  assert.equal(fear.update(1000, source, target, false, true), octopus.combat.fear.sanityPerSecond)
   target.x = 200
-  assert.equal(fear.update(0, source, target, true, true), 6)
-  assert.equal(fear.update(1000, source, target, true, true), 4)
+  assert.equal(fear.update(0, source, target, true, true), octopus.combat.fear.noticeSanityDamage)
+  assert.equal(fear.update(1000, source, target, true, true), octopus.combat.fear.sanityPerSecond)
   assert.equal(fear.update(0, source, target, false, true), 0)
-  assert.equal(fear.update(0, source, target, true, true), 6)
+  assert.equal(fear.update(0, source, target, true, true), octopus.combat.fear.noticeSanityDamage)
   const smallSteps = new MonsterFear(octopus.combat.fear)
-  assert.equal(Array.from({ length: 20 }, () => smallSteps.update(50, source, target, false, true)).reduce((a,b)=>a+b,0), 4)
+  assert.equal(Array.from({ length: 20 }, () => smallSteps.update(50, source, target, false, true)).reduce((a,b)=>a+b,0), octopus.combat.fear.sanityPerSecond)
 })
 
 test('fear respects range boundaries, unavailable heroes, dead/inactive monsters, and paused time', () => {
   const fear = new MonsterFear(octopus.combat.fear)
-  const target = { x: 840, y: 0, available: true }
-  assert.equal(fear.update(1000, source, target, false, true), 4)
-  assert.equal(fear.update(1000, source, { ...target, x: 841 }, false, true), 0)
+  const target = { x: octopus.combat.fear.radius, y: 0, available: true }
+  assert.equal(fear.update(1000, source, target, false, true), octopus.combat.fear.sanityPerSecond)
+  assert.equal(fear.update(1000, source, { ...target, x: octopus.combat.fear.radius + 1 }, false, true), 0)
   assert.equal(fear.update(1000, source, { ...target, available: false }, true, true), 0)
   assert.equal(fear.update(1000, source, target, true, false), 0)
   assert.equal(fear.update(0, source, target, false, true), 0)
@@ -49,8 +49,8 @@ test('monster hits cost half their actual health damage in sanity only after att
   const combat = new PatrolCombat(octopus.combat)
   combat.engage()
   combat.update(octopus.combat.reactionDelayMs, true, true)
-  assert.equal(combat.health, 320)
-  assert.equal(monsterAttackSanityDamage(combat.finishAttack(true, true)), 18)
+  assert.equal(combat.health, octopus.combat.health)
+  assert.equal(monsterAttackSanityDamage(combat.finishAttack(true, true)), octopus.combat.meleeDamage / 2)
   assert.equal(monsterAttackSanityDamage(combat.finishAttack(true, true)), 0)
   assert.equal(monsterAttackSanityDamage(35), 17.5)
   assert.equal(monsterAttackSanityDamage(-1), 0)

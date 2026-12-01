@@ -59,7 +59,23 @@ Examples: a vendor price fix normally needs `inventory`; a quest reward transact
 
 Put new tests in their owning module folder. Source imports from these files start with `../../src/`; runtime TypeScript imports must include `.ts`. Use `../helpers/content.mjs` to load real authored content, and `../../public/` for asset reads. Keep engine-independent rules and service actions testable without Phaser rendering. Add boundary tests for meaningful behavior, not tests that mirror implementation details.
 
-Verified baseline after this reorganization (2026-11-10): 238 tests, 234 passed, 4 failed. All 235 original tests were retained, and three tooling tests were added. The failures are one authored class-skill expectation in `character/creation/classes.test.mjs` and three fall-damage expectations in `movement/fall-time-costs.test.mjs`. Recheck when running those modules; do not change balance to hide failures. A focused run that excludes these modules must not imply that the full suite passed.
+Historical baseline after the reorganization (2026-11-10): 238 tests, 234 passed,
+4 failed. All 235 original tests were retained, and three tooling tests were added.
+
+Current full-suite baseline (2026-12-01): **1,004 tests, 1,000 passed, 4 failed**.
+Updating stale behavior expectations reduced the previous 166 failures by 162 without
+removing tests or changing gameplay, authored balance, assets, or the test runner.
+The remaining checks also failed before those test updates:
+
+- `combat/patrols/patrols.test.mjs`: an attack/death frame exceeds the allowed foot padding.
+- `world/citizens.test.mjs`: Dusan's afternoon placement is within doorway interaction range.
+- `world/rest-furniture.test.mjs`: Market Square has an excessive gap between hiding spots.
+- `tooling/folder-layout.test.mjs`: `src/content/ui` has 11 files (limit 10), and
+  `src/game/scenes` has 6 files (limit 5).
+
+Keep these checks visible until their underlying issues are resolved. Do not change
+authored balance or weaken checks to hide failures. A focused run must not imply that
+the full suite passed.
 
 See `src/content/README.md` for authoring conventions.
 

@@ -12,6 +12,7 @@ const SECTIONS = {
   lockpicking: 'lockpicking',
   travel: 'travel',
   documents: 'documents',
+  creator: 'creator',
 } as const
 
 const INVENTORY_FIELDS = [

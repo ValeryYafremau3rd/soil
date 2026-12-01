@@ -101,7 +101,7 @@ test('invalid patrol counts, movement ranges, references and crops identify the 
     [data => { data.patrols.types.patrol.walk.steps[0].anchorX = 99999 }, /animations\/walk.json.steps: anchor exceeds/],
     [data => { data.patrols.types.patrol.attack.steps[0].x = 99999 }, /animations\/attack.json.steps: crop exceeds/],
     [data => { data.patrols.types.patrol.death.steps[0].anchorY = 99999 }, /animations\/death.json.steps: anchor exceeds/],
-    [data => { delete data.patrols.types.patrol.frameSize }, /anchored frames require frameSize/],
+    [data => { delete data.patrols.types.patrol.frameSize }, /missing frameSize/],
   ]
   for (const [mutate, pattern] of cases) {
     const { data, sources } = catalogue()
@@ -112,7 +112,7 @@ test('invalid patrol counts, movement ranges, references and crops identify the 
 
 test('attack and death crops fit the sheet and normalized frames without clipping limbs or the baton', () => {
   const definition = content().patrols.types.patrol
-  assert.equal(definition.combat.meleeDamage, 20)
+  assert.equal(definition.combat.meleeDamage, 15)
   assert.ok(definition.attack.steps.length >= 5)
   assert.ok(definition.death.steps.length >= 5)
   const png = readFileSync(new URL(`../../../public/${definition.path}`, import.meta.url))

@@ -18,17 +18,25 @@ test('ordinary and legendary scrap rolls can select every equippable item', () =
       if (definitions[reward.itemId].equipmentSlot) {
         const rolls = [0, 0, (previous + weights[index] / 2) / total]
         assert.deepEqual(scrapReward(skill, definitions, () => rolls.shift()), reward,
-          `${reward.itemId} at Scraper ${skill}`)
+          `${reward.itemId} at Scavenging ${skill}`)
       }
       previous += weights[index]
     }
   }
 })
 
-test('scrapping can recover every equippable item once in the weighted reward pool', () => {
+test('ordinary equipment appears once in scrap rewards while specialty items stay excluded', () => {
   const data = content()
   const rewards = data.skills.scrapping.rewards
-  const equipment = data.items.filter(item => item.equipmentSlot)
+  const specialty = new Set([
+    'certificate', 'enamel-mug', 'light-bulb', 'matchbox', 'multimeter',
+    'photographs', 'pocket-watch', 'smuggler-lock-guide', 'wax-candle',
+  ])
+  for (const id of specialty) {
+    assert.equal(rewards.some(reward => reward.itemId === id), false, id)
+  }
+  const equipment = data.items.filter(item => item.equipmentSlot
+    && item.randomLoot !== false && !specialty.has(item.id))
   assert.ok(equipment.length > 0)
   for (const item of equipment) {
     const entries = rewards.filter(reward => reward.itemId === item.id)

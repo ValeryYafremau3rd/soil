@@ -73,7 +73,7 @@ test('NPC dialogue is optional and placements can be disabled in JSON', () => {
   delete input.npcs['idle-worker'].dialogueId
   delete input.npcs['idle-worker'].schedule
   input.locations.find(location => location.id === 'factory').npc.enabled = false
-  input.locations[2].buildings[0].enabled = false
+  input.locations[2].buildings.push({ ...input.locations[2].buildings[0], id: 'disabled-fixture', enabled: false })
   input.containers.placements[0].enabled = false
   assert.doesNotThrow(() => validateContent(input))
 })

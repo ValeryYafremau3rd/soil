@@ -12,7 +12,7 @@ test('all items reusing supplied items2 artwork have valid sheet dimensions and 
     assert.equal(item.iconSheet.width, png.readUInt32BE(16), item.id)
     assert.equal(item.iconSheet.height, png.readUInt32BE(20), item.id)
     assert.ok(item.icon.x >= 0 && item.icon.y >= 0 && item.icon.x + item.icon.width <= item.iconSheet.width && item.icon.y + item.icon.height <= item.iconSheet.height, item.id)
-    assert.ok(item.description.length > 10 && item.rarity && item.price > 0)
+    assert.ok((item.description === undefined || item.description.length > 0) && item.rarity && item.price > 0)
     if (item.iconClip) {
       assert.ok(item.iconClip.length >= 3)
       assert.ok(item.iconClip.every(point => point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1))

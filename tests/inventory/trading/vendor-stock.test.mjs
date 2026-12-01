@@ -22,7 +22,8 @@ test('Dusan offers his complete stock from the first conversation without comple
     assert.ok(dialogue.getSnapshot().conversation.choices.some(choice => choice.id === 'smuggler-trade'))
     dialogue.chooseReply('smuggler-trade')
     assert.equal(inventory.getSnapshot().menu.containerId, seed.id)
-    assert.deepEqual(inventory.getSnapshot().containers[seed.id].items, seed.items)
+    assert.deepEqual(inventory.getSnapshot().containers[seed.id].items,
+      [...seed.items, { itemId: 'duffel-bag', quantity: 1 }])
     inventory.closeMenu()
   }
 })

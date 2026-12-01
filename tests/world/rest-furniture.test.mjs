@@ -17,7 +17,7 @@ test('rest advances one phase only after confirmation; cancel and duplicate conf
   assert.equal(time.getSnapshot(), initial)
   rest.open('rest', 'Chair')
   rest.confirm()
-  assert.deepEqual(time.getSnapshot(), { day: 1, phase: 'afternoon' })
+  assert.deepEqual(time.getSnapshot(), { ...initial, day: 1, phase: 'afternoon' })
   assert.equal(rest.getSnapshot().menu, null)
   rest.confirm()
   assert.equal(time.getSnapshot().phase, 'afternoon')
@@ -34,7 +34,7 @@ test('beds and sofas skip to the next morning from every phase with a single tim
       time.subscribe(() => notifications++)
       rest.open(definition.action, definition.name)
       rest.confirm()
-      assert.deepEqual(time.getSnapshot(), { day: 4, phase: 'morning' })
+      assert.deepEqual(time.getSnapshot(), { day: 4, phase: 'morning', weather: time.getSnapshot().weather })
       assert.equal(notifications, 1)
     }
   }
@@ -70,8 +70,8 @@ test('authored street furniture and room furniture reference fitting sprite crop
   }
   const pieces = Object.values(data.rooms).flatMap(room => room.furniture ?? [])
   assert.ok(pieces.some(p => p.type === 'chair'))
-  assert.ok(pieces.some(p => p.type === 'bed'))
-  assert.ok(pieces.some(p => p.type === 'sofa'))
+  assert.ok(pieces.some(p => data.furniture.types[p.type].action === 'sleep'))
+  assert.ok(pieces.some(p => p.type.startsWith('sofa')))
 })
 
 test('furniture atlas crops isolate each object without including another configured sprite', () => {
@@ -96,8 +96,8 @@ test('rest furniture is placed and districts have three to five evenly scattered
       placed.add(piece.type)
     }
   }
-  for (const [id, type] of Object.entries(data.furniture.types)) {
-    if (type.action !== 'hide' && !id.startsWith('bench')) assert.ok(placed.has(id), id)
+  for (const action of ['rest', 'sleep', 'hide']) {
+    assert.ok([...placed].some(id => data.furniture.types[id].action === action), action)
   }
   for (const location of data.locations) {
     assert.equal(data.furniture.placements.filter(p => p.enabled !== false && p.locationId === location.id

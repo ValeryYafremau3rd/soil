@@ -1,13 +1,80 @@
-.start-menu { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 36px; border: 1px solid #69717d; border-radius: 6px; background: #1e242c; color: #edf0f4; text-align: center; overflow: auto; }
-.start-menu::backdrop { background: #0d101a77; }
-.start-menu h1 { margin: 0 0 28px; font-size: 28px; }
-.start-menu-actions { display: grid; gap: 12px; }
+﻿.start-menu {
+  position: fixed;
+  inset: auto auto max(28px, env(safe-area-inset-bottom))
+    max(32px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 64px));
+  max-height: calc(100dvh - 56px);
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  color: #edf0f4;
+  text-align: left;
+  overflow: auto;
+  font-family: 'Courier New', monospace;
+}
+
+.start-menu::backdrop {
+  background: linear-gradient(90deg, #080c13ed, #080c1380 35%, #080c1300 75%),
+    linear-gradient(0deg, #080c1399, #080c1300 65%);
+}
+
+.start-menu-heading { margin-bottom: 24px; }
+.start-menu h1 {
+  margin: 0;
+  color: #efe4cc;
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1;
+  letter-spacing: .08em;
+  text-shadow: 0 3px 18px #0009;
+}
+
+.start-menu-actions { display: grid; gap: 4px; }
 .start-menu-actions .ui-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: 44px;
-  border-color: #101419;
-  background: #252d38;
-  color: #edf0f4;
+  padding: 8px 16px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #c9ced3;
+  font-size: 18px;
+  letter-spacing: .09em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
 }
-.start-menu-actions .ui-button:hover { background: #333e4c; }
+
+.start-menu-actions .ui-button:is(:hover, :focus-visible) {
+  border-left-color: #d3b77d;
+  outline: none;
+  background: linear-gradient(90deg, #d3b77d26, #d3b77d00);
+  color: #fff0ce;
+  text-shadow: 0 0 16px #d3b77d44;
+}
+
 .start-menu .game-messages { bottom: 24px; }
+.start-menu-creator {
+  display: inline-block;
+  margin: 24px 0 0 18px;
+  color: #aab2bd;
+  font: 12px/1.6 sans-serif;
+  text-underline-offset: 4px;
+}
+.start-menu-creator:hover { color: #efe4cc; }
+.start-menu-creator:focus-visible {
+  outline: 2px solid #d3b77d;
+  outline-offset: 4px;
+}
+
+@media (max-height: 560px) {
+  .start-menu { bottom: 12px; max-height: calc(100dvh - 24px); }
+  .start-menu-heading { margin-bottom: 12px; }
+  .start-menu h1 { font-size: 36px; }
+  .start-menu-creator { margin-top: 12px; }
+}

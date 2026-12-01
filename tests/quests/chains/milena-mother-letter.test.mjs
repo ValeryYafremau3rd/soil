@@ -39,7 +39,7 @@ test('mother safe needs its key, letter stays after reading, and quest pays exac
   assert.ok(inventory.getSnapshot().items.some(i => i.itemId === 'romance-book'))
   assert.ok(!inventory.getSnapshot().items.some(i => i.itemId === id))
   assert.equal(inventory.getSnapshot().items.find(i => i.itemId === 'pistol-ammunition').quantity, 6)
-  assert.equal(data.items.find(i => i.id === 'old-pistol').skillRequirements.weapons, 6)
+  assert.equal(data.items.find(i => i.id === 'old-pistol').skillRequirements.weapons, 4)
   inventory.refreshContainers('morning')
   assert.deepEqual(inventory.getSnapshot().containers[safe.id].items, [])
 })
@@ -54,11 +54,12 @@ test('weapons follow-up is gated and visited replies stay marked across conversa
   const open = () => dialogue.openDialogue('Milena', data.dialogues.stranger, 'stranger')
   open()
   assert.match(dialogue.getSnapshot().conversation.choices.find(c => c.id === 'mother-safe-weapon').text, /Weapons 1\/2/)
+  const greeting = dialogue.getSnapshot().conversation
   dialogue.chooseReply('mother-safe-weapon')
-  assert.equal(dialogue.getSnapshot().conversation.text, data.dialogues.stranger.nodes.greeting.text)
+  assert.equal(dialogue.getSnapshot().conversation, greeting)
   skill = 2
   open(); dialogue.chooseReply('mother-safe-weapon')
-  assert.match(dialogue.getSnapshot().conversation.text, /Do not tell anyone/)
+  assert.match(dialogue.getSnapshot().conversation.text, /don't tell anyone/)
   dialogue.chooseReply('back')
   assert.equal(dialogue.getSnapshot().conversation.choices.find(c => c.id === 'mother-safe-weapon').visited, true)
   dialogue.closeDialogue(); open()
@@ -69,7 +70,7 @@ test('full inventory rejects the safe key without accepting the quest', () => {
   const data = content(), id = 'milena-mother-letter'
   const inventory = new InventoryService(data.items, [], () => 0,
     Array.from({ length: 6 }, () => ({ itemId: 'rope', quantity: 1 })))
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.startInitialQuests()
   const first = data.quests.find(q => q.id === 'first-steps')
   quests.restoreState(quests.getSnapshot().progress.map(q => q.questId === first.id ? { ...q, stageIndex: first.stages.length } : q))

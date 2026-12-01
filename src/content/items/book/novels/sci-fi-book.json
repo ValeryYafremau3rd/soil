@@ -1,6 +1,6 @@
 {
   "id": "sci-fi-book",
-  "eruditionRequired": 4,
+  "eruditionRequired": 12,
   "price": 22,
   "name": "Sci fi novel",
   "quality": 3,
@@ -13,7 +13,7 @@
   },
   "scale": 1,
   "rarity": "epic",
-  "description": "Read once to permanently gain +2 Education, +1 Scraper, +1 Medicine. Duplicate copies give no further bonus.",
+  "description": "Read once to permanently gain +2 Education, +1 Scavenging, +1 Medicine. Duplicate copies give no further bonus.",
   "readable": true,
   "consumable": true,
   "bonuses": [

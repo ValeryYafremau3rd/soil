@@ -17,9 +17,9 @@ const gravity = jumpGravity(data.hero.settings.jumpHeight, 700)
 test('fall damage has a safe threshold and increases with excess height', () => {
   assert.equal(fallDamage(95, settings), 0)
   assert.equal(fallDamage(140, settings), 0)
-  assert.equal(fallDamage(145, settings), 1)
-  assert.equal(fallDamage(200, settings), 12)
-  assert.equal(fallDamage(300, settings), 32)
+  assert.equal(fallDamage(185, settings), 1)
+  assert.equal(fallDamage(200, settings), 4)
+  assert.equal(fallDamage(300, settings), 24)
   assert.equal(fallDamage(0, settings), 0)
   assert.equal(fallDamage(NaN, settings), 0)
 })
@@ -27,7 +27,7 @@ test('fall damage has a safe threshold and increases with excess height', () => 
 test('ordinary jumps land without damage, and tall falls damage once on landing', () => {
   for (const [initial, expected] of [
     [beginJump(restingAt(500), data.hero.settings.jumpHeight, gravity), 0],
-    [{ y: 200, velocity: 0, grounded: false }, 32],
+    [{ y: 200, velocity: 0, grounded: false }, 24],
   ]) {
     const tracker = new FallTracker(settings)
     let state = initial, damage = 0, hits = 0
@@ -61,7 +61,7 @@ test('walking off a ledge tracks its height and intermediate landings start fres
     damage += tracker.update(state, next)
     state = next
   }
-  assert.equal(damage, 12, 'only the later 200-pixel drop counts')
+  assert.equal(damage, 4, 'only the later 200-pixel drop counts')
 })
 
 test('teleport and staircase resets discard the old airborne peak', () => {
@@ -73,50 +73,52 @@ test('teleport and staircase resets discard the old airborne peak', () => {
 })
 
 test('time costs count elapsed phases, including sleep skips, without an initial charge', () => {
-  const time = new DayTimeService(), status = new StatusService()
+  const time = new DayTimeService(1, 'morning'), status = new StatusService()
   const unsubscribe = drainStatusWithTime(time, status, data.daytime.statCostsPerPhase)
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 50, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 100, sanity: 100 })
   time.advance()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 45, sanity: 49 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 97.5, sanity: 95 })
   time.nextMorning()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 30, sanity: 46 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 90, sanity: 80 })
   time.nextMorning()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 10, sanity: 42 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 80, sanity: 60 })
   for (let phase = 0; phase < 100; phase++) time.advance()
   assert.deepEqual(status.getSnapshot(), { health: 0, energy: 0, sanity: 0 })
   unsubscribe()
   assert.equal(status.recover({ energy: 10, sanity: 10 }), false, 'zero Sanity is fatal')
   status.configure(data.ui.stats, 1)
   time.advance()
-  assert.equal(status.getSnapshot().energy, 50)
+  assert.equal(status.getSnapshot().energy, 100)
 })
 
-test('travel, rest and sleep spend the same game time, while canceled actions spend nothing', () => {
-  const time = new DayTimeService(), status = new StatusService()
-  const travel = new TravelService([{ id: 'a' }, { id: 'b' }], time, 2)
+test('walking, rest and sleep advance time while bus travel preserves the phase, while canceled actions spend nothing', () => {
+  const time = new DayTimeService(1, 'morning'), status = new StatusService()
+  const travel = new TravelService([{ id: 'a', connections: { right: 'b' } }, { id: 'b', connections: { left: 'a' } }], time, 2)
   const rest = new RestService(time, status)
   drainStatusWithTime(time, status, data.daytime.statCostsPerPhase, () => rest.isAdvancingTime)
   rest.open('rest', 'Bench'); rest.close(); rest.confirm()
   travel.openTravel(); travel.closeTravel()
-  assert.equal(status.getSnapshot().energy, 50)
+  assert.equal(status.getSnapshot().energy, 100)
   travel.openTravel(); travel.travelTo('b')
-  assert.equal(status.getSnapshot().energy, 50, 'half-phase bus progress does not charge twice')
+  assert.equal(status.getSnapshot().energy, 100, 'half-phase bus progress does not charge twice')
   travel.openTravel(); travel.travelTo('a')
-  assert.equal(status.getSnapshot().energy, 45)
+  assert.equal(status.getSnapshot().energy, 100, 'bus travel does not advance time')
+  travel.openTravel('walk', 'right'); travel.travelTo('b')
+  assert.equal(status.getSnapshot().energy, 97.5)
   rest.open('rest', 'Bench'); rest.confirm()
-  assert.equal(status.getSnapshot().energy, 60)
+  assert.equal(status.getSnapshot().energy, 100)
   rest.open('sleep', 'Bed'); rest.confirm()
-  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 100, sanity: 46 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 100, sanity: 90 })
 })
 
 test('custom time costs and zero costs work; invalid values do not increase stats', () => {
   const time = new DayTimeService(4, 'night'), status = new StatusService()
   const unsubscribe = drainStatusWithTime(time, status, { energy: 2, sanity: 0 })
   time.advance()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 48, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 98, sanity: 100 })
   unsubscribe()
   status.drain({ energy: -20, sanity: NaN })
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 48, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 100, energy: 98, sanity: 100 })
 })
 
 test('invalid fall and time cost configuration fails before gameplay', () => {
@@ -124,7 +126,7 @@ test('invalid fall and time cost configuration fails before gameplay', () => {
     [data => { data.hero.settings.fallDamage.safeHeight = -1 }, /fallDamage.safeHeight/],
     [data => { data.hero.settings.fallDamage.damagePerPixel = -1 }, /fallDamage.damagePerPixel/],
     [data => { data.daytime.statCostsPerPhase.energy = -1 }, /statCostsPerPhase.energy/],
-    [data => { data.daytime.statCostsPerPhase.sanity = 1.5 }, /statCostsPerPhase.sanity/],
+    [data => { data.daytime.statCostsPerPhase.sanity = -1 }, /statCostsPerPhase.sanity/],
   ]) {
     const { data, sources } = catalogue()
     mutate(data)

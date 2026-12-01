@@ -16,9 +16,12 @@ test('human corpse drops use independent configured probabilities', () => {
     ['red-star', 0.05], ['leather-belt', 0.05], ['leather-boots', 0.05],
   ].map(([itemId, chance]) => ({ itemId, min: 1, max: 1, chance }))
   for (const type of ['patrol', 'solider']) {
-    const drops = data.patrols.types[type].corpseLoot
-    assert.deepEqual(drops, expected)
-    assert.deepEqual(rollCorpseLoot(drops, () => 0), expected.map(({ itemId }) => ({ itemId, quantity: 1 })))
+    const drops = data.patrols.types[type].corpseLoot.filter(drop => drop.itemId !== 'money')
+    const authored = type === 'solider'
+      ? [...expected, { itemId: 'soldier-pocket-note', min: 1, max: 1, chance: 0.05 }]
+      : expected
+    assert.deepEqual(drops, authored)
+    assert.deepEqual(rollCorpseLoot(drops, () => 0), authored.map(({ itemId }) => ({ itemId, quantity: 1 })))
     assert.deepEqual(rollCorpseLoot(drops, () => 0.5), [])
     assert.deepEqual(rollCorpseLoot(drops, () => 0.05), expected.slice(0, 3).map(({ itemId }) => ({ itemId, quantity: 1 })))
     for (const drop of drops) {
@@ -32,7 +35,7 @@ test('human corpse drops use independent configured probabilities', () => {
 test('corpse pickup respects partial stacks and capacity, pays nothing and cannot duplicate or refill', () => {
   const messages = []
   const inventory = new InventoryService(data.items, [], () => 0, [
-    { itemId: 'pistol-ammunition', quantity: 4 }, { itemId: 'money', quantity: 8 },
+    { itemId: 'pistol-ammunition', quantity: 5 }, { itemId: 'money', quantity: 8 },
     ...['key-ring', 'rope', 'flask', 'lighter'].map(itemId => ({ itemId, quantity: 1 })),
   ], undefined, undefined, undefined, message => messages.push(message))
   inventory.addTemporaryContainer(body)
@@ -41,7 +44,7 @@ test('corpse pickup respects partial stacks and capacity, pays nothing and canno
   assert.deepEqual(inventory.getSnapshot().containers[body.id].items, body.items, 'cancel keeps loot')
   inventory.openContainer(body.id)
   inventory.takeAll()
-  assert.equal(inventory.getSnapshot().items[0].quantity, 5)
+  assert.equal(inventory.getSnapshot().items[0].quantity, 6)
   assert.deepEqual(inventory.getSnapshot().containers[body.id].items, [
     { itemId: 'pistol-ammunition', quantity: 1 }, { itemId: 'bandage', quantity: 2 },
   ])
@@ -57,7 +60,7 @@ test('corpse pickup respects partial stacks and capacity, pays nothing and canno
   inventory.refreshContainers('morning'); inventory.refreshContainers('night')
   inventory.openContainer(body.id); inventory.takeAll()
   assert.deepEqual(inventory.getSnapshot().containers[body.id].items, [], 'reopening, duplicate registration and phases never reroll')
-  assert.equal(inventory.getSnapshot().items.filter(item => item.itemId === 'pistol-ammunition').reduce((sum, item) => sum + item.quantity, 0), 6)
+  assert.equal(inventory.getSnapshot().items.filter(item => item.itemId === 'pistol-ammunition').reduce((sum, item) => sum + item.quantity, 0), 7)
   assert.equal(inventory.getSnapshot().items.find(item => item.itemId === 'bandage').quantity, 2)
 })
 
@@ -102,7 +105,7 @@ test('corpse drop content validates item references, ranges and duplicate item I
   for (const mutate of [
     drops => { drops[0].itemId = 'missing' },
     drops => { drops[0].min = -1 },
-    drops => { drops[0].min = 3 },
+    drops => { drops[0].min = drops[0].max + 1 },
     drops => { drops[0].max = 1.5 },
     drops => { drops[1].itemId = drops[0].itemId },
   ]) {

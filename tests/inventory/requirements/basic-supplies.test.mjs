@@ -21,6 +21,7 @@ test('food, drinks and basic first aid restore vitals repeatedly with zero skill
     for (let use = 0; use < 2; use++) {
       const before = status.getSnapshot()
       inventory.useItem(0)
+      status.updateRecovery(item.recoveryDurationMs ?? 0)
       for (const [vital, amount] of Object.entries(item.recovery)) {
         assert.equal(status.getSnapshot()[vital], Math.min(status.getLimits()[vital], before[vital] + amount), `${item.id}: ${vital}`)
       }

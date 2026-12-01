@@ -18,18 +18,18 @@ test('either education or training reveals and enables an alternative item', () 
     assert.equal(uses, 1)
     assert.deepEqual(inventory.getSnapshot().items, [])
   }
-  assert.equal(understandsItem(item, 11, { medicine: 9 }), false)
-  assert.equal(unmetItemRequirements(item, { erudition: 11, medicine: 9 }).length, 2)
+  assert.equal(understandsItem(item, 0, { medicine: 9 }), false)
+  assert.equal(unmetItemRequirements(item, { erudition: 0, medicine: 9 }).length, 2)
 })
 
-test('failed alternatives conceal skill thresholds without spending items, and skill loss disables use again', () => {
+test('failed alternatives explain current skill thresholds without spending items, and skill loss disables use again', () => {
   let skills = { erudition: 1, medicine: 9 }
   const item = { id: 'med', requirementMode: 'any', eruditionRequired: 12, skillRequirements: { medicine: 10 }, consumable: true, maxStack: 5 }
   const messages = []
   const inventory = new InventoryService([item], [], () => 0, [{ itemId: 'med', quantity: 2 }], undefined,
     undefined, undefined, message => messages.push(message), () => skills.erudition, false, undefined, undefined, () => skills)
   assert.equal(inventory.consumeItem('med'), false)
-  assert.equal(messages[0], 'Requires Erudition 12')
+  assert.match(messages[0], /Requires Erudition 12.*Erudition is 1.*Requires Medicine 10/ )
   assert.equal(inventory.getSnapshot().items[0].quantity, 2)
   skills = { ...skills, medicine: 10 }
   assert.equal(inventory.understandsItem('med'), true)
@@ -59,7 +59,7 @@ test('alternative mode rejects typos and missing alternative skills', () => {
   }
 })
 
-test('education thresholds exceed all specialized alternatives and invalid authored thresholds fail', () => {
+test('legacy alternative gates retain validation while authored books use practical training', () => {
   const { data } = catalogue()
   for (const item of data.items.filter(item => item.requirementMode === 'any')) {
     for (const required of Object.values(item.skillRequirements)) assert.ok(item.eruditionRequired > required, item.id)
@@ -67,18 +67,20 @@ test('education thresholds exceed all specialized alternatives and invalid autho
   for (const level of [4, 5]) {
     const { data, sources } = catalogue()
     const item = data.items.find(item => item.id === 'pliers')
+    item.requirementMode = 'any'
+    item.skillRequirements = { scraper: 5 }
     item.eruditionRequired = level
     assert.throws(() => validateContent(data, sources), /education must exceed/)
   }
-  assert.equal(data.items.find(item => item.id === 'health-magazine-erudition').eruditionRequired, 4)
+  assert.equal(data.items.find(item => item.id === 'health-magazine-erudition').skillRequirements.medicine, 4)
 })
 
 test('requirement states distinguish fulfilled, unmet, and unused alternatives', () => {
   const item = { id: 'tool', eruditionRequired: 12, skillRequirements: { scraper: 8 }, requirementMode: 'any' }
   const states = skills => itemRequirementStates(item, skills).map(entry => entry.state)
   assert.deepEqual(states({ erudition: 3, scraper: 4 }), ['unmet', 'unmet'])
-  assert.deepEqual(states({ erudition: 12, scraper: 4 }), ['fulfilled', 'irrelevant'])
+  assert.deepEqual(states({ erudition: 12, scraper: 4 }), ['fulfilled', 'fulfilled'])
   assert.deepEqual(states({ erudition: 3, scraper: 8 }), ['irrelevant', 'fulfilled'])
   assert.deepEqual(states({ erudition: 12, scraper: 8 }), ['fulfilled', 'fulfilled'])
-  assert.deepEqual(itemRequirementStates({ ...item, requirementMode: undefined }, { erudition: 12, scraper: 4 }).map(entry => entry.state), ['fulfilled', 'unmet'])
+  assert.deepEqual(itemRequirementStates({ ...item, requirementMode: undefined }, { erudition: 12, scraper: 4 }).map(entry => entry.state), ['fulfilled', 'fulfilled'])
 })

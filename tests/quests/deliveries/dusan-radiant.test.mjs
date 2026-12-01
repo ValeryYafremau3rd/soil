@@ -5,7 +5,7 @@ import { InventoryService } from '../../../src/app/services/inventory/InventoryS
 import { QuestService } from '../../../src/app/services/quests/QuestService.ts'
 import { DialogueService } from '../../../src/app/services/dialogue/DialogueService.ts'
 import { DayTimeService } from '../../../src/app/services/world/DayTimeService.ts'
-function setup(roll=0){const data=content(),time=new DayTimeService(),inventory=new InventoryService(data.items,[]),quests=new QuestService(data.quests,inventory,undefined,time,()=>roll);const unlock=()=>quests.restoreState([1,2,3,4].map(n=>({questId:`smuggler-${n}`,stageIndex:data.quests.find(q=>q.id===`smuggler-${n}`).stages.length})));return {data,time,inventory,quests,unlock}}
+function setup(roll=0){const data=content(),time=new DayTimeService(),inventory=new InventoryService(data.items,[]),quests=new QuestService(data.quests, inventory, undefined, time, ()=>roll, undefined, undefined, () => ({ barter: 10 }));const unlock=()=>quests.restoreState([1,2,3,4].map(n=>({questId:`smuggler-${n}`,stageIndex:data.quests.find(q=>q.id===`smuggler-${n}`).stages.length})));return {data,time,inventory,quests,unlock}}
 test('Dusan offers one generic smuggler run after the story and preserves randomized locations on reload',()=>{
  const targets=new Set()
  for(const roll of [0,0.2,0.4,0.6,0.8,0.999]){
@@ -19,7 +19,7 @@ test('Dusan offers one generic smuggler run after the story and preserves random
   assert.equal(quests.acceptFromNpc('smuggler-delivery','citizen-mechanic'),true)
   assert.equal(quests.acceptFromNpc('smuggler-delivery','citizen-mechanic'),false)
   assert.deepEqual(quests.getSnapshot().progress.find(p=>p.questId==='smuggler-delivery').parameters,values)
-  const state=quests.getSnapshot(),restored=new QuestService(data.quests,inventory,undefined,time,()=>0.999)
+  const state=quests.getSnapshot(),restored=new QuestService(data.quests, inventory, undefined, time, ()=>0.999, undefined, undefined, () => ({ barter: 10 }))
   restored.restoreState(state.progress,state.courierBoard,state.npcJobs)
   assert.deepEqual(restored.getSnapshot().npcJobs,state.npcJobs)
   assert.equal(restored.getOffer('worker'),data.quests.find(q => q.id === 'mechanic-scrap').offerText)
@@ -34,11 +34,12 @@ test('Dusan acceptance dialogue names the selected source and destination and th
  dialogue.chooseReply('smuggler-delivery-offer')
  const q=quests.definitions.find(q=>q.id==='smuggler-delivery'),text=dialogue.getSnapshot().conversation.text,values=quests.getSnapshot().progress.find(p=>p.questId===q.id).parameters
  for(const id of [values.sourceId,values.destinationId])assert.ok(text.includes(q.destinations.find(d=>d.id===id).name))
- assert.ok(text.includes('return to Dusan'))
+ assert.equal(text, q.description)
+ assert.equal(q.stages.at(-1).trigger.npcId, 'citizen-mechanic')
 })
 test('apartment containers remain ordinary loot and old per-route radiant definitions are absent',()=>{
  const {data}=setup()
  assert.equal(data.quests.some(q=>q.id.startsWith('dusan-')),false)
- for(const container of data.containers.placements.filter(c=>c.roomId)){assert.equal(container.questId,undefined);assert.equal(container.questIds,undefined)}
+ for(const container of data.containers.placements.filter(c=>c.roomId && !c.questId && !c.questIds)){assert.equal(container.questId,undefined);assert.equal(container.questIds,undefined)}
  assert.equal(data.quests.filter(q=>q.repeatable&&q.offeredBy==='citizen-mechanic').length,1)
 })

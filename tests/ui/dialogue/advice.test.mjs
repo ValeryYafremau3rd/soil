@@ -19,16 +19,16 @@ test('social choices show current effective skills and advice has a single Persu
     { config: data.advice, skill: () => persuasion, day: () => 1, onAsked: () => {} })
   dialogue.openDialogue('Milos', data.dialogues.stranger, 'stranger')
   let choices = dialogue.getSnapshot().conversation.choices
-  assert.equal(choices.find(choice => choice.id === 'advice').text, '[Persuade 7] Could you share some advice?')
+  assert.equal(choices.find(choice => choice.id === 'advice').text, '[Persuasion 7] Could you share some advice?')
   assert.equal(choices.some(choice => choice.id === 'persuade-advice'), false)
-  assert.equal(choices.find(choice => choice.id === 'intimidate-money').text, '[Intimidate 4] Hand over your Thalers. Now.')
+  assert.equal(choices.find(choice => choice.id === 'intimidate-money').text, '[Intimidation 4] Hand over your Thalers. Now.')
   assert.equal(choices.some(choice => choice.id === 'intimidate-advice'), false)
   persuasion = 10
   intimidation = 8
   dialogue.openDialogue('Milos', data.dialogues.stranger, 'stranger')
   choices = dialogue.getSnapshot().conversation.choices
-  assert.match(choices.find(choice => choice.id === 'advice').text, /^\[Persuade 10\]/)
-  assert.match(choices.find(choice => choice.id === 'intimidate-money').text, /^\[Intimidate 8\]/)
+  assert.match(choices.find(choice => choice.id === 'advice').text, /^\[Persuasion 10\]/)
+  assert.match(choices.find(choice => choice.id === 'intimidate-money').text, /^\[Intimidation 8\]/)
   dialogue.chooseReply('advice')
   assert.equal(accepted.at(-1).approach, 'persuasion')
 })

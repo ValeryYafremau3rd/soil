@@ -44,10 +44,10 @@ test('floating success feedback and bottom notifications have independent lifeti
 test('every full-inventory pickup and take-all attempt notifies, while partial stacks can still accept items', () => {
   const messages = new MessageService()
   const inventory = new InventoryService(content().items, [{ id: 'box', name: 'Box', locationId: 'test', items: [{ itemId: 'pistol-ammunition', quantity: 2 }] }],
-    () => 0, [{ itemId: 'pistol-ammunition', quantity: 4 }, { itemId: 'work-pass', quantity: 5 }], undefined, undefined, undefined, messages.show)
+    () => 0, [{ itemId: 'pistol-ammunition', quantity: 5 }, { itemId: 'work-pass', quantity: 5 }], undefined, undefined, undefined, messages.show)
   inventory.openContainer('box')
   inventory.takeItem('pistol-ammunition', 0)
-  assert.equal(inventory.getSnapshot().items[0].quantity, 5)
+  assert.equal(inventory.getSnapshot().items[0].quantity, 6)
   assert.equal(messages.getSnapshot().messages.length, 0)
   const before = inventory.getSnapshot()
   inventory.takeItem('pistol-ammunition', 0)
@@ -65,7 +65,7 @@ function turnInSetup(startingItems, reward) {
   if (reward) definition.reward = reward
   const messages = new MessageService()
   const inventory = new InventoryService(data.items, [], () => 0, startingItems, undefined, undefined, undefined, messages.show)
-  const quests = new QuestService([definition], inventory, messages.show)
+  const quests = new QuestService([definition], inventory, messages.show, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.openBoard()
   quests.accept(definition.id)
   quests.advanceDialogue(definition.id, 'bartender', 'delivery-notice')
@@ -99,20 +99,20 @@ test('a reward that does not fit leaves turn-in items, money, and quest unchange
 
 test('reward quantity must fit completely including partial ammo stacks; no partial items or money are granted', () => {
   const reward = { items: [{ itemId: 'service-pistol', quantity: 1 }, { itemId: 'pistol-ammunition', quantity: 5 }], money: 8 }
-  const { inventory, deliver } = turnInSetup([{ itemId: 'rope', quantity: 1 }, { itemId: 'work-pass', quantity: 4 }, { itemId: 'pistol-ammunition', quantity: 4 }], reward)
+  const { inventory, deliver } = turnInSetup([{ itemId: 'rope', quantity: 1 }, { itemId: 'work-pass', quantity: 4 }, { itemId: 'pistol-ammunition', quantity: 5 }], reward)
   const before = inventory.getSnapshot()
   assert.equal(deliver(), false)
   assert.equal(inventory.getSnapshot(), before)
   inventory.removeItems([{ itemId: 'work-pass', quantity: 2 }])
   assert.equal(deliver(), true)
-  assert.equal(inventory.getSnapshot().money, 8)
-  assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId === 'pistol-ammunition').map(item => item.quantity), [5, 4])
+  assert.equal(inventory.getSnapshot().money, 10)
+  assert.deepEqual(inventory.getSnapshot().items.filter(item => item.itemId === 'pistol-ammunition').map(item => item.quantity), [6, 4])
 })
 
 test('money-only reward works with a full inventory and is paid once', () => {
   const { inventory, deliver } = turnInSetup([{ itemId: 'rope', quantity: 1 }, { itemId: 'work-pass', quantity: 5 }], { money: 7 })
   assert.equal(deliver(), true)
-  assert.equal(inventory.getSnapshot().money, 7)
+  assert.equal(inventory.getSnapshot().money, 10)
   assert.equal(deliver(), false)
-  assert.equal(inventory.getSnapshot().money, 7)
+  assert.equal(inventory.getSnapshot().money, 10)
 })

@@ -193,8 +193,19 @@ export class Hero {
 
     this.standAt(x, y)
     this.hidden = { id, depth: this.sprite.depth }
+    this.crouch()
+    this.sprite.setDepth(depth - 0.01)
+  }
+
+  /**
+   * Hold the crouched pose shared by hiding and lockpicking.
+   * @returns {void} Changes presentation without granting hiding protection.
+   */
+  crouch(): void {
+    if (this.actionLocked || !this.movement.grounded) return
+
     this.sprite.anims.stop()
-    this.sprite.setTexture(this.appearance.frameKey(HERO_ACTION.jump, 0)).setDepth(depth - 0.01)
+    this.sprite.setTexture(this.appearance.frameKey(HERO_ACTION.jump, 0))
   }
 
   /**

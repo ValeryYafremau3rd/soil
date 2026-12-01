@@ -101,7 +101,7 @@ export class VehicleSearchService {
         inside: {
           text: 'The lock is open. Search for useful parts or valuables. Contents refresh each morning.',
           choices: [
-            { id: 'parts', text: `[Scraper ${rules.scraper}] Find valuable parts.`, close: true },
+            { id: 'parts', text: `[Scavenging ${rules.scraper}] Find valuable parts.`, close: true },
             { id: 'valuables', text: `[Barter ${rules.barter}] Find valuable items.`, close: true },
             leave,
           ]

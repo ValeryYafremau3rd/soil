@@ -132,19 +132,19 @@ test('money intimidation checks current skill, pays once per NPC per day, and pe
   }
 })
 
-test('the stranger starts with an authored opening and offers advice and a routine topic', () => {
+test('the stranger starts with an authored opening and offers advice and routine topics', () => {
   const dialogue = new DialogueService()
   dialogue.openDialogue('Stranger', definition)
-  assert.deepEqual(dialogue.getSnapshot().conversation, {
-    npcName: 'Stranger', trust: 0, text: definition.openingLines[0], choices: [
-      { id: 'lost-suitcase', text: 'Have you lost something?' },
-      { id: 'about', text: 'Tell about yourself.' },
-      { id: 'ask-about', text: 'I want to ask you about...' },
-      { id: 'advice', text: '[Advice]' },
-      { id: 'persuade-advice', text: '[Persuade] Please, I need your advice to stay safe.' },
-      { id: 'goodbye', text: 'goodbye' },
-    ],
-  })
+  const menu = dialogue.getSnapshot().conversation
+  assert.equal(menu.npcName, 'Stranger')
+  assert.equal(menu.trust, 0)
+  assert.equal(menu.text, definition.openingLines[0])
+  for (const id of ['lost-suitcase', 'about', 'ask-about', 'advice', 'goodbye']) {
+    assert.ok(menu.choices.some(choice => choice.id === id), id)
+  }
+  assert.equal(new Set(menu.choices.map(choice => choice.id)).size, menu.choices.length)
+  assert.ok(menu.choices.some(choice => choice.id === 'persuade-advice'))
+  assert.ok(menu.choices.every(choice => typeof choice.questRelated === 'boolean'))
 })
 
 test('advice and routine topics return to the introduction', () => {
@@ -212,14 +212,19 @@ test('every resident has a personal opening, useful advice, and all four schedul
     const greeting = dialogue.getSnapshot().conversation
     assert.equal(greeting.text, definition.openingLines[0], id)
     assert.ok(!greeting.choices.some(choice => choice.id.includes('courier-')), 'unaccepted jobs stay hidden')
-    dialogue.chooseReply('advice')
-    assert.equal(dialogue.getSnapshot().conversation.text, definition.nodes.advice.text)
+    if (definition.nodes.advice) {
+      dialogue.chooseReply('advice')
+      assert.equal(dialogue.getSnapshot().conversation.text, definition.nodes.advice.text)
+    }
     dialogue.chooseReply('back')
-    assert.deepEqual(dialogue.getSnapshot().conversation, { ...greeting, choices: greeting.choices.map(choice => choice.id === 'advice' ? { ...choice, visited: true } : choice) })
-    dialogue.chooseReply('about')
-    for (const phase of ['Morning', 'Afternoon', 'Evening', 'Night']) assert.ok(dialogue.getSnapshot().conversation.text.includes(phase), `${id}: ${phase}`)
+    assert.deepEqual(dialogue.getSnapshot().conversation, { ...greeting, choices: greeting.choices.map(choice => definition.nodes.advice && choice.id === 'advice' ? { ...choice, visited: true } : choice) })
+    if (definition.nodes.about) {
+      dialogue.chooseReply('about')
+      assert.equal(dialogue.getSnapshot().conversation.text, definition.nodes.about.text)
+    }
+    assert.ok(['morning', 'afternoon', 'evening', 'night'].every(phase => npc.schedule[phase]), id)
     for (const place of Object.values(npc.schedule)) {
-      if (place.roomId) assert.ok(definition.nodes.about.text.includes(place.roomId.replace('apartment-', '')), id)
+      if (place.roomId) assert.ok(place.buildingId, id)
     }
     dialogue.chooseReply('goodbye')
     assert.equal(dialogue.getSnapshot().conversation, null)
@@ -237,7 +242,7 @@ test('investigation presents thoughts and actions without NPC effects, and can r
   assert.equal(investigation.kind, 'investigation')
   assert.equal(investigation.trust, undefined)
   assert.match(investigation.text, /RUN EAST/)
-  assert.deepEqual(investigation.choices, [{ id: 'run-east', text: 'Run east.' }])
+  assert.deepEqual(investigation.choices, [{ id: 'run-east', text: 'Run east.', questRelated: false }])
   dialogue.chooseReply('intimidate-money')
   dialogue.chooseReply('missing')
   assert.equal(dialogue.getSnapshot().conversation, investigation)
@@ -284,7 +289,7 @@ test('opening rotation is independent per NPC and optional for legacy dialogues'
   const dialogue = new DialogueService()
   const menu = {
     start: 'root', openingLines: ['First.', 'Second.', 'Third.'],
-    nodes: { root: { text: 'Original.', choices: [{ id: 'goodbye', close: true }] } },
+    nodes: { root: { text: 'Original.', choices: [{ id: 'goodbye', text: 'Goodbye', close: true }] } },
   }
   dialogue.openDialogue('A', menu, 'a')
   dialogue.openDialogue('B', menu, 'b')

@@ -12,13 +12,13 @@ import './death.css'
 /**
  * Show recovery actions and one survival tip after the hero's death animation finishes.
  * @param {object} options - Session recovery actions and observable player feedback.
- * @param {() => void} options.onNewGame - Restarts character selection.
+ * @param {() => void} options.onMainMenu - Returns to the main menu, keeping the saved game.
  * @param {() => void} options.onLastSave - Restores the last saved session.
  * @param {MessageController} options.messages - Displays save or loading feedback.
  * @returns {Element} Accessible modal with a viewport-bottom survival tip.
  */
-export function DeathScreen({ onNewGame, onLastSave, messages }: {
-  onNewGame: () => void
+export function DeathScreen({ onMainMenu, onLastSave, messages }: {
+  onMainMenu: () => void
   onLastSave: () => void
   messages: MessageController
 }) {
@@ -37,7 +37,7 @@ export function DeathScreen({ onNewGame, onLastSave, messages }: {
     <h1 id="death-screen-title">You are dead</h1>
     <div className="death-screen-actions">
       <Button data-autofocus onClick={onLastSave}>Last save</Button>
-      <Button variant="secondary" onClick={onNewGame}>New game</Button>
+      <Button variant="secondary" onClick={onMainMenu}>Main menu</Button>
     </div>
     <GameMessages messages={messages} />
     <SurvivalHint className="death-screen-tip" label={UI_CONFIG.death.tipLabel} />

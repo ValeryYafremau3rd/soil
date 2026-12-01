@@ -5,6 +5,7 @@ import { StatusService } from '../../../src/app/services/character/StatusService
 import { applyCarriedBonuses, unmetItemRequirements } from '../../../src/domain/inventory/items.ts'
 import { conditionedCharacter } from '../../../src/domain/skills/condition.ts'
 import { createCharacter } from '../../../src/domain/skills/character.ts'
+import { equip } from '../../helpers/inventory.mjs'
 import { content } from '../../helpers/content.mjs'
 import { validateContent } from '../../../src/app/content/validateContent.ts'
 
@@ -30,11 +31,11 @@ test('carried permanent bonuses ignore skill requirements, self requirements and
   const tired = conditionedCharacter(hero, [stack('locked'), stack('primer')], definitions,
     { energy: 40, sanity: 100 }, { energy: 100, sanity: 100 })
   assert.equal(tired.attributes.strength, 0)
-  assert.equal(tired.skills.scraper, 10, 'Energy lowers derived skills but does not disable already eligible carried bonuses')
+  assert.equal(tired.skills.scraper, 8, 'Energy lowers derived skills but does not disable already eligible carried bonuses')
 })
 
 test('all requirements are necessary; failed consumptions and tool checks spend nothing and explain the missing skill', () => {
-  let skills = { erudition: 8, medicine: 5, scraper: 2 }
+  let skills = { erudition: 0, medicine: 5, scraper: 2 }
   const messages = [], status = new StatusService(['health', 'energy', 'sanity'].map(id => ({ id, value: 40, max: 100 })))
   const definitions = [{ id: 'med', eruditionRequired: 8, skillRequirements: { medicine: 6, scraper: 3 }, consumable: true, recovery: { health: 10 } }]
   const inventory = new InventoryService(definitions, [], () => 0, [stack('med')], status, undefined, undefined,
@@ -46,7 +47,7 @@ test('all requirements are necessary; failed consumptions and tool checks spend 
   assert.equal(inventory.canUseItem('med'), false)
   assert.equal(inventory.getSnapshot(), before)
   assert.equal(status.getSnapshot().health, 40)
-  assert.match(messages[0], /Requires Medicine 6.*Medicine is 5.*Requires Scraper 3/)
+  assert.match(messages[0], /Requires Medicine 6.*Medicine is 5.*Requires Scavenging 3/)
   skills = { ...skills, medicine: 6, scraper: 3, erudition: 7 }
   assert.equal(inventory.canUseItem('med'), false)
   assert.match(messages.at(-1), /Requires Erudition 8/)
@@ -59,14 +60,15 @@ test('all requirements are necessary; failed consumptions and tool checks spend 
 test('shooting skips unusable guns and rechecks weapon and ammunition skills before spending a round', () => {
   let weapons = 4
   const definitions = [
-    { id: 'heavy', firearm: { ammunitionId: 'heavy-round' }, skillRequirements: { weapons: 10 } },
-    { id: 'light', firearm: { ammunitionId: 'light-round' }, skillRequirements: { weapons: 4 } },
+    { id: 'heavy', equipmentSlot: 'ranged', firearm: { ammunitionId: 'heavy-round' }, skillRequirements: { weapons: 10 } },
+    { id: 'light', equipmentSlot: 'ranged', firearm: { ammunitionId: 'light-round' }, skillRequirements: { weapons: 4 } },
     { id: 'heavy-round', ammunition: true, consumable: true },
     { id: 'light-round', ammunition: true, consumable: true, skillRequirements: { weapons: 3 }, maxStack: 5 },
   ]
   const inventory = new InventoryService(definitions, [], () => 0,
     [stack('heavy'), stack('light'), stack('heavy-round'), stack('light-round', 2)], undefined, undefined, undefined,
-    undefined, () => 20, false, undefined, undefined, () => ({ weapons }))
+    undefined, () => 0, false, undefined, undefined, () => ({ weapons }))
+  equip(inventory, 'light')
   assert.equal(inventory.canShoot(), true)
   weapons = 3
   const before = inventory.getSnapshot()
@@ -82,12 +84,12 @@ test('shooting skips unusable guns and rechecks weapon and ammunition skills bef
 
 test('basics are universally accessible, class equipment fits unmodified skills, and specialist items demand relevant training', () => {
   const { items } = content()
-  for (const item of items.filter(item => ['Food', 'Drink', 'Scrap', 'Quest'].includes(item.category) || item.inventorySlots || item.keys)) {
-    assert.equal(item.eruditionRequired, 2, item.id)
+  for (const item of items.filter(item => ['Food', 'Drink', 'Scrap', 'Quest'].includes(item.category) || item.keys)) {
+    assert.equal(item.eruditionRequired, undefined, item.id)
     assert.equal(item.skillRequirements, undefined, item.id)
   }
-  assert.deepEqual(items.find(item => item.id === 'lockpick').skillRequirements, { lockpicking: 3 })
-  assert.deepEqual(items.find(item => item.id === 'first-aid-kit').skillRequirements, { medicine: 10 })
+  assert.deepEqual(items.find(item => item.id === 'lockpick').skillRequirements, { lockpicking: 4 })
+  assert.deepEqual(items.find(item => item.id === 'first-aid-kit').skillRequirements, { medicine: 12 })
   assert.deepEqual(unmetItemRequirements({ id: 'test', eruditionRequired: 6, skillRequirements: { lockpicking: 8 } },
     { erudition: 6, lockpicking: 8 }), [])
 })

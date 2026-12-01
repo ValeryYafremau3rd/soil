@@ -9,8 +9,8 @@ test('Erudition magazine grants one learned point per issue without duplicate st
   const { data } = catalogue()
   const definitions = Object.fromEntries(data.items.map(item => [item.id, item]))
   const book = definitions['health-magazine-erudition']
-  assert.equal(book.eruditionRequired, 4)
-  assert.deepEqual(unmetItemRequirements(book, { erudition: 4 }), [])
+  assert.deepEqual(book.skillRequirements, { medicine: 4 })
+  assert.deepEqual(unmetItemRequirements(book, { erudition: 0, medicine: 4 }), [])
   assert.deepEqual(book.bonus, { skill: 'erudition', amount: 1 })
   for (const definition of classes) {
     const base = createCharacter(definition)

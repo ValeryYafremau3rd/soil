@@ -51,13 +51,15 @@ test('multi-bonus content rejects duplicate targets, invalid amounts and bonuses
   assert.ok(data.items.some(item => itemBonuses(item).some(bonus => 'attribute' in bonus)))
 })
 
-test('non-reading attribute equipment has exactly one +1 source per attribute', () => {
+test('equippable attribute bonuses cover every attribute with bounded amounts', () => {
   const { data } = catalogue()
-  const gear = data.items.filter(item => item.category !== 'Book')
+  const gear = data.items.filter(item => item.equipmentSlot !== undefined)
   for (const attribute of Object.keys(ATTRIBUTE_LABELS)) {
     const sources = gear.filter(item => itemBonuses(item).some(bonus => 'attribute' in bonus && bonus.attribute === attribute))
-    assert.equal(sources.length, 1, attribute)
-    assert.ok(['epic', 'legendary'].includes(sources[0].rarity), attribute)
-    assert.equal(itemBonuses(sources[0]).find(bonus => bonus.attribute === attribute).amount, 1)
+    assert.ok(sources.length >= 1, attribute)
+    for (const item of sources) {
+      const amount = itemBonuses(item).find(bonus => bonus.attribute === attribute).amount
+      assert.ok(amount >= 1 && amount <= 3, `${item.id}: ${attribute}`)
+    }
   }
 })

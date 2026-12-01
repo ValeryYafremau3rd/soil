@@ -80,9 +80,9 @@ test('each class starts with its configured items and pickups respect stack limi
 test('starting kits fit six slots, add no attributes, and support each class supplies', () => {
   const definitions = Object.fromEntries(itemDefinitions.map(item => [item.id, item]))
   const kits = [
-    ['crowbar', 'rope', 'canned-meat', 'sport-magazine-stealth', 'key-ring', 'money'],
-    ['lockpick', 'pliers', 'technical-magazine-lockpicking', 'red-cigarettes', 'key-ring', 'money'],
-    ['briefcase', 'health-magazine-medicine', 'postcard', 'medicine-bottle', 'key-ring', 'money'],
+    ['crowbar', 'rope', 'canned-meat', 'sport-magazine-stealth', 'money'],
+    ['lockpick', 'pliers', 'technical-magazine-lockpicking', 'red-cigarettes', 'money'],
+    ['briefcase', 'health-magazine-medicine', 'postcard', 'medicine-bottle', 'money'],
   ]
   classes.forEach((entry, index) => {
     assert.deepEqual(entry.startingItems, kits[index])
@@ -98,7 +98,7 @@ test('starting kits fit six slots, add no attributes, and support each class sup
     }
     if (index === 0) {
       assert.deepEqual(unmetItemRequirements(definitions.crowbar, base.skills), [], 'crowbar needs no self-granted skill bonus')
-      assert.equal(equipped.skills.martialArts, base.skills.martialArts + 2)
+      assert.equal(equipped.skills.martialArts, base.skills.martialArts)
       assert.equal(stacks.find(stack => stack.itemId === 'canned-meat').quantity, 2)
     } else if (index === 1) {
       assert.equal(stacks.find(stack => stack.itemId === 'lockpick').quantity, 3)

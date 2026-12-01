@@ -1,7 +1,7 @@
 {
   "id": "duffel-bag",
   "name": "Duffel bag",
-  "description": "A roomy duffel bag. Adds three inventory slots and +3 Scrapper while equipped.",
+  "description": "A roomy duffel bag. Adds three inventory slots and +3 Scavenging while equipped.",
   "inventorySlots": 3,
   "category": "Supply",
   "rarity": "uncommon",

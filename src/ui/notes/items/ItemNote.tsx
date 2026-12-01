@@ -56,7 +56,7 @@ export function ItemNote({ id, inventory }: {
       {item.scrap && (
         <p>
           Scrap: consume it for a chance to recover ammunition, tools, or a rare
-          weapon. Scraper improves the chance.
+          weapon. Scavenging improves the chance.
         </p>
       )}
       <p>Maximum stack: {item.maxStack ?? 1}</p>

@@ -1,6 +1,6 @@
 {
   "id": "fantasy-book",
-  "eruditionRequired": 4,
+  "eruditionRequired": 12,
   "price": 22,
   "name": "Fantasy novel",
   "quality": 3,

@@ -3,6 +3,7 @@ import { ATTRIBUTE_LABELS, SKILL_LABELS } from '../../../../domain/skills/charac
 import { array, boolean, choice, number, object, optional, text } from '../../schema.ts'
 import { positive } from '../common.ts'
 export const uiSchema = object({
+  creator: object({ label: text, url: text }),
   documents: object({
     manual: object({ label: text, path: text }),
     documentation: object({ label: text, path: text }),

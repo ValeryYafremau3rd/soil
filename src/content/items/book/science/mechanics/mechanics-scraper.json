@@ -1,7 +1,7 @@
 {
   "id": "mechanics-scraper",
-  "name": "Mechanics tome 3: Scraper",
-  "description": "Read once to permanently gain +2 Scraper. Duplicate copies give no further bonus.",
+  "name": "Mechanics tome 3: Scavenging",
+  "description": "Read once to permanently gain +2 Scavenging. Duplicate copies give no further bonus.",
   "category": "Book",
   "rarity": "rare",
   "quality": 3,

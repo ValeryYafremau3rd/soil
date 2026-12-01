@@ -42,7 +42,7 @@ export default function App() {
 
   return <>
     <GameSession backgroundProgress={backgroundLoading.update} key={session.id} saved={session.saved} showStartMenu={session.showStartMenu ?? false} onLoad={saved => setSession(current => ({ id: current.id + 1, saved }))}
-      onRestart={() => setSession(current => ({ id: current.id + 1 }))} />
+      onRestart={() => setSession(current => ({ id: current.id + 1, showStartMenu: true }))} />
     <BackgroundLoading loading={backgroundLoading} />
     <small className="game-version" aria-label={`Game version ${GAME_VERSION}`}>v{GAME_VERSION}</small>
   </>
@@ -106,7 +106,7 @@ function GameSession({ onRestart, onLoad, saved, showStartMenu, backgroundProgre
     [services, startMenuOpen, character, worldReady, ended]
   )
   useEffect(() => {
-    // Only the initial session uses startup artwork, including character setup.
+    // Menu sessions use startup artwork until character setup finishes.
     const screen = document.getElementById('startup-screen')
     if (!screen) return
 
@@ -181,7 +181,7 @@ function GameSession({ onRestart, onLoad, saved, showStartMenu, backgroundProgre
         setCharacter(services.character)
         setPendingClass(null)
       }} />}
-    {dead && deathReady && <DeathScreen onNewGame={services.options.restart} onLastSave={services.options.load} messages={services.messages} />}
+    {dead && deathReady && <DeathScreen onMainMenu={services.options.restart} onLastSave={services.options.load} messages={services.messages} />}
     {character && !dead && !ended && <>
       <GameMessages messages={services.messages} />
       <GameHud questMarkers={services.questMarkers} audio={services.audio} noteTarget={noteTarget} onOpenNote={openNote} statistics={services.statistics} perks={services.perks} notes={services.notes} loading={services.loading} options={services.options} quests={services.quests} character={character} difficulty={services.difficulty} status={services.status} travel={services.travel} inventory={services.inventory} hud={services.hud} daytime={services.daytime} />

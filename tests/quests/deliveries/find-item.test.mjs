@@ -9,7 +9,7 @@ import { DayTimeService } from '../../../src/app/services/world/DayTimeService.t
 import { validateContent } from '../../../src/app/content/validateContent.ts'
 import { resolveFindItemRewards } from '../../../src/domain/quests/quests.ts'
 const stack=(itemId,quantity=1)=>({itemId,quantity})
-function setup(start=[]){const data=content(),time=new DayTimeService(),inventory=new InventoryService(data.items,[],()=>0,start),quests=new QuestService(data.quests,inventory,undefined,time,()=>0);return {data,time,inventory,quests}}
+function setup(start=[]){const data=content(),time=new DayTimeService(),inventory=new InventoryService(data.items,[],()=>0,start),quests=new QuestService(data.quests, inventory, undefined, time, ()=>0, undefined, undefined, () => ({ barter: 10 }));return {data,time,inventory,quests}}
 test('find-item uses one template with NPC/item parameters and displays exactly one affordable board request',()=>{
  const {data,quests}=setup();assert.equal(data.quests.filter(q=>q.findItem).length,1)
  const offers=()=>quests.getBoardQuests().filter(q=>q.findItem),q=offers()[0]
@@ -32,7 +32,7 @@ test('requester, recipient and requested item control generic dialogue handover 
  const dialogue=new DialogueService(()=>{},{canChoose:(npc,c)=>quests.canAdvanceDialogue(c.questId,npc,c.id),choose:(npc,c)=>quests.advanceDialogue(c.questId,npc,c.id)})
  dialogue.openDialogue(data.npcs.worker.name,data.dialogues[data.npcs.worker.dialogueId],'worker');dialogue.chooseReply('find-item-deliver')
  assert.equal(inventory.getSnapshot().items.some(i=>i.itemId==='bandage'),false)
- assert.equal(inventory.getSnapshot().money,data.items.find(i=>i.id==='bandage').price*2)
+ assert.equal(inventory.getSnapshot().money,10)
  assert.equal(quests.advanceDialogue(q.id,'worker','find-item-deliver'),false)
 })
 test('lost items and full reward capacity preserve requested quantities until an atomic turn-in succeeds',()=>{
@@ -46,7 +46,7 @@ test('lost items and full reward capacity preserve requested quantities until an
 test('find-item parameters survive reload, and later runs reuse the same quest ID',()=>{
  const {data,quests,time,inventory}=setup(),q=quests.getBoardQuests().find(q=>q.findItem)
  quests.openBoard();quests.accept(q.id);quests.advanceDialogue(q.id,q.stages[0].trigger.npcId,'find-item-start')
- const saved=structuredClone(quests.getSnapshot()),restored=new QuestService(data.quests,inventory,undefined,time,()=>0.999)
+ const saved=structuredClone(quests.getSnapshot()),restored=new QuestService(data.quests, inventory, undefined, time, ()=>0.999, undefined, undefined, () => ({ barter: 10 }))
  restored.restoreState(saved.progress,saved.courierBoard,saved.npcJobs)
  assert.deepEqual(restored.getSnapshot().progress,saved.progress)
  inventory.grantItems([stack(q.findItem)]);assert.equal(restored.advanceDialogue(q.id,q.stages[1].trigger.npcId,'find-item-deliver'),true)

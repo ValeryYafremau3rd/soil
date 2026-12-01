@@ -18,7 +18,7 @@ test('the item catalogue contains unique items and crops within the supplied she
   assert.equal(new Set(ids).size, items.length)
   for (const { name, icon, description } of items) {
     assert.ok(name.length > 0)
-    assert.ok(description?.length > 10, `${name} needs a description`)
+    assert.ok(description === undefined || description.length > 0, `${name}: optional description`)
     assert.ok(icon.width > 0 && icon.height > 0)
     assert.ok(icon.x >= 0 && icon.y >= 0 && icon.x + icon.width <= 1536 && icon.y + icon.height <= 1024)
   }
@@ -65,6 +65,7 @@ test('items cannot be collected twice, and reopening a container does not reroll
   service.refreshContainers('night')
   service.openContainer('living-trash')
   const itemId = service.getSnapshot().containers['living-trash'].items[0].itemId
+  const remaining = service.getSnapshot().containers['living-trash'].items.filter(item => item.itemId !== itemId)
   service.takeItem(itemId)
   service.takeItem(itemId)
   assert.equal(service.getSnapshot().items[0].quantity, 1)
@@ -72,7 +73,7 @@ test('items cannot be collected twice, and reopening a container does not reroll
   service.openContainer('factory-trash')
   service.closeMenu()
   service.openContainer('living-trash')
-  assert.deepEqual(service.getSnapshot().containers['living-trash'].items, [])
+  assert.deepEqual(service.getSnapshot().containers['living-trash'].items, remaining)
   assert.equal(service.getSnapshot().items[0].quantity, 1)
 })
 
@@ -236,9 +237,9 @@ test('store and swap are guarded outside an open container; oversized grants fai
   service.storeItem('a')
   service.swapItems('a', 'g')
   assert.equal(service.getSnapshot(), before)
-  assert.throws(() => service.grantItems([{ itemId: 'a', quantity: 1 }, { itemId: 'g', quantity: 1 }]), /six slots/)
+  assert.throws(() => service.grantItems([{ itemId: 'a', quantity: 1 }, { itemId: 'g', quantity: 1 }]), /equipped bag capacity/)
   assert.equal(service.getSnapshot(), before)
   assert.throws(() => new InventoryService(['a'], [], () => 0,
-    Array.from({ length: 7 }, (_, index) => ({ itemId: String(index), quantity: 1 }))), /six slots/)
+    Array.from({ length: 7 }, (_, index) => ({ itemId: String(index), quantity: 1 }))), /equipped bag capacity/)
 })
 

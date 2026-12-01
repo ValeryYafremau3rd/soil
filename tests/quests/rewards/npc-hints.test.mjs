@@ -10,20 +10,22 @@ test('new NPC offers show their explicit start-point quest name overhead', () =>
   assert.equal(s.markers.getSnapshot().quests.find(q => q.id === quest.id).available, true)
 })
 
-test('Pavel hints for active orientation and work objectives, respecting the tutorial prerequisite', () => {
+test('Pavel work hints follow explicit targets while tutorial stages without targets stay hidden', () => {
   const s = markerSetup()
   s.quests.startInitialQuests()
-  const first = s.data.quests.find(q => q.id === 'first-steps').name
-  const work = s.data.quests.find(q => q.id === 'find-work').name
-  assert.ok(s.namesAt('npc', 'citizen-clerk').includes(first))
-  assert.equal(s.namesAt('npc', 'citizen-clerk').includes(work), false)
-  s.quests.advanceDialogue('first-steps', 'citizen-clerk', 'first-steps-ask')
+  const first = s.data.quests.find(quest => quest.id === 'first-steps').name
+  const work = s.data.quests.find(quest => quest.id === 'find-work').name
   assert.equal(s.namesAt('npc', 'citizen-clerk').includes(first), false)
-  s.quests.restoreState(s.quests.getSnapshot().progress.map(run => run.questId === 'first-steps'
-    ? { ...run, stageIndex: s.data.quests.find(q => q.id === 'first-steps').stages.length } : run))
+  assert.ok(s.labels('find-work').some(label => label.binding.id === 'citizen-clerk' && !label.ready))
+  const progress = s.quests.getSnapshot().progress.map(run => run.questId === 'first-steps'
+    ? { ...run, stageIndex: s.data.quests.find(quest => quest.id === run.questId).stages.length } : run)
+  s.quests.restoreState(progress)
   assert.ok(s.namesAt('npc', 'citizen-clerk').includes(work))
-  s.quests.advanceDialogue('find-work', 'citizen-clerk', 'find-work-ask')
+  assert.equal(s.quests.advanceDialogue('find-work', 'citizen-clerk', 'find-work-ask'), true)
   assert.equal(s.namesAt('npc', 'citizen-clerk').includes(work), false)
+  for (const npc of ['citizen-mechanic', 'bartender', 'cashier', 'citizen-nurse']) {
+    assert.ok(s.labels('find-work').some(label => label.binding.id === npc), npc)
+  }
 })
 
 test('active hand-in hints recheck carried items and vanish after finishing', () => {

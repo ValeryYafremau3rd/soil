@@ -55,10 +55,10 @@ test('both alignment bonuses survive carried gear and conditions without stackin
     const normal = resolve(base), modified = resolve(effective)
     const sign = id === 'lawful' ? 1 : -1
     // Alignment modifiers are part of the skill total reduced by Sanity.
-    const beforeSanity = Math.floor(4 * 0.4) * 3 + 1
-    assert.equal(normal.skills.persuasion, Math.max(1, Math.floor(beforeSanity * 0.4)))
-    assert.equal(modified.skills.persuasion, Math.max(1, Math.floor((beforeSanity + 2 * sign) * 0.4)))
-    assert.equal(modified.skills.intimidation, Math.max(1, Math.floor((beforeSanity - 1 - 2 * sign) * 0.4)))
+    const beforeSanity = Math.floor(4 * 0.6) * 3 + 1
+    assert.equal(normal.skills.persuasion, Math.max(1, Math.floor(beforeSanity * 0.7)))
+    assert.equal(modified.skills.persuasion, Math.max(1, Math.floor((beforeSanity + 2 * sign) * 0.7)))
+    assert.equal(modified.skills.intimidation, Math.max(1, Math.floor((beforeSanity - 1 - 2 * sign) * 0.7)))
     assert.deepEqual(resolve(perkCharacter(effective, state, [], definitions)).skills, modified.skills)
     assert.equal(base.skills.persuasion, 12)
   }

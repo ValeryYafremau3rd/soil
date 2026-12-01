@@ -17,8 +17,11 @@ test('Nadia opens medical barter without quest progress, charges configured pric
   assert.equal(dialogue.getSnapshot().conversation, null)
   assert.equal(inventory.getSnapshot().menu.containerId, shopId)
   const stock = () => inventory.getSnapshot().containers[shopId].items
-  assert.ok(stock().length >= 4 && stock().length <= 5)
-  assert.ok(stock().every(stack => data.items.find(item => item.id === stack.itemId).category === 'Medical'))
+  assert.ok(stock().length > 0)
+  const initialBandages = stock().find(item => item.itemId === 'bandage').quantity
+  const allowed = new Set([...data.dialogues['citizen-nurse'].barter.items,
+    ...data.dialogues['citizen-nurse'].barter.stock.offers].map(item => item.itemId))
+  assert.ok(stock().every(item => allowed.has(item.itemId)))
   const before = inventory.getSnapshot()
   inventory.takeItem('bandage', stock().findIndex(stack => stack.itemId === 'bandage'))
   assert.equal(inventory.getSnapshot(), before, 'no money means no stock or inventory changes')
@@ -26,7 +29,7 @@ test('Nadia opens medical barter without quest progress, charges configured pric
   const price = inventory.getPrice('bandage')
   inventory.takeItem('bandage', stock().findIndex(stack => stack.itemId === 'bandage'))
   assert.equal(inventory.getSnapshot().money, 20 - price)
-  assert.equal(stock().find(stack => stack.itemId === 'bandage').quantity, 1)
+  assert.equal(stock().find(stack => stack.itemId === 'bandage').quantity, initialBandages - 1)
   const saved = inventory.saveState()
   const restored = new InventoryService(data.items, seeds, () => 0.99)
   restored.restoreState(saved)
@@ -34,5 +37,5 @@ test('Nadia opens medical barter without quest progress, charges configured pric
   inventory.storeItem('bandage', inventory.getSnapshot().items.findIndex(stack => stack.itemId === 'bandage'))
   assert.equal(inventory.getSnapshot().money, 20 - price + Math.floor(price / 2))
   inventory.refreshContainers()
-  assert.equal(stock().find(stack => stack.itemId === 'bandage').quantity, 3, 'morning stock preserves the unit sold by the hero')
+  assert.equal(stock().find(stack => stack.itemId === 'bandage').quantity, initialBandages + 1, 'morning stock preserves the unit sold by the hero')
 })

@@ -1,48 +1,66 @@
 .ui-modal.dossier-modal.lock-modal {
-  width: min(470px, calc(100vw - 24px));
+  --paper-ink: #e0e6e7;
+  --paper-muted: #aab7bc;
+  --paper-red: #efbc70;
+  --paper-rule: #89989e55;
+  width: min(360px, calc(100vw - 24px));
   height: auto;
+  box-shadow: none;
+  font-family: 'Courier New', monospace;
 }
 
 .dossier-modal.lock-modal .ui-panel {
   height: auto;
   max-height: calc(100dvh - var(--hud-bottom-height, 0px) - 32px);
-  padding: 24px 30px;
+  padding: 8px;
   overflow-y: auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
+.lock-modal .ui-panel::before, .lock-modal .ui-panel::after { display: none; }
+.lock-heading { margin-bottom: 16px; text-align: center; }
 
-.lock-heading h3 {
-  margin: 0 0 6px;
+.lock-heading h2 {
+  margin: 0;
   color: var(--paper-red);
   font-size: 21px;
   font-weight: normal;
 }
 
-.lock-heading p, .lock-controls {
+.lock-controls {
   margin: 0;
   color: var(--paper-muted);
   font-size: 13px;
   line-height: 1.5;
 }
 
-.lock-mechanism { width: min(280px, 100%); margin: 20px auto; }
-.lock-shackle {
-  box-sizing: border-box;
-  width: 130px;
-  height: 72px;
-  margin: 0 auto -2px;
-  border: 12px solid #615e50;
-  border-bottom: 0;
-  border-radius: 32px 32px 0 0;
-}
+.lock-mechanism { margin: 0 auto 16px; }
 
 .lock-body {
   position: relative;
   padding: 16px 20px;
-  border: 2px solid #514b39;
-  border-radius: 3px;
-  color: #302b20;
-  background: #ab9b73;
+  border: 2px solid #869399;
+  border-radius: 6px;
+  color: #e0e6e7;
+  background:
+    repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px),
+    linear-gradient(110deg, #59676e, #303b42 45%, #4c5a61 80%, #29333a);
+  box-shadow: inset 0 1px #e3f0f5aa, inset 0 -3px 6px #0008, 0 7px 12px #0007;
 }
+.lock-body::before, .lock-body::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #182126;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b8c5ca 40%, #263238 45% 55%, #87979e 60%);
+  box-shadow: 0 1px #c4d2d755;
+}
+.lock-body::before { left: 6px; }
+.lock-body::after { right: 6px; }
 
 .lock-target, .lock-readout {
   display: flex;
@@ -52,7 +70,7 @@
   font: 12px/1.5 'Courier New', monospace;
 }
 .lock-target { margin-bottom: 10px; }
-.lock-target strong { font-size: 24px; }
+.lock-target strong { font-size: 24px; color: var(--paper-red); text-shadow: 0 2px #000; }
 .lock-dial-bank { display: flex; justify-content: center; gap: 10px; }
 .lock-readout { margin-top: 12px; font-size: 10px; }
 .lock-readout strong { font-size: 13px; }
@@ -70,23 +88,21 @@
   margin: 8px 0 16px;
   border: 0;
   appearance: none;
-  background: #80684233;
+  background: #111a20;
 }
-.lock-timer::-webkit-progress-bar { background: #80684233; }
+.lock-timer::-webkit-progress-bar { background: #111a20; }
 .lock-timer::-webkit-progress-value { background: var(--paper-red); }
 .lock-timer::-moz-progress-bar { background: var(--paper-red); }
-.lock-workbench .lock-submit {
+.lock-modal .lock-workbench .lock-submit {
   width: 100%;
   margin-top: 8px;
   font-family: 'Courier New', monospace;
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: .08em;
+  border-color: #89969b;
+  color: #f3d5a4;
+  background: linear-gradient(#56636a, #303b42);
+  box-shadow: inset 0 1px #dce7eb55, 0 3px 0 #111a20;
 }
 .lock-controls { margin-top: 12px; text-align: center; font-size: 11px; }
-
-@media (max-height: 760px), (max-width: 400px) {
-  .dossier-modal.lock-modal .ui-panel { padding: 18px 22px; }
-  .lock-mechanism { margin-block: 12px; }
-  .lock-shackle { height: 56px; }
-}

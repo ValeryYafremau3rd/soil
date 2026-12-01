@@ -17,21 +17,24 @@ test('clothing buffs and penalties change detection once per type and end on rem
   for (const id of ['trainers', 'leather-boots', 'medical-coat']) {
     const item = definitions[id]
     const equipped = applyCarriedBonuses(base, [stack(id), stack(id)], definitions)
-    assert.equal(equipped.skills.stealth, calculateSkills(equipped.attributes).stealth + item.stealthModifier)
+    assert.equal(equipped.skills.stealth, calculateSkills(equipped.attributes).stealth + (item.stealthModifier ?? 0))
     const withoutModifier = applyCarriedBonuses(base, [stack(id)], { ...definitions, [id]: { ...item, stealthModifier: 0 } })
     const before = resolveSkillEffects(withoutModifier.skills, data.skills).detection
     const after = resolveSkillEffects(equipped.skills, data.skills).detection
-    assert.equal(after < before, item.stealthModifier > 0)
+    assert.equal(after < before, (item.stealthModifier ?? 0) > 0)
     assert.deepEqual(applyCarriedBonuses(equipped, [], definitions), base)
   }
   const both = applyCarriedBonuses(base, [stack('trainers'), stack('leather-boots')], definitions)
-  assert.equal(both.skills.stealth, calculateSkills(both.attributes).stealth)
-  assert.equal(both.skills.athletics, calculateSkills(both.attributes).athletics + 6)
+  assert.equal(both.skills.stealth, calculateSkills(both.attributes).stealth +
+    ['trainers', 'leather-boots'].reduce((total, id) => total + (definitions[id].stealthModifier ?? 0), 0))
+  assert.equal(both.skills.athletics, calculateSkills(both.attributes).athletics + ['trainers', 'leather-boots'].reduce((total, id) =>
+    total + [definitions[id].bonus, ...(definitions[id].bonuses ?? [])].filter(Boolean)
+      .filter(bonus => bonus.skill === 'athletics').reduce((sum, bonus) => sum + bonus.amount, 0), 0))
 })
 
-test('unmet requirements block clothing effects and penalties never make skills negative', () => {
+test('passive clothing effects ignore active-use requirements and penalties never make skills negative', () => {
   const locked = { id: 'locked', stealthModifier: -10, skillRequirements: { medicine: 30 } }
-  assert.deepEqual(applyCarriedBonuses(base, [stack('locked')], { locked }), base)
+  assert.equal(applyCarriedBonuses(base, [stack('locked')], { locked }).skills.stealth, base.skills.stealth - 10)
   const penalty = { id: 'penalty', stealthModifier: -10 }
   const low = createCharacter({ id: 'low', name: 'Low', attributes: {
     strength: 1, agility: 1, intelligence: 1, willpower: 1, charisma: 1,

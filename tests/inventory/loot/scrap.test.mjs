@@ -8,6 +8,10 @@ import { createCharacter } from '../../../src/domain/skills/character.ts'
 import { validateContent } from '../../../src/app/content/validateContent.ts'
 
 const data = content()
+const rewards = data.skills.scrapping.rewards
+const weights = rewards.map(reward => data.skills.scrapping.rarityWeights[data.items.find(item => item.id === reward.itemId).rarity])
+const gunIndex = rewards.findIndex(reward => reward.itemId === 'service-pistol')
+const gunRoll = (weights.slice(0, gunIndex).reduce((sum, value) => sum + value, 0) + weights[gunIndex] / 2) / weights.reduce((sum, value) => sum + value, 0)
 const definitions = Object.fromEntries(data.items.map(item => [item.id, item]))
 const stack = (itemId, quantity = 1) => ({ itemId, quantity })
 function setup(items, rolls, skill = 10) {
@@ -18,10 +22,10 @@ function setup(items, rolls, skill = 10) {
   return { inventory, messages }
 }
 
-test('Scraper increases a small capped chance; rarity-weighted rewards include tools, ammunition and a rare gun', () => {
+test('Scavenging increases a small capped chance; rarity-weighted rewards include tools, ammunition and a rare gun', () => {
   assert.equal(scrapChance(0), 0.04)
   assert.ok(Math.abs(scrapChance(10) - 0.44) < 1e-12)
-  assert.equal(scrapChance(1000), 1)
+  assert.equal(scrapChance(1000), 0.9)
   assert.equal(scrapChance(-100), scrapChance(0))
   for (const skill of [0, 1, 5, 10, 14]) {
     assert.ok(Math.abs(scrapChance(skill) - Math.min(0.9, 0.04 + skill * 0.04)) < 1e-12)
@@ -30,7 +34,7 @@ test('Scraper increases a small capped chance; rarity-weighted rewards include t
   const improvedRolls = [0.2, 0, 0]
   assert.ok(scrapReward(10, definitions, () => improvedRolls.shift()))
   assert.equal(scrapReward(10, definitions, () => 0.99), null)
-  const rolls = [0, 0, 0.999999]
+  const rolls = [0, 0, gunRoll]
   const gun = scrapReward(10, definitions, () => rolls.shift())
   assert.equal(gun.itemId, 'service-pistol')
   assert.equal(definitions[gun.itemId].rarity, 'legendary')
@@ -58,7 +62,7 @@ test('scrapping frees its slot before creating ammo or a gun even when the bag i
   assert.equal(freed.getSnapshot().items.length, 6)
   assert.ok(freed.getSnapshot().items.some(item => item.itemId === 'pistol-ammunition'))
   assert.ok(!freed.getSnapshot().items.some(item => item.itemId === 'bent-nails'))
-  const gun = setup([stack('bent-nails'), ...fillers], [0, 0, 0.999999]).inventory
+  const gun = setup([stack('bent-nails'), ...fillers], [0, 0, gunRoll]).inventory
   gun.useItem(0)
   assert.equal(gun.getSnapshot().items.length, 6)
   assert.ok(gun.getSnapshot().items.some(item => item.itemId === 'service-pistol'))
@@ -77,7 +81,7 @@ test('scrapping is blocked in container menus and stronger gear can improve its 
   const hero = createCharacter({ id: 'test', name: 'Test', attributes: { strength: 2, agility: 2, intelligence: 4, willpower: 2, charisma: 2 }, startingItems: [] })
   const gear = applyCarriedBonuses(hero, [stack('work-gloves')], definitions)
   const amount = itemBonuses(definitions['work-gloves']).find(bonus => bonus.skill === 'scraper').amount
-  assert.equal(gear.skills.scraper, hero.skills.scraper + amount, 'authored Scraper bonus applies exactly once')
+  assert.equal(gear.skills.scraper, hero.skills.scraper + amount, 'authored Scavenging bonus applies exactly once')
   assert.ok(scrapChance(gear.skills.scraper) > scrapChance(hero.skills.scraper))
 })
 
@@ -99,7 +103,8 @@ test('quick-slot scrapping works with no menu and spends only the selected scrap
 })
 
 test('quick-slot scrapping retains item requirements and can reuse the consumed slot in a full inventory', () => {
-  const unknown = new InventoryService(data.items, [], () => 0, [stack('bent-nails')],
+  const gated = data.items.map(item => item.id === 'bent-nails' ? { ...item, eruditionRequired: 2 } : item)
+  const unknown = new InventoryService(gated, [], () => 0, [stack('bent-nails')],
     undefined, undefined, undefined, undefined, () => 0)
   const before = unknown.getSnapshot()
   unknown.useItem(0)

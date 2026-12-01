@@ -47,17 +47,23 @@ test('apartment search marks all four doors until correspondence is collected', 
   assert.ok(s.labels('clerk-apartment-evidence').every(label => label.target.kind === 'npc'))
 })
 
-test('patient register and convoy objectives resolve to their authored story objects', () => {
+test('world interaction objectives follow explicit authored targets', () => {
   const s = markerSetup()
-  for (const quest of s.data.quests) {
-    for (const [index, stage] of quest.stages.entries()) {
-      if (!stage.worldInteraction) continue
-      s.restore(quest.id, index)
+  let checked = 0
+  for (const quest of s.data.quests) for (const [index, stage] of quest.stages.entries()) {
+    if (!stage.worldInteraction) continue
+    s.restore(quest.id, index)
+    for (const target of stage.targets ?? []) {
+      if (s.data.story.interactions.some(object => object.id === target.id && object.route)) {
+        assert.equal(s.labels(quest.id).some(label => label.binding.id === target.id), false)
+        continue
+      }
       assert.ok(s.labels(quest.id).some(label =>
-        label.target.kind === 'interaction' && label.target.id === stage.worldInteraction),
-      stage.worldInteraction)
+        label.binding.kind === target.kind && label.binding.id === target.id), stage.worldInteraction)
+      checked++
     }
   }
+  assert.ok(checked > 0)
 })
 
 test('Dusan courier batteries are granted on acceptance without a crate pickup', () => {

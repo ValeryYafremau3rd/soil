@@ -384,7 +384,7 @@
         },
         {
           "id": "ask-about-2",
-          "text": "[Scraper] What made those enormous marks on the factory doors?",
+          "text": "[Scavenging] What made those enormous marks on the factory doors?",
           "trustRequirement": 2,
           "skillRequirement": {
             "skill": "scraper",

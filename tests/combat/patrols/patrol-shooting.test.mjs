@@ -69,7 +69,7 @@ test('shooting damage follows patrol difficulty scaling without changing range',
   } })
   assert.equal(scaled.ranged.damage, Math.round(settings.ranged.damage * 1.5))
   assert.equal(scaled.ranged.range, settings.ranged.range)
-  assert.equal(settings.ranged.damage, 15)
+  assert.equal(settings.ranged.damage, 20)
 })
 
 test('officers retain original walking speed, double pursuit and detection, and six shooting poses', () => {

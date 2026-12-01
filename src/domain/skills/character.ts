@@ -34,7 +34,7 @@ export const SKILL_LABELS = {
   athletics: "Athletics",
   weapons: "Weapons",
   martialArts: "Martial Arts",
-  scraper: "Scraper",
+  scraper: "Scavenging",
   lockpicking: "Lockpicking",
   stealth: "Sneaking",
   medicine: "Medicine",

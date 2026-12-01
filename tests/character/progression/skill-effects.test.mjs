@@ -25,7 +25,7 @@ test('skill effects use configured rates and capped linear barter sale prices', 
 })
 
 test('barter sale prices use full item value, floor per unit and respect the purchase cap', () => {
-  for (const [barter, expected] of [[-1, 0], [0, 0], [1, 0], [4, 3], [9, 6], [19, 14], [20, 15], [21, 15], [100, 15]]) {
+  for (const [barter, expected] of [[-1, 1], [0, 1], [1, 1], [4, 3], [9, 6], [19, 14], [20, 15], [21, 15], [100, 15]]) {
     const effects = resolveSkillEffects({ barter }, rates)
     assert.equal(tradePrice({ price: 15 }, true, effects), expected)
   }
@@ -42,15 +42,15 @@ test('vendor payouts match live barter quotes, including zero-skill sales', () =
   inventory.storeItem('goods', 0)
   assert.equal(inventory.getSnapshot().money, 3)
   barter = 1
-  assert.equal(inventory.getPrice('goods', true), 0)
+  assert.equal(inventory.getPrice('goods', true), 1)
   inventory.storeItem('goods', 0)
-  assert.equal(inventory.getSnapshot().money, 3)
+  assert.equal(inventory.getSnapshot().money, 4)
   barter = 20
   assert.equal(inventory.getPrice('goods', true), 15)
   barter = 0
-  assert.equal(inventory.getPrice('goods', true), 0)
+  assert.equal(inventory.getPrice('goods', true), 1)
   inventory.storeItem('goods', 0)
-  assert.equal(inventory.getSnapshot().money, 3)
+  assert.equal(inventory.getSnapshot().money, 5)
   assert.equal(inventory.getSnapshot().items.some(item => item.itemId === 'goods'), false)
 })
 
@@ -63,7 +63,7 @@ test('high Stealth and Barter never produce negative radii/prices or profitable 
       assert.ok(Number.isInteger(buy) && buy >= 1)
       assert.ok(Number.isInteger(sell) && sell >= 0 && sell <= buy)
     }
-    assert.equal(tradePrice({ price: 1 }, true, effects), points >= 20 ? 1 : 0)
+    assert.equal(tradePrice({ price: 1 }, true, effects), 1)
   }
   const ten = resolveSkillEffects({ barter: 10 }, rates)
   assert.equal(tradePrice({ price: 10 }, false, ten), 10)

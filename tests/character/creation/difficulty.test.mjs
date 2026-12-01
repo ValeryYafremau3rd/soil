@@ -28,18 +28,19 @@ test('starting vitals and limits gain ten percent on Easy and lose ten percent o
 })
 
 test('percentage phase drain preserves difficulty scaling and day rollover', () => {
-  for (const [id, energy, sanity] of [['easy', 3, 5], ['normal', 5, 5], ['hard', 8, 10]]) {
+  for (const [id, energy, sanity] of [['easy', 1.5, 5], ['normal', 2.5, 5], ['hard', 4, 10]]) {
     const selected = rules(id)
     assert.ok(Math.abs(selected.timeCosts.energy - energy) < 1e-10)
     assert.equal(selected.timeCosts.sanity, sanity)
     const time = new DayTimeService(1, 'night')
     const status = new StatusService()
+    status.configure(selected.stats, selected.modifiers.itemRecovery)
     status.restoreState({ health: 50, energy: 50, sanity: 50 })
     const stop = drainStatusWithTime(time, status, selected.timeCosts)
     time.advance()
     assert.equal(time.getSnapshot().day, 2)
-    assert.equal(status.getSnapshot().energy, 50 - energy)
-    assert.equal(status.getSnapshot().sanity, 50 - sanity)
+    assert.equal(status.getSnapshot().energy, 50 - selected.stats[1].max * energy / 100)
+    assert.equal(status.getSnapshot().sanity, 50 - selected.stats[2].max * sanity / 100)
     stop()
   }
 })
@@ -51,7 +52,7 @@ test('phase drain stays active above and below fifty percent Energy', () => {
     status.restoreState({ health: 50, energy, sanity: 50 })
     const stop = drainStatusWithTime(time, status, rules('normal').timeCosts)
     time.advance()
-    assert.equal(status.getSnapshot().energy, energy - 5)
+    assert.equal(status.getSnapshot().energy, energy - 2.5)
     assert.equal(status.getSnapshot().sanity, 45)
     stop()
   }
@@ -64,8 +65,8 @@ test('three configured presets exist and Normal preserves current gameplay balan
   assert.deepEqual(normal.hero, base.hero)
   assert.deepEqual(normal.stats, base.stats)
   assert.deepEqual(normal.timeCosts, base.timeCosts)
-  assert.deepEqual(normal.recovery.rest, { health: 15, energy: 15, sanity: 0 })
-  assert.deepEqual(normal.recovery.sleep, { health: 50, energy: 50, sanity: 20 })
+  assert.deepEqual(normal.recovery.rest, { health: 0, energy: 15, sanity: 0 })
+  assert.deepEqual(normal.recovery.sleep, { health: 10, energy: 50, sanity: 10 })
   assert.deepEqual(patrolDifficulty(data.patrols.types.patrol.combat, normal), {
     ...data.patrols.types.patrol.combat, chaseSpeed: data.patrols.types.patrol.combat.chaseSpeed * 0.8,
   })
@@ -82,13 +83,13 @@ test('Easy and Hard change all configured damage, patrol, recovery and time modi
     assert.ok(patrolDifficulty(config, easy)[key] < config[key])
     assert.ok(patrolDifficulty(config, hard)[key] > config[key])
   }
-  assert.ok(easy.recovery.rest.health > normal.recovery.rest.health && hard.recovery.rest.health < normal.recovery.rest.health)
+  assert.ok(easy.recovery.rest.energy > normal.recovery.rest.energy && hard.recovery.rest.energy < normal.recovery.rest.energy)
   assert.ok(easy.recovery.sleep.health > normal.recovery.sleep.health && hard.recovery.sleep.health < normal.recovery.sleep.health)
   for (const selected of [easy, normal, hard]) {
     for (const stat of selected.stats) assert.equal(stat.value, stat.max)
   }
-  assert.deepEqual(easy.timeCosts, { energy: 3, sanity: 5 })
-  assert.ok(Math.abs(hard.timeCosts.energy - 8) < 1e-10)
+  assert.deepEqual(easy.timeCosts, { energy: 1.5, sanity: 5 })
+  assert.ok(Math.abs(hard.timeCosts.energy - 4) < 1e-10)
   assert.equal(hard.timeCosts.sanity, 10)
 })
 
@@ -156,18 +157,19 @@ test('configured limits replace hardcoded caps and preview initial values match 
 })
 
 test('consumable recovery matches the selected preset without changing item config or quantity rules', () => {
-  for (const [id, expected] of [['easy', 38], ['normal', 30], ['hard', 23]]) {
+  for (const [id, expected] of [['easy', 31], ['normal', 25], ['hard', 19]]) {
     const selected = rules(id), status = new StatusService()
     status.configure(selected.stats, selected.modifiers.itemRecovery)
     status.takeDamage(status.getSnapshot().health - 1)
-    const medicine = data.items.find(item => item.id === 'medicine')
+    const medicine = data.items.find(item => item.id === 'bandage')
     const inventory = new InventoryService([medicine], [], () => 0, [{ itemId: medicine.id, quantity: 2 }], status,
-      undefined, undefined, undefined, () => medicine.eruditionRequired, false, undefined, undefined, () => ({ medicine: 6 }))
+      undefined, undefined, undefined, () => 0, false, undefined, undefined, () => ({ medicine: 30 }))
     inventory.openInventory()
     inventory.useItem(0)
+    status.updateRecovery(medicine.recoveryDurationMs)
     assert.equal(status.getSnapshot().health, 1 + expected)
     assert.equal(inventory.getSnapshot().items[0].quantity, 1)
-    assert.equal(medicine.recovery.health, 30)
+    assert.equal(medicine.recovery.health, 25)
   }
 })
 
@@ -179,13 +181,13 @@ test('rest, sleep and time costs support all vitals and selected presets', () =>
     drainStatusWithTime(time, status, selected.timeCosts, () => rest.isAdvancingTime)
     rest.open('rest', 'Bench'); rest.confirm()
     assert.equal(status.getSnapshot().energy, Math.min(selected.stats[1].max, selected.stats[1].value + selected.recovery.rest.energy))
-    assert.equal(status.getSnapshot().sanity, selected.stats[2].value - selected.timeCosts.sanity)
+    assert.equal(status.getSnapshot().sanity, selected.stats[2].value - selected.stats[2].max * selected.timeCosts.sanity / 100)
     assert.equal(status.getSnapshot().health, Math.min(selected.stats[0].max, selected.stats[0].value + selected.recovery.rest.health))
   }
   const status = new StatusService(), rest = new RestService(new DayTimeService(), status, { rest: { energy: 10, sanity: 5 }, sleep: { energy: 25 } })
   status.restoreState({ health: 50, energy: 50, sanity: 50 })
   rest.open('rest', 'Bench'); rest.confirm()
-  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 60, sanity: 55 })
+  assert.deepEqual(status.getSnapshot(), { health: 50, energy: 60, sanity: 50 })
 })
 
 test('rest and sleep recover Energy for every difficulty and phase without charging elapsed Energy costs', () => {

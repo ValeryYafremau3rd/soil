@@ -8,7 +8,7 @@ import { DialogueService } from '../../src/app/services/dialogue/DialogueService
 const data = content()
 function setup() {
   const inventory = new InventoryService(data.items, [], () => 0, [])
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   quests.startInitialQuests()
   return { inventory, quests }
 }
@@ -77,7 +77,7 @@ for (const skill of ['persuasion', 'intimidation']) for (const level of [5, 6]) 
   const id = skill === 'persuasion' ? 'town-honest-diplomacy' : 'town-honest-intimidation'
   assert.match(dialogue.getSnapshot().conversation.choices.find(c => c.id === id).text, new RegExp(`${level}/6`))
   dialogue.chooseReply(id)
-  assert.equal(dialogue.getSnapshot().conversation.text.includes('not satisfied'), level >= 6)
+  assert.equal(dialogue.getSnapshot().conversation.text === data.dialogues.bartender.nodes[data.dialogues.bartender.nodes['town-opinion'].choices.find(choice => choice.id === id).next].text, level >= 6)
 })
 
 test('tutorial purchases count successful vendor transfers, not failed purchases or free storage', () => {

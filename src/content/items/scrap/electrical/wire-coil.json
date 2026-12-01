@@ -1,7 +1,7 @@
 {
   "id": "wire-coil",
   "name": "Old wire coil",
-  "description": "Old wire coil recovered from the district. Scrap one for a small Scraper-based chance to recover something useful; failure still spends it.",
+  "description": "Old wire coil recovered from the district. Scrap one for a small Scavenging-based chance to recover something useful; failure still spends it.",
   "category": "Scrap",
   "rarity": "common",
   "quality": 1,

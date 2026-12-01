@@ -13,16 +13,16 @@ test('melee requires collision and range, hits the closest patrol once, and igno
   const origin = position(100)
   const near = patrol('near', 125)
   const targets = [patrol('far', 145), near, patrol('other-floor', 101, 0), patrol('hidden', 102, 100, { visible: false })]
-  assert.equal(closestPatrol(origin, targets, 'melee', 60, 20), near)
-  assert.equal(closestPatrol(origin, [patrol('no-collision', 151)], 'melee', 60, 20), undefined)
-  assert.equal(closestPatrol(origin, [patrol('out-of-range', 145)], 'melee', 30, 20), undefined)
+  assert.equal(closestPatrol(origin, targets, 'melee', 60, settings.meleeDamage), near)
+  assert.equal(closestPatrol(origin, [patrol('no-collision', 151)], 'melee', 60, settings.meleeDamage), undefined)
+  assert.equal(closestPatrol(origin, [patrol('out-of-range', 145)], 'melee', 30, settings.meleeDamage), undefined)
 })
 
 test('shooting chooses the closest living visible patrol regardless of facing, skipping dead and other levels', () => {
-  const near = patrol('behind', 20)
+  const near = patrol('behind', settings.meleeDamage)
   const targets = [patrol('far', 400), near, patrol('dead', 101, 100, { health: 0 }), patrol('upstairs', 100, 0)]
-  assert.equal(closestPatrol(position(100), targets, 'shot', 60, 20), near)
-  assert.equal(closestPatrol(position(100), [], 'shot', 60, 20), undefined)
+  assert.equal(closestPatrol(position(100), targets, 'shot', 60, settings.meleeDamage), near)
+  assert.equal(closestPatrol(position(100), [], 'shot', 60, settings.meleeDamage), undefined)
 })
 
 test('patrol health starts at 100, takes configured damage, clamps at zero, and stops retaliating when defeated', () => {
@@ -44,26 +44,26 @@ test('patrols remain peaceful until hit, then respect reaction delay and one-sec
   assert.equal(combat.update(5000, true, true), 0)
   combat.receiveDamage(20)
   assert.equal(combat.update(599, true, true), 0)
-  assert.equal(combat.update(1, true, true), 20)
-  assert.equal(combat.finishAttack(true, true), 20)
+  assert.equal(combat.update(1, true, true), settings.meleeDamage)
+  assert.equal(combat.finishAttack(true, true), settings.meleeDamage)
   assert.equal(combat.update(999, true, true), 0)
-  assert.equal(combat.update(1, true, true), 20)
-  assert.equal(combat.finishAttack(true, true), 20)
-  assert.equal(combat.update(100000, true, true), 20, 'at most one attack in an update')
+  assert.equal(combat.update(1, true, true), settings.meleeDamage)
+  assert.equal(combat.finishAttack(true, true), settings.meleeDamage)
+  assert.equal(combat.update(100000, true, true), settings.meleeDamage, 'at most one attack in an update')
 })
 
 test('attack damage waits for completion, resolves once, and misses if the hero moves away or hides', () => {
   const combat = new PatrolCombat(settings)
   combat.receiveDamage(10)
   assert.equal(combat.finishAttack(true, true), 0, 'no hit before an attack starts')
-  assert.equal(combat.update(600, true, true), 20)
+  assert.equal(combat.update(600, true, true), settings.meleeDamage)
   assert.equal(combat.update(5000, true, true), 0, 'cannot start another attack while completion is pending')
   assert.equal(combat.finishAttack(false, true), 0, 'moving away avoids the completed swing')
   assert.equal(combat.finishAttack(true, true), 0, 'a missed swing cannot hit later')
-  assert.equal(combat.update(1000, true, true), 20)
+  assert.equal(combat.update(1000, true, true), settings.meleeDamage)
   assert.equal(combat.finishAttack(true, false), 0, 'unavailable targets are protected')
-  assert.equal(combat.update(1000, true, true), 20)
-  assert.equal(combat.finishAttack(true, true), 20)
+  assert.equal(combat.update(1000, true, true), settings.meleeDamage)
+  assert.equal(combat.finishAttack(true, true), settings.meleeDamage)
   assert.equal(combat.finishAttack(true, true), 0, 'completion can only deal damage once')
 })
 
@@ -71,7 +71,7 @@ test('defeat or leaving the current context cancels a pending patrol hit', () =>
   for (const cancel of [combat => combat.receiveDamage(999), combat => combat.cancelAttack()]) {
     const combat = new PatrolCombat(settings)
     combat.receiveDamage(10)
-    assert.equal(combat.update(600, true, true), 20)
+    assert.equal(combat.update(600, true, true), settings.meleeDamage)
     cancel(combat)
     assert.equal(combat.finishAttack(true, true), 0)
   }
@@ -83,7 +83,7 @@ test('hiding or pausing freezes retaliation; distant patrols wait for melee rang
   assert.equal(combat.update(5000, true, false), 0)
   assert.equal(combat.update(599, true, true), 0)
   assert.equal(combat.update(1, false, true), 0)
-  assert.equal(combat.update(0, true, true), 20)
+  assert.equal(combat.update(0, true, true), settings.meleeDamage)
 })
 
 test('repeated player attacks do not reset a patrol cooldown', () => {
@@ -91,16 +91,16 @@ test('repeated player attacks do not reset a patrol cooldown', () => {
   combat.receiveDamage(20)
   combat.update(400, true, true)
   combat.receiveDamage(20)
-  assert.equal(combat.update(200, true, true), 20)
+  assert.equal(combat.update(200, true, true), settings.meleeDamage)
 })
 
 test('player damage updates health only, clamps at zero, and allows consumable recovery', () => {
   const status = new StatusService()
   status.takeDamage(10)
-  assert.deepEqual(status.getSnapshot(), { health: 40, energy: 50, sanity: 50 })
+  assert.deepEqual(status.getSnapshot(), { health: 90, energy: 100, sanity: 100 })
   status.takeDamage(-10)
   status.takeDamage(NaN)
-  assert.equal(status.getSnapshot().health, 40)
+  assert.equal(status.getSnapshot().health, 90)
   status.takeDamage(1000)
   assert.equal(status.getSnapshot().health, 0)
   status.recover({ health: 25 })

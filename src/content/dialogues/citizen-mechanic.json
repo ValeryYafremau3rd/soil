@@ -431,7 +431,7 @@
       "choices": [
         {
           "id": "ask-about-1",
-          "text": "[Scraper] Why are factory parts disappearing?",
+          "text": "[Scavenging] Why are factory parts disappearing?",
           "trustRequirement": 1,
           "skillRequirement": {
             "skill": "scraper",

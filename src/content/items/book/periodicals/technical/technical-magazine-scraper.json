@@ -1,7 +1,7 @@
 {
   "id": "technical-magazine-scraper",
-  "name": "Technical magazine issue 2: Scraper",
-  "description": "Read once to permanently gain +1 Scraper. Duplicate copies give no further bonus.",
+  "name": "Technical magazine issue 2: Scavenging",
+  "description": "Read once to permanently gain +1 Scavenging. Duplicate copies give no further bonus.",
   "category": "Book",
   "rarity": "common",
   "quality": 1,

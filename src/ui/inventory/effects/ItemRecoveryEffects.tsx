@@ -61,8 +61,8 @@ export function ItemRecoveryEffects({ definition, inventory, status, vitals, can
       <p className="inventory-help">
           {canConsume ? "Enter: Scrap one." : "Scrap material."}{" "}
           {legendarySkill(skills, 'scraper')
-          ? `Scraper recovery chance: ${Math.round(inventory.getScrapChance() * 100)}%. Successful recovery gives a useful non-ammo item; otherwise, receive 1–3 bullets. The result must fit in inventory.`
-          : `Scraper recovery chance: ${Math.round(inventory.getScrapChance() * 100)}%. Scrap is spent even when nothing is found. Possible finds include ammunition, tools, and rare weapons.`}
+          ? `Scavenging recovery chance: ${Math.round(inventory.getScrapChance() * 100)}%. Successful recovery gives a useful non-ammo item; otherwise, receive 1–3 bullets. The result must fit in inventory.`
+          : `Scavenging recovery chance: ${Math.round(inventory.getScrapChance() * 100)}%. Scrap is spent even when nothing is found. Possible finds include ammunition, tools, and rare weapons.`}
         </p>
     )}
   </>

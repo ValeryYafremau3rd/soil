@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { UI_CONFIG } from '../../../content/runtime/interface/ui'
 import type { AudioController } from '../../../app/contracts/presentation/audio'
 import { OptionsDialog } from '../OptionsDialog'
 import { DocumentLinks } from '../documents/DocumentLinks'
@@ -13,9 +14,13 @@ import '../../components/controls/components.css'
 import './start.css'
 
 /**
- * Perform start menu.
- * @param {Function} options - The options supplied to this operation.
- * @returns {Element} The result described by the TypeScript return signature.
+ * Present startup actions, the player guide and the creator's public profile.
+ * @param {object} props - Startup dependencies and actions.
+ * @param {AudioController} props.audio - Audio settings used by the options dialog.
+ * @param {Function} props.onNewGame - Start character creation.
+ * @param {OptionsController} props.options - Load and settings actions.
+ * @param {MessageController} props.messages - Persistence feedback source.
+ * @returns {ReactElement} Keyboard-accessible main menu.
  */
 export function StartMenu({ onNewGame, options, messages, audio }: {
   audio: AudioController
@@ -38,13 +43,18 @@ export function StartMenu({ onNewGame, options, messages, audio }: {
 
       menuKeyboard(event, { items: 'button, a[href]' })
     }}>
-    <h1 id="start-menu-title">Main menu</h1>
+    <header className="start-menu-heading">
+      <h1 id="start-menu-title">S.O.I.L.</h1>
+    </header>
     <div className="start-menu-actions">
         <Button data-autofocus onClick={onNewGame}>New game</Button>
         <Button onClick={options.load}>Load</Button>
         <Button onClick={() => setShowOptions(true)}>Options</Button>
         <DocumentLinks />
+        <Button onClick={options.exit}>Exit</Button>
     </div>
+    <a className="start-menu-creator" href={UI_CONFIG.creator.url}
+      target="_blank" rel="noopener noreferrer">{UI_CONFIG.creator.label}</a>
     <GameMessages messages={messages} />
     {showOptions && <OptionsDialog audio={audio} options={options}
       onClose={() => setShowOptions(false)} />}

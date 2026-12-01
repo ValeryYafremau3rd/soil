@@ -505,7 +505,7 @@ test('restored finished quests do not repeat rewards; stats, bus progress, and d
   travel.restoreState(save.travel)
   travel.openTravel()
   travel.travelTo('center')
-  assert.deepEqual((({ day, phase }) => ({ day, phase }))(time.getSnapshot()), { day: 2, phase: 'night' })
+  assert.deepEqual((({ day, phase }) => ({ day, phase }))(time.getSnapshot()), { day: 2, phase: 'evening' })
   const locks = new LockpickingService(time, () => 0, { lockpickingBaseSeconds: 1, lockpickingSecondsPerPoint: 1 }, { has: () => true, consume: () => true })
   locks.restoreState(save.unlockedDoors)
   assert.equal(locks.isLocked('apartments:apartment-22', 'apartment-22'), false)

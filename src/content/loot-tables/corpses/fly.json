@@ -1,10 +1,20 @@
 [
-  { "itemId": "leather-boots", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "brass-knuckles", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "first-aid-kit", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "barbed-bat", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "medical-coat", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "pocket-watch", "min": 1, "max": 1, "chance": 0.08 },
-  { "itemId": "service-pistol", "min": 1, "max": 1, "chance": 0.015 },
-  { "itemId": "triquetra-pendant", "min": 1, "max": 1, "chance": 0.015 }
+  { "itemId": "whiskey", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "steroids", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "vacuum-tube", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "chemistry-medicine", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "bandage", "min": 1, "max": 1, "chance": 0.35 },
+  { "itemId": "canned-meat", "min": 1, "max": 1, "chance": 0.35 },
+  { "itemId": "cloth", "min": 1, "max": 1, "chance": 0.35 },
+  { "itemId": "red-cigarettes", "min": 1, "max": 1, "chance": 0.35 },
+  { "itemId": "money", "min": 5, "max": 15 },
+  { "itemId": "pistol-ammunition", "min": 2, "max": 5 },
+  { "itemId": "leather-boots", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "brass-knuckles", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "first-aid-kit", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "barbed-bat", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "medical-coat", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "pocket-watch", "min": 1, "max": 1, "chance": 0.16 },
+  { "itemId": "service-pistol", "min": 1, "max": 1, "chance": 0.03 },
+  { "itemId": "triquetra-pendant", "min": 1, "max": 1, "chance": 0.03 }
 ]

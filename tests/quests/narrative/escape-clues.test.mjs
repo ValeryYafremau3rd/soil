@@ -30,7 +30,7 @@ for (const order of [clues, [...clues].reverse()]) {
     collect(order[1])
     assert.equal(progress().stageIndex, 3)
     const quest = s.data.quests.find(q => q.id === questId)
-    assert.match(quest.stages[3].description, /Defeat.*factory.*night/)
+    assert.match(quest.stages[3].description, /night.*defeat.*factory/i)
     s.inventory.grantItems([{ itemId: 'strange-key', quantity: 1 }])
     assert.equal(progress().stageIndex, 4)
   })

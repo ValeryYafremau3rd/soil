@@ -10,7 +10,7 @@ const stack = itemId => ({ itemId, quantity: 1 })
 function setup(items = []) {
   const data = content()
   const inventory = new InventoryService(data.items, [], () => 0, items)
-  const quests = new QuestService(data.quests, inventory)
+  const quests = new QuestService(data.quests, inventory, undefined, undefined, undefined, undefined, undefined, () => ({ barter: 10 }))
   const dialogue = new DialogueService(() => {}, {
     canChoose: (npc, choice) => quests.canAdvanceDialogue(choice.questId, npc, choice.id),
     choose: (npc, choice) => quests.advanceDialogue(choice.questId, npc, choice.id),

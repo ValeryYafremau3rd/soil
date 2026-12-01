@@ -27,8 +27,7 @@ export function SystemMenu({ options, audio }: {
     <Button onClick={() => setShowOptions(true)}>Options</Button>
     <Button onClick={() => setShowControls(true)}>Controls</Button>
     <DocumentLinks />
-    <Button onClick={options.restart}>Restart</Button>
-    <p>Restart returns to character setup. Your saved game is kept.</p>
+    <Button onClick={options.restart}>Main menu</Button>
     <Button onClick={options.exit}>Exit</Button>
     {showOptions && <OptionsDialog audio={audio} options={options}
       onClose={() => setShowOptions(false)} />}

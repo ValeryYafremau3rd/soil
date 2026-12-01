@@ -5,7 +5,6 @@ import { InventoryService } from '../../../src/app/services/inventory/InventoryS
 import { applyCarriedBonuses, activeBonusItems, itemBonuses } from '../../../src/domain/inventory/items.ts'
 import { createCharacter } from '../../../src/domain/skills/character.ts'
 import { migrateReadingInventory } from '../../../src/app/persistence/migrations/reading/migrateReading.ts'
-import { roomContainerPlacements } from '../../../src/app/content/assembly/locations/roomContainerPlacements.ts'
 
 const data = content()
 const definitions = Object.fromEntries(data.items.map(item => [item.id, item]))
@@ -109,7 +108,7 @@ test('legacy copies, tool slots, deposits and moved developer safe migrate witho
   restored.restoreState(before)
   assert.deepEqual(restored.getSnapshot().items, [stack('health-magazine-medicine'), stack('sport-magazine-stealth')])
   assert.deepEqual(effective(restored), base)
-  const placement = roomContainerPlacements(data.locations, data.buildings, data.rooms).find(piece => piece.developerStock)
+  const placement = data.containers.placements.find(piece => piece.developerStock)
   assert.equal(placement.id, newSafe)
   assert.equal(placement.type, 'safe')
   assert.equal(placement.locked, false)

@@ -12,7 +12,7 @@ const fillers=['psychology-barter','wrench','pliers','cloth','letter','postcard'
 function setup(start=[],roll=0){
  const data=content(),time=new DayTimeService(),messages=[];let quests
  const inventory=new InventoryService(data.items,buildContainerSeeds(data.containers,data.items),()=>0,start,undefined,undefined,undefined,text=>messages.push(text),()=>20,false,()=>true,()=>10,()=>({weapons:10,medicine:10}),undefined,undefined,(id,itemId)=>quests.canTakeDeliveryItem(id,itemId))
- quests=new QuestService(data.quests,inventory,text=>messages.push(text),time,()=>roll)
+ quests=new QuestService(data.quests, inventory, text=>messages.push(text), time, ()=>roll, undefined, undefined, () => ({ barter: 10 }))
  refreshContainersEachMorning(time,inventory)
  const finished=[1,2,3,4].map(n=>({questId:`smuggler-${n}`,stageIndex:data.quests.find(q=>q.id===`smuggler-${n}`).stages.length}))
  const unlock=()=>quests.restoreState(finished)
