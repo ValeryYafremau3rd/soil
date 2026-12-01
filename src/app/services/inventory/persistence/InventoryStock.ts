@@ -83,6 +83,12 @@ export class InventoryStock {
     }
 
     for (const seed of this.inventory.seeds) {
+      if (phase === 'morning' && seed.relockEachMorning && seed.locked) {
+        containers[seed.id] = { ...containers[seed.id], locked: true }
+      }
+
+      if (seed.restockWhenEmpty && containers[seed.id].items.length > 0) continue
+
       const cache = seed.refreshLoot && this.inventory.ledger.lootedCaches.has(seed.id)
       if (seed.restock === false && !cache) continue
 
@@ -92,7 +98,8 @@ export class InventoryStock {
       if (phase === 'night' && !outdoor) continue
 
       const generated = (outdoor && phase === 'morning' ? [] : seedContainer(
-        cache ? { ...seed, items: [], loot: seed.refreshLoot } : seed,
+        cache ? { ...seed, items: [], loot: seed.refreshLoot }
+          : seed.restockWhenEmpty ? { ...seed, items: [] } : seed,
         this.inventory.random,
         this.inventory.stackLimit
       ))

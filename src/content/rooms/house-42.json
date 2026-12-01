@@ -23,13 +23,13 @@
       "id": "chair",
       "type": "chair-bentwood",
       "x": 350,
-      "scale": 1
+      "scale": 0.9
     },
     {
       "id": "bed",
       "type": "sofa-patterned",
       "x": 148,
-      "scale": 1
+      "scale": 0.9
     }
   ]
 }

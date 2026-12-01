@@ -42,10 +42,11 @@ test('permanent buffs have finite sources or legendary Dusan stock and never rer
     assert.equal(seed.restock, false, `${seed.id}: room gear must be finite, including developer stock`)
   }
   for (const item of buffs) {
-    assert.ok(item.saleable !== false || [...vendors, ...seeds.filter(seed => seed.restock === false)]
+    assert.ok(item.saleable !== false || [...vendors, ...seeds.filter(seed => seed.restock === false || seed.restockWhenEmpty)]
       .some(seed => seed.items.some(stack => stack.itemId === item.id)), `${item.id}: missing finite or legendary vendor source`)
     for (const seed of seeds.filter(seed => seed.restock !== false)) {
-      assert.ok(!seed.items.some(stack => stack.itemId === item.id), `${item.id}: renewable fixed stock in ${seed.id}`)
+      assert.ok(seed.restockWhenEmpty || !seed.items.some(stack => stack.itemId === item.id),
+        `${item.id}: renewable fixed stock in ${seed.id}`)
       assert.ok(!seed.loot?.itemIds.includes(item.id), `${item.id}: renewable random loot in ${seed.id}`)
     }
     for (const vendor of vendors) {
@@ -66,7 +67,8 @@ test('ordinary apartment permanent buffs are kept in safes and relocated rewards
       const item = definitions.get(stack.itemId)
       if (item.consumable || !(item.bonus || item.bonuses?.length || item.fearResistance || item.stealthModifier)) continue
       assert.equal(piece.type, 'safe', `${piece.id}: permanent buff must be in a safe`)
-      assert.equal(piece.restock, false, `${piece.id}: permanent buff must not replenish`)
+      assert.ok(piece.restock === false || piece.restockWhenEmpty,
+        `${piece.id}: permanent buff must not replenish`)
     }
   }
   const destinations = new Set()
@@ -82,6 +84,14 @@ test('ordinary apartment permanent buffs are kept in safes and relocated rewards
     assert.equal(inventory.getSnapshot().items.find(stack => stack.itemId === itemId)?.quantity, 1)
     inventory.refreshContainers()
     inventory.refreshContainers('night')
+    // Empty-only refills must exclude the unique reward even after all stock is gone.
+    if (seed.restockWhenEmpty) {
+      const saved = inventory.saveState()
+      saved.containers[seed.id].items = []
+      inventory.restoreState(saved)
+      inventory.refreshContainers()
+      assert.ok(inventory.getSnapshot().containers[seed.id].items.length > 0)
+    }
     const restored = new InventoryService(data.items, seeds)
     restored.restoreState(inventory.saveState())
     restored.refreshContainers()

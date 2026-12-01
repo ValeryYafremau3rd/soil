@@ -23,7 +23,7 @@
     {
       "id": "sofa",
       "type": "sofa-green",
-      "x": 234.3,
+      "x": 225,
       "scale": 0.8
     }
   ],
@@ -32,24 +32,16 @@
       "id": "room-21-suitcase",
       "heightOffset": 0,
       "type": "suitcase",
-      "x": 341,
+      "x": 40,
       "items": [],
       "lootTable": "rarity-scavenge",
-      "scale": 0.5
-    },
-    {
-      "id": "room-21-storage",
-      "type": "suitcase",
-      "x": 135,
-      "scale": 0.7,
-      "locked": false,
-      "items": []
+      "scale": 0.7
     },
     {
       "id": "mother-safe",
       "type": "safe",
-      "x": 85,
-      "scale": 0.7,
+      "x": 380,
+      "scale": 0.5,
       "locked": true,
       "keyOnly": true,
       "restock": false,

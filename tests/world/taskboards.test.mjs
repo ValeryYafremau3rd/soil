@@ -9,10 +9,11 @@ import { catalogue, contentFiles as authoredFiles } from '../helpers/content.mjs
 
 function contentFiles() { return expandLocationFiles(authoredFiles(), new Map()) }
 
-test('locations own taskboard placements with reusable street and wall definitions', () => {
+test('locations keep street taskboards and omit apartment and factory wall boards', () => {
   const files = contentFiles()
   const { data, sources } = assembleContent(files)
   validateContent(data, sources)
+  assert.equal(data.taskboards.placements.some(board => board.space === 'inside'), false)
   for (const location of data.locations) {
     const authored = files[`./locations/${location.id}.json`].taskboards ?? []
     const placed = data.taskboards.placements.filter(board => board.locationId === location.id)
@@ -50,6 +51,13 @@ test('taskboard errors identify the authored location and reject wrong bindings 
   ]
   for (const [mutate, message] of cases) {
     const files = contentFiles()
+    const location = files['./locations/living-district.json']
+    const building = location.buildings.find(building => building.id === 'apartments')
+    // Keep wall-board validation covered using a fixture after removing authored indoor boards.
+    location.taskboards.push({
+      id: 'test-wall-board', type: 'inside', space: 'inside', buildingId: building.id,
+      x: building.entranceX, floor: 0, heightOffset: 40, scale: 0.7,
+    })
     mutate(files['./locations/living-district.json'].taskboards[1])
     const { data, sources } = assembleContent(files)
     assert.throws(() => validateContent(data, sources), error => {

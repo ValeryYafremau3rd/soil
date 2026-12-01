@@ -21,6 +21,8 @@ export const roomsSchema = record(object({
     locked: optional(boolean),
     keyOnly: optional(boolean),
     restock: optional(boolean),
+    restockWhenEmpty: optional(boolean),
+    relockEachMorning: optional(boolean),
     quality: optional(quality)
   })))
 }))

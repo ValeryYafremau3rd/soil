@@ -284,7 +284,14 @@ Omit placement files for empty categories. Each file contains an array; use item
 
 Copy [examples/manual-container.json](examples/manual-container.json) into a location folder's `containers.json` array for a crate containing exactly three bandages and two bread items. Give each container a globally unique `id`. Its `type` references a file in `containers/types/`; its optional `lootTable` references a file in `loot-tables/`.
 
-Set `"locked": true` or `"locked": false` on a container type or individual placement, including room containers. Placements override their type; omission defaults to unlocked. Locked containers require a lockpick and the lockpicking puzzle at any time of day. Their contents stay hidden until unlocked. Success unlocks the container for the rest of the session; press Enter again to open it. Failure or cancellation consumes one lockpick. Morning stock refreshes preserve the current lock state.
+Set `"locked": true` or `"locked": false` on a container type or individual placement, including room containers. Placements override their type; omission defaults to unlocked. Locked containers require a lockpick and the lockpicking puzzle at any time of day. Their contents stay hidden until unlocked. Success unlocks the container; press Enter again to open it. Failure or cancellation consumes one lockpick. Morning stock refreshes preserve the current lock state unless the placement sets `"relockEachMorning": true`, which restores an initially locked container every morning, independently of its contents.
+
+`"restockWhenEmpty": true` on a renewable container preserves all remaining contents
+and refills it only when completely empty at the morning refresh. Refills roll only
+its referenced loot table; authored starting items are not repeated. Player deposits
+keep the container occupied and survive refreshes. Apartment safes in 22, 32, 42 and
+52 and the reward cases in 42 and 52 use this rule. Ordinary locked apartment
+containers relock each morning; the key-only quest safe in 21 keeps its existing rules.
 
 - `items` alone: exact authored items and quantities; no randomness.
 - `lootTable` alone: roll from the named table on the container refresh schedule described below.
@@ -534,7 +541,7 @@ Each `locations/NAME.json` can contain a `taskboards` array. Entries use a uniqu
 
 Street boards use `space: "outside"` and normally `heightOffset: 0`. Wall boards use `space: "inside"`, a building-instance `buildingId`, and a zero-based `floor`. `heightOffset` is the distance in world pixels from that floor to the bottom of the board. Validation checks that the wall board fits below the ceiling. Raised artwork remains interactable from its floor.
 
-Definitions in `taskboards/` are discovered automatically. Their `space` must match the placement. They reuse the sprite preparation pipeline; an optional `outline` clips a silhouette in crop-local coordinates. A `platform` gives a street board a standable top. The current definitions open the available quest board; accepted jobs appear in the quest journal.
+Definitions in `taskboards/` are discovered automatically. Their `space` must match the placement. They reuse the sprite preparation pipeline; an optional `outline` clips a silhouette in crop-local coordinates. A `platform` gives a street board a standable top. The current definitions open the available quest board; accepted jobs appear in the quest journal. Authored boards are outdoors only; the apartment building and factory have no indoor boards.
 
 ## Scale
 

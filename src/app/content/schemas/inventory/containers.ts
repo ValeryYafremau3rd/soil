@@ -46,6 +46,8 @@ export const containersSchema = object({
     questIds: optional(array(text, true)),
     developerStock: optional(boolean),
     restock: optional(boolean),
+    restockWhenEmpty: optional(boolean),
+    relockEachMorning: optional(boolean),
     nightOnly: optional(boolean),
     lockRarity: optional(choice(...ITEM_RARITIES))
   })),

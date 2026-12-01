@@ -1,7 +1,8 @@
 [
   {
     "id": "dusan-apartment-42-loot",
-    "restock": false,
+    "restock": true,
+    "restockWhenEmpty": true,
     "items": [
       {
         "itemId": "smuggler-lock-guide",
@@ -9,10 +10,11 @@
       }
     ],
     "type": "safe",
-    "x": 285,
-    "scale": 0.6875,
+    "x": 15,
+    "scale": 0.6,
     "quality": 5,
     "locked": true,
+    "relockEachMorning": true,
     "lootTable": "dusan-apartment"
   },
   {
@@ -21,7 +23,10 @@
     "x": 396,
     "scale": 0.6875,
     "locked": true,
+    "relockEachMorning": true,
     "items": [],
-    "restock": false
+    "lootTable": "rarity-scavenge",
+    "restock": true,
+    "restockWhenEmpty": true
   }
 ]

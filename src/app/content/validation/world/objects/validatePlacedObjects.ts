@@ -1,4 +1,5 @@
 import { reference, requireCondition, surfaces, unique } from '../../assertions.ts'
+import { validateContainerRefresh } from '../../inventory/validateContainerRefresh.ts'
 import type { ContentContext } from '../../context.ts'
 import { validateLootQuality } from '../../inventory/validateLootQuality.ts'
 import { validatePlacement } from '../geometry/validatePlacement.ts'
@@ -42,6 +43,7 @@ export function validatePlacedObjects(context: ContentContext) {
 
   for (const placement of containers.placements) {
     const path = `containers.json.placements.${placement.id}`
+    validateContainerRefresh(placement, path)
     reference(containers.types, placement.type, `${path}.type`)
     validatePlacement(context)(placement, path)
     if (placement.roomId) {

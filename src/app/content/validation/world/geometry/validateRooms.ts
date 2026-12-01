@@ -1,6 +1,7 @@
 import { reference, requireCondition, surfaces, unique } from '../../assertions.ts'
 import type { ContentContext } from '../../context.ts'
 import { validateLootQuality } from '../../inventory/validateLootQuality.ts'
+import { validateContainerRefresh } from '../../inventory/validateContainerRefresh.ts'
 
 /**
  * Validate rooms against the supported rules.
@@ -26,6 +27,7 @@ export function validateRooms(context: ContentContext) {
 
     for (const p of room.containers ?? []) {
       const containerPath = `${path}.containers.${p.id}`
+      validateContainerRefresh(p, containerPath)
       reference(containers.types, p.type, `${containerPath}.type`)
       requireCondition(
         p.x >= room.bounds.left && p.x <= room.bounds.right,

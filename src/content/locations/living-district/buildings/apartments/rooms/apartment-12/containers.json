@@ -2,10 +2,11 @@
   {
     "id": "apartments-reward-1",
     "type": "safe",
-    "x": 325,
+    "x": 385,
     "heightOffset": 0,
-    "scale": 0.6875,
+    "scale": 0.5,
     "locked": true,
+    "relockEachMorning": true,
     "items": [
       {
         "itemId": "mechanics-lockpicking",

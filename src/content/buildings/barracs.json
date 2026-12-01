@@ -9,9 +9,9 @@
   },
   "inner": {
     "key": "barracs-inner",
-    "groundY": 280,
-    "crop": { "x": 0, "y": 0, "width": 1490, "height": 308 },
-    "floors": [{ "y": 280, "left": 220, "right": 1280, "ceiling": 110 }]
+    "groundY": 267,
+    "crop": { "x": 0, "y": 0, "width": 1490, "height": 295 },
+    "floors": [{ "y": 267, "left": 220, "right": 1280, "ceiling": 97 }]
   },
   "entranceX": 750,
   "stairX": 750,
@@ -32,7 +32,7 @@
       "path": "assets/buildings/barracs.png",
       "referenceWidth": 2048,
       "background": "light",
-      "crop": { "x": 280, "y": 355, "width": 1490, "height": 308 }
+      "crop": { "x": 280, "y": 368, "width": 1490, "height": 295 }
     }
   ]
 }

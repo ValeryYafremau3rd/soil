@@ -41,6 +41,8 @@ export function buildContainerSeeds(
       name: config.types[placement.type]?.name ?? placement.type,
       space: placement.space,
       restock: placement.developerStock ? false : placement.restock,
+      restockWhenEmpty: placement.restockWhenEmpty,
+      relockEachMorning: placement.relockEachMorning,
       questId: placement.questId,
       questIds: placement.questIds,
       nightOnly: placement.nightOnly,

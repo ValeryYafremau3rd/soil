@@ -6,6 +6,7 @@
     "x": 92.4,
     "scale": 0.6875,
     "locked": true,
+    "relockEachMorning": true,
     "quality": 5,
     "lockRarity": "rare",
     "items": [

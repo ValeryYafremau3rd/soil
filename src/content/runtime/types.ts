@@ -148,7 +148,9 @@ export type RoomContainer = Pick<ContainerPlacement,
   'locked' |
   'quality' |
   'keyOnly' |
-  'restock'
+  'restock' |
+  'restockWhenEmpty' |
+  'relockEachMorning'
 >
 
 /**
@@ -376,6 +378,8 @@ export interface ObjectPlacement {
  */
 export interface ContainerPlacement extends ObjectPlacement {
   restock?: boolean
+  restockWhenEmpty?: boolean
+  relockEachMorning?: boolean
   developerStock?: boolean
   questId?: string
   questIds?: readonly string[]

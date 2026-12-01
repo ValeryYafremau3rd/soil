@@ -2,8 +2,8 @@
   {
     "id": "dusan-apartment-31-loot",
     "type": "suitcase",
-    "x": 115,
-    "scale": 0.6875,
+    "x": 515,
+    "scale": 0.7,
     "quality": 5,
     "locked": false,
     "lootTable": "dusan-apartment"
@@ -12,8 +12,9 @@
     "id": "apartments-reward-2",
     "type": "safe",
     "x": 58,
-    "scale": 0.6875,
+    "scale": 0.6,
     "locked": true,
+    "relockEachMorning": true,
     "items": [
       {
         "itemId": "technical-magazine-scraper",
@@ -29,7 +30,7 @@
   {
     "id": "apartment-notice-case",
     "type": "suitcase",
-    "x": 58,
+    "x": 338,
     "heightOffset": 0,
     "scale": 0.6,
     "locked": false,

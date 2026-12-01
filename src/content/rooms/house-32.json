@@ -23,13 +23,13 @@
       "id": "chair",
       "type": "chair-metal",
       "x": 290,
-      "scale": 1
+      "scale": 0.9
     },
     {
       "id": "bed",
       "type": "sofa",
       "x": 100,
-      "scale": 1
+      "scale": 0.9
     }
   ]
 }

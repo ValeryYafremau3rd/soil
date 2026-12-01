@@ -88,9 +88,10 @@ Run only the scenarios affected by the current change. Existing Chrome/CDP helpe
 - Verify patrol populations by phase: Center and Living District always 2 Soldiers + 1 Militia; Factory daytime 2 Soldiers + 1 Militia,
   nighttime Titan plus a 30% roll for 2 Soldiers + 1 Militia. Center/Living District each roll 50% for 3 Octopuses and 50% for 1 Fly at night. Watch walk/idle transitions and boundary turns;
   officers pause in menus, hide indoors and never provide jump surfaces.
-- Approach street taskboards and press Enter to list available quests. Accept with Enter, use up/down for quests and left/right for journal tabs. Enter
-  each building: street boards hide and its wall board becomes visible. Verify
-  Enter works from the floor below the raised artwork and Escape resumes play.
+- Approach street taskboards and press Enter to list available quests. Accept with
+  Enter, use up/down for quests and left/right for journal tabs. Enter the apartment
+  building and factory: street boards hide and no indoor taskboards appear. Verify
+  Escape closes the quest menu and resumes play.
 - Jump onto a container or configured table, jump again from that top, then walk
   off and fall back to the floor. NPCs must never support the hero. Ceilings still
   limit jumps, and idle frames must keep feet aligned.

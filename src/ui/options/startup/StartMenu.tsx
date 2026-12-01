@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { AudioController } from '../../../app/contracts/presentation/audio'
 import { OptionsDialog } from '../OptionsDialog'
+import { DocumentLinks } from '../documents/DocumentLinks'
 import type { MessageController } from '../../../app/contracts/presentation/messages'
 import type { OptionsController } from '../../../app/contracts/save'
 import { isModifiedOrComposing } from '../../../platform/ui/keyboard/isModifiedOrComposing.ts'
@@ -35,13 +36,14 @@ export function StartMenu({ onNewGame, options, messages, audio }: {
         setShowOptions(false)
       }
 
-      menuKeyboard(event, { items: 'button' })
+      menuKeyboard(event, { items: 'button, a[href]' })
     }}>
     <h1 id="start-menu-title">Main menu</h1>
     <div className="start-menu-actions">
         <Button data-autofocus onClick={onNewGame}>New game</Button>
         <Button onClick={options.load}>Load</Button>
         <Button onClick={() => setShowOptions(true)}>Options</Button>
+        <DocumentLinks />
     </div>
     <GameMessages messages={messages} />
     {showOptions && <OptionsDialog audio={audio} options={options}

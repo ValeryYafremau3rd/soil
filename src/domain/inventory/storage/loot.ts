@@ -57,6 +57,8 @@ export interface VendorStock {
  */
 export interface ContainerSeed {
   restock?: boolean
+  restockWhenEmpty?: boolean
+  relockEachMorning?: boolean
   questId?: string
   questIds?: readonly string[]
   requiresQuest?: string

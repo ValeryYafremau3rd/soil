@@ -24,13 +24,13 @@
       "id": "chair",
       "type": "chair-padded",
       "x": 99,
-      "scale": 1
+      "scale": 0.9
     },
     {
       "id": "sofa",
       "type": "sofa",
       "x": 325,
-      "scale": 0.7
+      "scale": 0.63
     }
   ]
 }

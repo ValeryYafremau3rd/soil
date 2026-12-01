@@ -1,7 +1,8 @@
 [
   {
     "id": "dusan-apartment-22-loot",
-    "restock": false,
+    "restock": true,
+    "restockWhenEmpty": true,
     "items": [
       {
         "itemId": "technical-magazine-weapons",
@@ -9,10 +10,11 @@
       }
     ],
     "type": "safe",
-    "x": 340,
-    "scale": 0.6875,
+    "x": 390,
+    "scale": 0.5,
     "quality": 5,
     "locked": true,
+    "relockEachMorning": true,
     "lootTable": "dusan-apartment"
   }
 ]
